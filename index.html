@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- build: skills-fan-compact 2026-12-23 -->
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
@@ -769,6 +770,56 @@ footer{border-top:1px solid var(--border);padding:38px 0 30px;background:var(--s
   .project-link{font-size:.62rem}
 }
 
+
+/* ===== 2026-12-23 owner order: Skills as compact rotating card-fan (CivilOS-style) ===== */
+.skills-fan{max-width:880px;margin:0 auto}
+.fan-stage{position:relative;height:380px;touch-action:pan-y;outline-offset:6px}
+.fan-stage .skill-card{position:absolute;left:50%;top:6px;width:min(384px,64%);padding:21px 22px 19px;border-radius:20px;
+  background:linear-gradient(165deg,var(--bg2),var(--bg) 72%);border:1px solid var(--border);
+  box-shadow:0 22px 48px rgba(2,0,12,.34);overflow:hidden;cursor:default;
+  transition:transform .68s cubic-bezier(.22,.85,.28,1),opacity .5s ease,box-shadow .5s ease;will-change:transform}
+html[data-theme="light"] .fan-stage .skill-card{box-shadow:0 20px 42px rgba(60,40,160,.18)}
+.fan-stage .skill-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--grad)}
+.fan-stage .skill-card h3{font-size:1.09rem;margin-bottom:7px}
+.fan-stage .skill-card p{font-size:.89rem;line-height:1.55}
+.fan-stage .bento-kicker{font-size:.66rem;margin-bottom:6px}
+.fan-stage .skill-bar{margin:14px 0 6px}
+.fan-stage .skill-level{display:inline-flex;margin-bottom:11px;font-size:.7rem;padding:3px 11px;border-radius:99px;background:var(--grad);color:#fff;letter-spacing:.1em}
+.fan-stage .tag{font-size:.72rem;padding:3px 9px}
+.fan-stage .skill-card[data-pos="0"]{transform:translate(-50%,0) rotate(0deg) scale(1);z-index:5;opacity:1}
+.fan-stage .skill-card[data-pos="-1"]{transform:translate(calc(-50% - 37%),17px) rotate(-8deg) scale(.93);z-index:4;opacity:.88;cursor:pointer}
+.fan-stage .skill-card[data-pos="1"]{transform:translate(calc(-50% + 37%),17px) rotate(8deg) scale(.93);z-index:4;opacity:.88;cursor:pointer}
+.fan-stage .skill-card[data-pos="-2"]{transform:translate(calc(-50% - 58%),34px) rotate(-14deg) scale(.86);z-index:3;opacity:0;pointer-events:none}
+.fan-stage .skill-card[data-pos="2"]{transform:translate(calc(-50% + 58%),34px) rotate(14deg) scale(.86);z-index:3;opacity:0;pointer-events:none}
+.fan-controls{display:flex;align-items:center;justify-content:center;gap:15px;margin-top:16px}
+.fan-btn{width:43px;height:43px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-size:1.25rem;line-height:1;transition:all .22s}
+.fan-btn:hover{background:var(--grad);color:#fff;border-color:transparent;transform:translateY(-2px)}
+.fan-dots{display:flex;align-items:center;gap:7px}
+.fan-dot{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:var(--surface2);outline:1px solid var(--border);cursor:pointer;transition:all .3s}
+.fan-dot.active{width:27px;background:var(--grad);outline-color:transparent}
+.fan-count{font-size:.85rem;font-weight:600;color:var(--muted);min-width:42px;text-align:center}
+.fan-hint{text-align:center;color:var(--muted);font-size:.8rem;margin-top:9px}
+@media(max-width:700px){
+  .fan-stage{height:372px}
+  .fan-stage .skill-card{width:min(234px,64%);padding:15px 16px 14px;border-radius:18px}
+  .fan-stage .skill-card h3{font-size:.98rem}
+  .fan-stage .skill-card p{font-size:.8rem;line-height:1.48}
+  .fan-stage .skill-bar{margin:12px 0 5px}
+  .fan-stage .skill-level{font-size:.68rem;margin-bottom:9px}
+  .fan-stage .tag{font-size:.64rem;padding:2px 7px}
+  .fan-stage .skill-card[data-pos="-1"]{transform:translate(calc(-50% - 35%),19px) rotate(-8deg) scale(.94)}
+  .fan-stage .skill-card[data-pos="1"]{transform:translate(calc(-50% + 35%),19px) rotate(8deg) scale(.94)}
+  .fan-stage .skill-card[data-pos="-2"]{transform:translate(calc(-50% - 58%),36px) rotate(-14deg) scale(.88)}
+  .fan-stage .skill-card[data-pos="2"]{transform:translate(calc(-50% + 58%),36px) rotate(14deg) scale(.88)}
+  .fan-controls{gap:11px;margin-top:13px}
+  .fan-btn{width:40px;height:40px}
+}
+@media(prefers-reduced-motion:reduce){
+  .fan-stage .skill-card{transition:none}
+  .fan-btn:hover{transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -882,49 +933,57 @@ footer{border-top:1px solid var(--border);padding:38px 0 30px;background:var(--s
           <h2 class="section-title">Two crafts, one standard: precision</h2>
           <p class="section-lead">A rare mix — production-grade full-stack development and core civil engineering skills, in one person.</p>
         </div>
-        <div class="skills-grid">
-          <article class="glass-card skill-card reveal">
+        <div class="skills-fan reveal" id="skillsFan">
+          <div class="fan-stage" id="fanStage" role="group" aria-roledescription="carousel" aria-label="Skills carousel" tabindex="0">
+          <article class="glass-card skill-card">
             <p class="bento-kicker">Core Stack</p>
             <h3>Full-Stack Development</h3><p>Building complete web applications — the stack behind CivilOS AI. Database design, authentication, row-level security and backend services, through to polished, responsive interfaces.</p>
             <div class="skill-bar" role="img" aria-label="Proficiency: Advanced"><span style="--w:92%"></span></div>
             <p class="skill-level">Advanced</p>
-            <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Supabase</span><span class="tag">PostgreSQL</span><span class="tag">Auth &amp;amp; RLS</span><span class="tag">REST APIs</span></div>
+            <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Supabase</span><span class="tag">PostgreSQL</span><span class="tag">Auth &amp; RLS</span><span class="tag">REST APIs</span></div>
           </article>
-          <article class="glass-card skill-card reveal">
+          <article class="glass-card skill-card">
             <p class="bento-kicker">Engineering</p>
             <h3>Civil Design</h3><p>2D house plans and working drawings in AutoCAD, 3D building models in SketchUp with realistic materials and lighting, and BOQ preparation with cost estimation for building projects.</p>
             <div class="skill-bar" role="img" aria-label="Proficiency: Advanced"><span style="--w:92%"></span></div>
             <p class="skill-level">Advanced</p>
             <div class="tags"><span class="tag">AutoCAD</span><span class="tag">SketchUp</span><span class="tag">BOQ</span><span class="tag">Cost Estimation</span><span class="tag">Working Drawings</span></div>
           </article>
-          <article class="glass-card skill-card reveal">
+          <article class="glass-card skill-card">
             
             <h3>Quantity Takeoff</h3><p>Accurate material quantity takeoff from drawings — concrete, steel, brickwork and finishes.</p>
             <div class="skill-bar" role="img" aria-label="Proficiency: Advanced"><span style="--w:92%"></span></div>
             <p class="skill-level">Advanced</p>
             <div class="tags"><span class="tag">Concrete</span><span class="tag">Steel</span><span class="tag">Brickwork</span></div>
           </article>
-          <article class="glass-card skill-card reveal">
+          <article class="glass-card skill-card">
             
             <h3>Structural Design Basics</h3><p>Fundamentals of RCC structural design — beams, columns, slabs and footings.</p>
             <div class="skill-bar" role="img" aria-label="Proficiency: Working"><span style="--w:72%"></span></div>
             <p class="skill-level">Working</p>
             <div class="tags"><span class="tag">RCC</span><span class="tag">Design Basics</span></div>
           </article>
-          <article class="glass-card skill-card reveal">
+          <article class="glass-card skill-card">
             
             <h3>AI Agents &amp; Automation</h3><p>Designing AI agent workflows and automation that save real time in daily business work.</p>
             <div class="skill-bar" role="img" aria-label="Proficiency: Working"><span style="--w:72%"></span></div>
             <p class="skill-level">Working</p>
             <div class="tags"><span class="tag">AI Agents</span><span class="tag">Workflows</span></div>
           </article>
-          <article class="glass-card skill-card reveal">
+          <article class="glass-card skill-card">
             
             <h3>Content Systems</h3><p>Structured content planning and publishing systems for Facebook and LinkedIn.</p>
             <div class="skill-bar" role="img" aria-label="Proficiency: Working"><span style="--w:72%"></span></div>
             <p class="skill-level">Working</p>
             <div class="tags"><span class="tag">Facebook</span><span class="tag">LinkedIn</span></div>
           </article>
+          </div>
+          <div class="fan-controls">
+            <button class="fan-btn" id="fanPrev" type="button" aria-label="Previous skill">&#8249;</button>
+            <div class="fan-dots" id="fanDots" role="group" aria-label="Choose skill"></div>
+            <button class="fan-btn" id="fanNext" type="button" aria-label="Next skill">&#8250;</button>
+          </div>
+          <p class="fan-hint"><span class="fan-count" id="fanCount" aria-hidden="true">1 / 6</span> &middot; Swipe, tap a side card, or use the arrows</p>
         </div>
       </div>
     </section>
@@ -1465,6 +1524,86 @@ footer{border-top:1px solid var(--border);padding:38px 0 30px;background:var(--s
     var body='Name: '+name+'\n\n'+msg;
     window.location.href='mailto:zobaerhasan431@gmail.com?subject='+encodeURIComponent(subj||'Project enquiry — Portfolio')+'&body='+encodeURIComponent(body);
   });
+
+  // skills card-fan (CivilOS-style rotating fan)
+  (function(){
+    var stage=document.getElementById('fanStage'); if(!stage) return;
+    var cards=[].slice.call(stage.querySelectorAll('.skill-card'));
+    var n=cards.length, idx=0, timer=null, inView=false, hovering=false, focused=false, holdUntil=0;
+    var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var dotsBox=document.getElementById('fanDots'), count=document.getElementById('fanCount'), dots=[];
+    cards.forEach(function(c,i){
+      var t=c.querySelector('h3'); c.setAttribute('role','group');
+      c.setAttribute('aria-roledescription','slide');
+      c.setAttribute('aria-label',(i+1)+' of '+n+': '+(t?t.textContent:'Skill'));
+      var d=document.createElement('button'); d.type='button'; d.className='fan-dot';
+      d.setAttribute('aria-label','Show skill '+(i+1)+': '+(t?t.textContent:''));
+      d.addEventListener('click',function(){go(i);manual();});
+      dotsBox.appendChild(d); dots.push(d);
+      c.addEventListener('click',function(){
+        if(suppressClick) return;
+        var pos=parseInt(c.getAttribute('data-pos')||'0',10);
+        if(pos!==0){go(idx+pos);manual();}
+      });
+    });
+    function render(){
+      cards.forEach(function(c,i){
+        var d=((i-idx)%n+n)%n; if(d>n/2)d-=n;
+        var pos=Math.max(-2,Math.min(2,d));
+        c.setAttribute('data-pos',pos);
+        c.setAttribute('aria-hidden',Math.abs(d)>1?'true':'false');
+        c.tabIndex=(Math.abs(d)===1)?0:-1;
+      });
+      dots.forEach(function(d,i){d.classList.toggle('active',i===idx);d.setAttribute('aria-current',i===idx?'true':'false');});
+      count.textContent=(idx+1)+' / '+n;
+    }
+    function measure(){
+      var h=0; cards.forEach(function(c){h=Math.max(h,c.offsetHeight);});
+      if(h) stage.style.height=(h+34)+'px';
+    }
+    function go(i){idx=((i%n)+n)%n;render();}
+    function canAuto(){return !reduced&&inView&&!hovering&&!focused&&!document.hidden&&Date.now()>=holdUntil;}
+    function schedule(){
+      clearTimeout(timer);
+      if(reduced) return;
+      timer=setTimeout(function(){ if(canAuto()) go(idx+1); schedule(); },2800);
+    }
+    function manual(){holdUntil=Date.now()+4500; schedule();}
+    document.getElementById('fanPrev').addEventListener('click',function(){go(idx-1);manual();});
+    document.getElementById('fanNext').addEventListener('click',function(){go(idx+1);manual();});
+    stage.addEventListener('keydown',function(e){
+      if(e.key==='ArrowLeft'){e.preventDefault();go(idx-1);manual();}
+      else if(e.key==='ArrowRight'){e.preventDefault();go(idx+1);manual();}
+      else if((e.key==='Enter'||e.key===' ')&&document.activeElement&&document.activeElement.classList.contains('skill-card')){
+        var pos=parseInt(document.activeElement.getAttribute('data-pos')||'0',10);
+        if(pos!==0){e.preventDefault();go(idx+pos);manual();}
+      }
+    });
+    var fan=document.getElementById('skillsFan');
+    fan.addEventListener('pointerenter',function(){hovering=true;});
+    fan.addEventListener('pointerleave',function(){hovering=false;schedule();});
+    fan.addEventListener('focusin',function(){focused=true;});
+    fan.addEventListener('focusout',function(){focused=false;schedule();});
+    // horizontal swipe only; vertical page scroll passes through (touch-action:pan-y)
+    var sx=0,sy=0,swiping=false,suppressClick=false;
+    stage.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY;swiping=true;holdUntil=Date.now()+4500;});
+    stage.addEventListener('pointerup',function(e){
+      if(!swiping)return; swiping=false;
+      var dx=e.clientX-sx, dy=e.clientY-sy;
+      if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.4){
+        suppressClick=true; setTimeout(function(){suppressClick=false;},350);
+        go(idx+(dx<0?1:-1)); manual();
+      }
+    });
+    stage.addEventListener('pointercancel',function(){swiping=false;});
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){es.forEach(function(en){inView=en.isIntersecting;if(inView){measure();schedule();}});},{threshold:.3}).observe(fan);
+    } else {inView=true;}
+    document.addEventListener('visibilitychange',schedule);
+    var rz; window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(measure,120);});
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(measure);
+    render(); measure(); schedule();
+  })();
   document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>
