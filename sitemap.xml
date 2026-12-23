@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://zobaerio.github.io/zobaer-io/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zobaerio.github.io/zobaer-io/easylog/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zobaerio.github.io/zobaer-io/cell-core/</loc><lastmod>2026-12-23</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://zobaer-io.vercel.app/</loc><lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://zobaer-io.vercel.app/assets/hero-cut.svg</image:loc><image:title>MD Zobaer Hasan (Zobaerio) — civil engineer and full stack developer, Satkhira, Bangladesh</image:title></image:image>
+    <image:image><image:loc>https://zobaer-io.vercel.app/assets/photo-suit.svg</image:loc><image:title>MD Zobaer Hasan portrait — founder of Zobaerio Technologies</image:title></image:image>
+    <image:image><image:loc>https://zobaer-io.vercel.app/assets/projects/civilos.svg</image:loc><image:title>CivilOS AI — civil engineering platform by MD Zobaer Hasan</image:title></image:image>
+    <image:image><image:loc>https://zobaer-io.vercel.app/assets/projects/anyengine.svg</image:loc><image:title>AnyEngine — engineering tools hub delivered by Zobaerio Technologies</image:title></image:image>
+    <image:image><image:loc>https://zobaer-io.vercel.app/assets/projects/megamultishop.svg</image:loc><image:title>MegaMultiShop — Bangladesh online marketplace by Zobaerio Technologies</image:title></image:image>
+  </url>
+  <url><loc>https://zobaer-io.vercel.app/easylog/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://zobaer-io.vercel.app/cell-core/</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>

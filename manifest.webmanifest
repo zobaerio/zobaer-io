@@ -2,8 +2,8 @@
   "name": "MD Zobaer Hasan — Zobaerio Technologies Portfolio",
   "short_name": "Zobaerio",
   "description": "Official portfolio of MD Zobaer Hasan (Zobaerio), civil engineer and full stack developer from Satkhira, Bangladesh, founder of Zobaerio Technologies.",
-  "start_url": "/zobaer-io/",
-  "scope": "/zobaer-io/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#050a14",
   "theme_color": "#050a14",
@@ -15,5 +15,6 @@
       "type": "image/svg+xml",
       "purpose": "any"
     }
-  ]
+  ],
+  "id": "/"
 }

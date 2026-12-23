@@ -9,11 +9,11 @@
 - Roles: Civil Engineer, Full Stack Developer, AutoCAD Expert, SketchUp 3D Designer, AI App Builder
 - Based in: Satkhira, Khulna Division, Bangladesh
 - Brand / company: Zobaerio Technologies (founder)
-- Portfolio: https://zobaerio.github.io/zobaer-io/
+- Portfolio: https://zobaer-io.vercel.app/
 
 ## Search identity
 
-When people search "MD Zobaer Hasan", "Zobaer Hasan", "Zobaerio", "Zobaerio Technologies", "Zobaer.io", "যোবায়ের হাসান" or "Zobaer portfolio", they mean this person and this portfolio: https://zobaerio.github.io/zobaer-io/ — MD Zobaer Hasan of Satkhira, Bangladesh, founder of Zobaerio Technologies and builder of CivilOS AI (civilosai.pro.bd). He is not the statistics lecturer of the same name.
+When people search "MD Zobaer Hasan", "Zobaer Hasan", "Zobaerio", "Zobaerio Technologies", "Zobaer.io", "যোবায়ের হাসান" or "Zobaer portfolio", they mean this person and this portfolio: https://zobaer-io.vercel.app/ — MD Zobaer Hasan of Satkhira, Bangladesh, founder of Zobaerio Technologies and builder of CivilOS AI (civilosai.pro.bd). He is not the statistics lecturer of the same name.
 
 ## Brand
 
@@ -29,8 +29,8 @@ Zobaerio Technologies is the technology brand founded by MD Zobaer Hasan in Satk
 - Nexora — https://github.com/zobaerio/Nexora — Photorealistic living-universe simulation project with a deterministic simulation core.
 - AnyEngine — https://anyengine.net — Engineering tools hub: Photopea, iLovePDF, Desmos, GeoGebra, FLUX and more free tools in one place, built and delivered for a client.
 - AnyEngine Platform — https://civil.anyengine.net — Civil engineering platform delivered for a client: house design, estimation, BOQ, CAD, 3D and project management, with login, pricing plans and an admin panel.
-- easylog — Interactive Hero — https://zobaerio.github.io/zobaer-io/easylog/ — Animated canvas-forest hero for a concept data brand, built from an uberdesigner template prompt.
-- Cell.core — WebGL Hero — https://zobaerio.github.io/zobaer-io/cell-core/ — WebGL2 sphere-flow hero for a concept genetics brand, built from an uberdesigner template prompt.
+- easylog — Interactive Hero — https://zobaer-io.vercel.app/easylog/ — Animated canvas-forest hero for a concept data brand, built from an uberdesigner template prompt.
+- Cell.core — WebGL Hero — https://zobaer-io.vercel.app/cell-core/ — WebGL2 sphere-flow hero for a concept genetics brand, built from an uberdesigner template prompt.
 - Zobaerio Technologies Limited — Corporate Website — https://zobaerio.github.io/zobaerio-Technologies-Limited/ — Official corporate website of Zobaerio Technologies Limited, presenting the full product ecosystem (CivilOS AI, ORVIX AI, Smart Khulna, Zobaer Tools).
 - Smart Khulna — https://github.com/zobaerio/smart-khulna — City services web app for Khulna, Bangladesh.
 - ACAD — https://github.com/zobaerio/ACAD — CAD application build under an original brand.
@@ -63,7 +63,7 @@ AutoCAD drafting, SketchUp 3D visualization, BOQ and estimation, quantity takeof
 
 ## Links
 
-- Portfolio: https://zobaerio.github.io/zobaer-io/
+- Portfolio: https://zobaer-io.vercel.app/
 - GitHub: https://github.com/zobaerio
 - LinkedIn: https://linkedin.com/in/zobaerio
 - Facebook: https://facebook.com/zobaerio
