@@ -711,6 +711,64 @@ footer{border-top:1px solid var(--border);padding:38px 0 30px;background:var(--s
   .banner img,.project-card{transition:none}
 }
 
+/* ===== 2026-12-23 owner order: exactly 3 project cards per row (phone + desktop) ===== */
+.projects-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.project-card{min-width:0;height:100%}
+.project-card.featured{grid-column:auto}
+.project-card.featured .banner{aspect-ratio:16/10}
+.project-body{min-width:0}
+.project-cat{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.project-body h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3;overflow-wrap:anywhere}
+.project-body>p:not(.project-cat){display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;line-height:1.55}
+.project-link{white-space:nowrap;margin-top:auto}
+@media(max-width:1024px){
+  .projects-grid{gap:16px}
+  .project-body{padding:16px 16px 18px}
+  .project-body h3{font-size:1.02rem}
+  .project-body p{font-size:.87rem}
+  .domain-chip{font-size:.68rem;padding:4px 9px;left:10px;bottom:10px;max-width:calc(100% - 58px)}
+  .cover-tag{font-size:.66rem;padding:4px 9px;top:10px;left:10px}
+  .banner-open{width:32px;height:32px;right:10px;bottom:10px;font-size:.92rem;border-radius:10px}
+}
+/* phone: 3 compact premium cards per row at 360px */
+@media(max-width:700px){
+  .container{width:calc(100% - 20px)}
+  .projects-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .project-card{border-radius:14px;box-shadow:0 6px 18px rgba(2,0,12,.22)}
+  .project-card:hover{transform:none}
+  .banner{aspect-ratio:16/11}
+  .project-card.featured .banner{aspect-ratio:16/11}
+  .cover-tag{top:5px;left:5px;font-size:.52rem;padding:3px 6px;gap:4px;letter-spacing:.01em;max-width:calc(100% - 10px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cover-tag i{width:5px;height:5px;flex:none}
+  .domain-chip{display:none}
+  .banner-open{right:5px;bottom:5px;width:22px;height:22px;font-size:.68rem;border-radius:7px}
+  .project-body{padding:8px 8px 9px;gap:4px}
+  .project-cat{font-size:.47rem;letter-spacing:.05em}
+  .project-body h3{font-size:.78rem;line-height:1.28;min-height:2.56em}
+  .project-body p{font-size:.64rem}
+  .project-body>p:not(.project-cat){-webkit-line-clamp:5;line-height:1.45;min-height:7.25em}
+  .project-link{font-size:.66rem;padding:7px 4px;min-height:38px;border-radius:9px;margin-top:5px;gap:4px}
+  .filters{gap:7px;margin:20px 0 20px}
+  .filter-btn{padding:8px 12px;font-size:.8rem;min-height:40px}
+  /* other card grids: 2 compact columns on phone instead of 1 huge card */
+  .skills-grid,.services-grid,.steps-grid,.why-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .skills-grid .glass-card,.services-grid .glass-card,.steps-grid .glass-card,.why-grid .glass-card{padding:14px 13px;border-radius:15px;min-width:0}
+  .skills-grid h3,.services-grid h3,.steps-grid h3,.why-grid h3{font-size:.92rem;line-height:1.3;overflow-wrap:anywhere}
+  .skills-grid p,.services-grid p,.steps-grid p,.why-grid p{font-size:.78rem;line-height:1.5}
+  .bento-kicker{font-size:.6rem;letter-spacing:.12em}
+  .service-icon{width:36px;height:36px;border-radius:10px;margin-bottom:10px}
+  .service-icon svg{width:18px;height:18px}
+  .tag{font-size:.66rem;padding:3px 8px}
+  .skill-level{font-size:.66rem}
+  /* packages stay 1 column: long feature lists + CTA need full width to stay readable */
+  .pkg-grid{gap:14px}
+}
+@media(max-width:380px){
+  .project-body h3{font-size:.74rem}
+  .project-body p{font-size:.61rem}
+  .project-link{font-size:.62rem}
+}
+
 </style>
 </head>
 <body>
@@ -896,7 +954,7 @@ footer{border-top:1px solid var(--border);padding:38px 0 30px;background:var(--s
             <div class="project-body">
               <p class="project-cat">Platforms & Apps</p>
               <h3>CivilOS AI</h3><p>Flagship product of Zobaerio Technologies — an all-in-one civil engineering platform: house design, estimation, BOQ, CAD, 3D and project management.</p>
-              <a class="project-link" href="https://civilosai.pro.bd" target="_blank" rel="noopener noreferrer">Visit CivilOS AI →</a>
+              <a class="project-link" href="https://civilosai.pro.bd" target="_blank" rel="noopener noreferrer" aria-label="Visit CivilOS AI →">Visit Live →</a>
             </div>
           </article>
           <article class="project-card reveal" data-category="platforms" style="--g1:#f97316;--g2:#f43f5e">
@@ -909,7 +967,7 @@ footer{border-top:1px solid var(--border);padding:38px 0 30px;background:var(--s
             <div class="project-body">
               <p class="project-cat">Platforms & Apps</p>
               <h3>MegaMultiShop</h3><p>A Bangladesh online marketplace — fashion, electronics and everyday products with cash on delivery.</p>
-              <a class="project-link" href="https://megamultishop.vercel.app" target="_blank" rel="noopener noreferrer">Visit MegaMultiShop →</a>
+              <a class="project-link" href="https://megamultishop.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Visit MegaMultiShop →">Visit Live →</a>
             </div>
           </article>
           <article class="project-card reveal" data-category="platforms" style="--g1:#7c3aed;--g2:#db2777">
@@ -922,7 +980,7 @@ footer{border-top:1px solid var(--border);padding:38px 0 30px;background:var(--s
             <div class="project-body">
               <p class="project-cat">Platforms & Apps</p>
               <h3>NovaMart Global</h3><p>An international dropshipping store — 123 trending products across 13 categories, with an animated storefront, cart and checkout (card &amp; bank transfer) and an admin order panel.</p>
-              <a class="project-link" href="https://novamart-global.vercel.app/" target="_blank" rel="noopener noreferrer">Visit NovaMart Global →</a>
+              <a class="project-link" href="https://novamart-global.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit NovaMart Global →">Visit Live →</a>
             </div>
           </article>
           <article class="project-card reveal" data-category="platforms" style="--g1:#16a34a;--g2:#a3e635">
@@ -935,7 +993,7 @@ footer{border-top:1px solid var(--border);padding:38px 0 30px;background:var(--s
             <div class="project-body">
               <p class="project-cat">Platforms & Apps</p>
               <h3>HarvestMap</h3><p>A Canadian farm-food directory for Ontario — 253 verified listings across 79 towns and cities: farmers&#x27; markets, farm stands &amp; shops, U-Pick and CSA farms, with search, map browse and claim &amp; featured-listing requests for businesses.</p>
-              <a class="project-link" href="https://harvestmap.vercel.app" target="_blank" rel="noopener noreferrer">Visit HarvestMap →</a>
+              <a class="project-link" href="https://harvestmap.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Visit HarvestMap →">Visit Live →</a>
             </div>
           </article>
           <article class="project-card reveal" data-category="platforms" style="--g1:#0ea5e9;--g2:#6366f1">
@@ -948,7 +1006,7 @@ footer{border-top:1px solid var(--border);padding:38px 0 30px;background:var(--s
             <div class="project-body">
               <p class="project-cat">Platforms & Apps</p>
               <h3>OmniHotspot</h3><p>WiFi hotspot SaaS with a universal router adapter layer — OpenWrt, MikroTik and RADIUS support.</p>
-              <a class="project-link" href="https://wa.me/8801623334842" target="_blank" rel="noopener noreferrer">Ask for a demo →</a>
+              <a class="project-link" href="https://wa.me/8801623334842" target="_blank" rel="noopener noreferrer" aria-label="Ask for a demo →">Ask Demo →</a>
             </div>
           </article>
           <article class="project-card reveal" data-category="platforms" style="--g1:#8b5cf6;--g2:#ec4899">
@@ -961,7 +1019,7 @@ footer{border-top:1px solid var(--border);padding:38px 0 30px;background:var(--s
             <div class="project-body">
               <p class="project-cat">Platforms & Apps</p>
               <h3>Nexora</h3><p>A photorealistic living-universe simulation project, with a Godot testbed and a deterministic simulation core.</p>
-              <a class="project-link" href="https://github.com/zobaerio/Nexora" target="_blank" rel="noopener noreferrer">View Nexora on GitHub →</a>
+              <a class="project-link" href="https://github.com/zobaerio/Nexora" target="_blank" rel="noopener noreferrer" aria-label="View Nexora on GitHub →">GitHub →</a>
             </div>
           </article>
           <article class="project-card reveal" data-category="platforms" style="--g1:#10b981;--g2:#0ea5e9">
@@ -974,7 +1032,7 @@ footer{border-top:1px solid var(--border);padding:38px 0 30px;background:var(--s
             <div class="project-body">
               <p class="project-cat">Platforms & Apps</p>
               <h3>Smart Khulna</h3><p>A city services web app for Khulna, Bangladesh — local services and information in one place.</p>
-              <a class="project-link" href="https://wa.me/8801623334842" target="_blank" rel="noopener noreferrer">Ask for a demo →</a>
+              <a class="project-link" href="https://wa.me/8801623334842" target="_blank" rel="noopener noreferrer" aria-label="Ask for a demo →">Ask Demo →</a>
             </div>
           </article>
           <article class="project-card reveal" data-category="platforms" style="--g1:#eab308;--g2:#f97316">
@@ -987,33 +1045,33 @@ footer{border-top:1px solid var(--border);padding:38px 0 30px;background:var(--s
             <div class="project-body">
               <p class="project-cat">Platforms & Apps</p>
               <h3>ACAD</h3><p>A CAD application build — CAD functionality rebuilt under a fresh, original brand.</p>
-              <a class="project-link" href="https://github.com/zobaerio/ACAD" target="_blank" rel="noopener noreferrer">View ACAD on GitHub →</a>
+              <a class="project-link" href="https://github.com/zobaerio/ACAD" target="_blank" rel="noopener noreferrer" aria-label="View ACAD on GitHub →">GitHub →</a>
             </div>
           </article>
           <article class="project-card reveal" data-category="platforms" style="--g1:#ec4899;--g2:#8b5cf6">
             <a class="banner" href="https://muse.ai/s/littleverse-play-explore-grow-mxm7hxssxmcnc4/S81GjJ0VlCwcJba7w0N1bNotLje4VdELDR_UskLao3U" target="_blank" rel="noopener noreferrer" aria-label="Play LittleVerse: LittleVerse">
               <img src="assets/projects/littleverse.svg" alt="LittleVerse — live website banner" width="960" height="600" loading="lazy" decoding="async">
               <span class="banner-shade"></span>
-              <span class="cover-tag live"><i></i>Live demo</span><span class="domain-chip">muse.ai</span>
+              <span class="cover-tag live"><i></i>Live demo</span><span class="domain-chip">Play online</span>
               <span class="banner-open" aria-hidden="true">↗</span>
             </a>
             <div class="project-body">
               <p class="project-cat">Platforms & Apps</p>
               <h3>LittleVerse</h3><p>A kids&#x27; learning web app — play, explore and grow through interactive activities for children.</p>
-              <a class="project-link" href="https://muse.ai/s/littleverse-play-explore-grow-mxm7hxssxmcnc4/S81GjJ0VlCwcJba7w0N1bNotLje4VdELDR_UskLao3U" target="_blank" rel="noopener noreferrer">Play LittleVerse →</a>
+              <a class="project-link" href="https://muse.ai/s/littleverse-play-explore-grow-mxm7hxssxmcnc4/S81GjJ0VlCwcJba7w0N1bNotLje4VdELDR_UskLao3U" target="_blank" rel="noopener noreferrer" aria-label="Play LittleVerse →">Play Now →</a>
             </div>
           </article>
           <article class="project-card reveal" data-category="platforms" style="--g1:#006a4e;--g2:#f42a41">
             <a class="banner" href="https://muse.ai/s/project-deshi-mayhem-rxt7kwksjsxi9/oC5nVD0AnERL99vyJGfa82RSGlPv7nzzwlnPKAfEBDk" target="_blank" rel="noopener noreferrer" aria-label="Play Deshi Mayhem: PROJECT: DESHI MAYHEM">
               <img src="assets/projects/deshi-mayhem.svg" alt="PROJECT: DESHI MAYHEM — live website banner" width="960" height="600" loading="lazy" decoding="async">
               <span class="banner-shade"></span>
-              <span class="cover-tag live"><i></i>Live game</span><span class="domain-chip">muse.ai</span>
+              <span class="cover-tag live"><i></i>Live game</span><span class="domain-chip">Play online</span>
               <span class="banner-open" aria-hidden="true">↗</span>
             </a>
             <div class="project-body">
               <p class="project-cat">Platforms & Apps</p>
               <h3>PROJECT: DESHI MAYHEM</h3><p>বাংলাদেশে শান্তিতে থাকা অসম্ভব! A Bangladeshi 3D open-world comedy life-simulator game — village + city map, rickshaw, CNG and bus driving, 10 story missions, voice talking with NPCs in Bangla and police wanted stars. Playable in the phone browser, no download.</p>
-              <a class="project-link" href="https://muse.ai/s/project-deshi-mayhem-rxt7kwksjsxi9/oC5nVD0AnERL99vyJGfa82RSGlPv7nzzwlnPKAfEBDk" target="_blank" rel="noopener noreferrer">Play Deshi Mayhem →</a>
+              <a class="project-link" href="https://muse.ai/s/project-deshi-mayhem-rxt7kwksjsxi9/oC5nVD0AnERL99vyJGfa82RSGlPv7nzzwlnPKAfEBDk" target="_blank" rel="noopener noreferrer" aria-label="Play Deshi Mayhem →">Play Now →</a>
             </div>
           </article>
           <article class="project-card reveal" data-category="websites" style="--g1:#06b6d4;--g2:#2563eb">
@@ -1026,7 +1084,7 @@ footer{border-top:1px solid var(--border);padding:38px 0 30px;background:var(--s
             <div class="project-body">
               <p class="project-cat">Websites & Landing Pages</p>
               <h3>AnyEngine</h3><p>Engineering tools hub at anyengine.net — Photopea, iLovePDF, Desmos, GeoGebra, FLUX and more free tools in one place, with the AnyEngine Platform one tap away. Built and delivered for a client.</p>
-              <a class="project-link" href="https://anyengine.net" target="_blank" rel="noopener noreferrer">Visit anyengine.net →</a>
+              <a class="project-link" href="https://anyengine.net" target="_blank" rel="noopener noreferrer" aria-label="Visit anyengine.net →">Visit Live →</a>
             </div>
           </article>
           <article class="project-card reveal" data-category="platforms" style="--g1:#1d4ed8;--g2:#06b6d4">
@@ -1039,20 +1097,20 @@ footer{border-top:1px solid var(--border);padding:38px 0 30px;background:var(--s
             <div class="project-body">
               <p class="project-cat">Platforms & Apps</p>
               <h3>AnyEngine Platform — civil.anyengine.net</h3><p>Civil engineering platform delivered for a client — house design, estimation, BOQ, CAD, 3D and project management, with login, pricing plans and an admin panel.</p>
-              <a class="project-link" href="https://civil.anyengine.net" target="_blank" rel="noopener noreferrer">Visit civil.anyengine.net →</a>
+              <a class="project-link" href="https://civil.anyengine.net" target="_blank" rel="noopener noreferrer" aria-label="Visit civil.anyengine.net →">Visit Live →</a>
             </div>
           </article>
           <article class="project-card reveal" data-category="websites" style="--g1:#3b82f6;--g2:#8b5cf6">
             <a class="banner" href="https://muse.ai/s/tony-s-mowers-sales-repair-dc01424a-fxs7hxaxlkixtxd7/SY9TU-wNXFnYVO5ZdvehwI36tWfzrhpe2hA050R3KXM" target="_blank" rel="noopener noreferrer" aria-label="See a live demo: USA Business Demo Websites">
               <img src="assets/projects/usa-demo.svg" alt="USA Business Demo Websites — live website banner" width="960" height="600" loading="lazy" decoding="async">
               <span class="banner-shade"></span>
-              <span class="cover-tag live"><i></i>Live demo</span><span class="domain-chip">muse.ai</span>
+              <span class="cover-tag live"><i></i>Live demo</span><span class="domain-chip">Live demo site</span>
               <span class="banner-open" aria-hidden="true">↗</span>
             </a>
             <div class="project-body">
               <p class="project-cat">Websites & Landing Pages</p>
               <h3>USA Business Demo Websites</h3><p>10 niche demo websites built for US local businesses — roofing, house cleaning, lawn care, barber shop, auto detailing, wedding cakes, landscaping and mower repair.</p>
-              <a class="project-link" href="https://muse.ai/s/tony-s-mowers-sales-repair-dc01424a-fxs7hxaxlkixtxd7/SY9TU-wNXFnYVO5ZdvehwI36tWfzrhpe2hA050R3KXM" target="_blank" rel="noopener noreferrer">See a live demo →</a>
+              <a class="project-link" href="https://muse.ai/s/tony-s-mowers-sales-repair-dc01424a-fxs7hxaxlkixtxd7/SY9TU-wNXFnYVO5ZdvehwI36tWfzrhpe2hA050R3KXM" target="_blank" rel="noopener noreferrer" aria-label="See a live demo →">Live Demo →</a>
             </div>
           </article>
           <article class="project-card reveal" data-category="websites" style="--g1:#f43f5e;--g2:#f97316">
@@ -1065,7 +1123,7 @@ footer{border-top:1px solid var(--border);padding:38px 0 30px;background:var(--s
             <div class="project-body">
               <p class="project-cat">Websites & Landing Pages</p>
               <h3>Smart Living USA</h3><p>A US home and lifestyle Facebook media brand — content planning, design and scheduled publishing.</p>
-              <a class="project-link" href="https://www.facebook.com/profile.php?id=1419892434542830" target="_blank" rel="noopener noreferrer">Visit the Facebook Page →</a>
+              <a class="project-link" href="https://www.facebook.com/profile.php?id=1419892434542830" target="_blank" rel="noopener noreferrer" aria-label="Visit the Facebook Page →">Visit Page →</a>
             </div>
           </article>
           <article class="project-card reveal" data-category="websites" style="--g1:#22d3ee;--g2:#34d399">
@@ -1078,7 +1136,7 @@ footer{border-top:1px solid var(--border);padding:38px 0 30px;background:var(--s
             <div class="project-body">
               <p class="project-cat">Websites & Landing Pages</p>
               <h3>This Portfolio — Live Website</h3><p>The official portfolio website of MD Zobaer Hasan — this very site, hand-built in pure HTML, CSS and JavaScript.</p>
-              <a class="project-link" href="https://zobaerio.github.io/zobaer-io/" target="_blank" rel="noopener noreferrer">Visit live portfolio →</a>
+              <a class="project-link" href="https://zobaerio.github.io/zobaer-io/" target="_blank" rel="noopener noreferrer" aria-label="Visit live portfolio →">Visit Live →</a>
             </div>
           </article>
           <article class="project-card reveal" data-category="websites" style="--g1:#84cc16;--g2:#0d9488">
@@ -1091,7 +1149,7 @@ footer{border-top:1px solid var(--border);padding:38px 0 30px;background:var(--s
             <div class="project-body">
               <p class="project-cat">Websites & Landing Pages</p>
               <h3>easylog — Interactive Hero</h3><p>Animated canvas-forest hero for a concept data brand, built from an uberdesigner template prompt.</p>
-              <a class="project-link" href="https://zobaerio.github.io/zobaer-io/easylog/" target="_blank" rel="noopener noreferrer">Visit easylog →</a>
+              <a class="project-link" href="https://zobaerio.github.io/zobaer-io/easylog/" target="_blank" rel="noopener noreferrer" aria-label="Visit easylog →">Visit Live →</a>
             </div>
           </article>
           <article class="project-card reveal" data-category="websites" style="--g1:#6366f1;--g2:#06b6d4">
@@ -1104,7 +1162,7 @@ footer{border-top:1px solid var(--border);padding:38px 0 30px;background:var(--s
             <div class="project-body">
               <p class="project-cat">Websites & Landing Pages</p>
               <h3>Cell.core — WebGL Hero</h3><p>WebGL2 sphere-flow hero for a concept genetics brand, built from an uberdesigner template prompt.</p>
-              <a class="project-link" href="https://zobaerio.github.io/zobaer-io/cell-core/" target="_blank" rel="noopener noreferrer">Visit Cell.core →</a>
+              <a class="project-link" href="https://zobaerio.github.io/zobaer-io/cell-core/" target="_blank" rel="noopener noreferrer" aria-label="Visit Cell.core →">Visit Live →</a>
             </div>
           </article>
           <article class="project-card reveal" data-category="websites" style="--g1:#1d4ed8;--g2:#0ea5e9">
@@ -1117,20 +1175,20 @@ footer{border-top:1px solid var(--border);padding:38px 0 30px;background:var(--s
             <div class="project-body">
               <p class="project-cat">Websites & Landing Pages</p>
               <h3>Zobaerio Technologies Limited — Corporate Website</h3><p>The official corporate website of Zobaerio Technologies Limited — a cinematic dark-navy site presenting the full product ecosystem: CivilOS AI, ORVIX AI, Smart Khulna, Zobaer Tools and more.</p>
-              <a class="project-link" href="https://zobaerio.github.io/zobaerio-Technologies-Limited/" target="_blank" rel="noopener noreferrer">Visit the company website →</a>
+              <a class="project-link" href="https://zobaerio.github.io/zobaerio-Technologies-Limited/" target="_blank" rel="noopener noreferrer" aria-label="Visit the company website →">Visit Live →</a>
             </div>
           </article>
           <article class="project-card reveal" data-category="websites" style="--g1:#170505;--g2:#dc2626">
             <a class="banner" href="https://muse.ai/s/mountain-bike-website-gm7kwxf9xfxfuxc/hkZPFFtJKTO7Vl8zQZSFnk4OVWoabpyn1EW2E_UvOqk" target="_blank" rel="noopener noreferrer" aria-label="Visit VELOX: VELOX — Animated e-MTB Website">
               <img src="assets/projects/velox.svg" alt="VELOX — Animated e-MTB Website — live website banner" width="960" height="600" loading="lazy" decoding="async">
               <span class="banner-shade"></span>
-              <span class="cover-tag live"><i></i>Live demo</span><span class="domain-chip">muse.ai</span>
+              <span class="cover-tag live"><i></i>Live demo</span><span class="domain-chip">Live demo site</span>
               <span class="banner-open" aria-hidden="true">↗</span>
             </a>
             <div class="project-body">
               <p class="project-cat">Websites & Landing Pages</p>
               <h3>VELOX — Animated e-MTB Website</h3><p>Scroll-driven animated product site for an electric mountain-bike brand — the bike stays centre-stage and rotates as you scroll, three model colour themes (APEX, TEMPEST, SOLARIS) recolour the whole page, with count-up stats, a specs card and a working pre-order modal.</p>
-              <a class="project-link" href="https://muse.ai/s/mountain-bike-website-gm7kwxf9xfxfuxc/hkZPFFtJKTO7Vl8zQZSFnk4OVWoabpyn1EW2E_UvOqk" target="_blank" rel="noopener noreferrer">Visit VELOX →</a>
+              <a class="project-link" href="https://muse.ai/s/mountain-bike-website-gm7kwxf9xfxfuxc/hkZPFFtJKTO7Vl8zQZSFnk4OVWoabpyn1EW2E_UvOqk" target="_blank" rel="noopener noreferrer" aria-label="Visit VELOX →">Visit Live →</a>
             </div>
           </article>
           <article class="project-card reveal" data-category="civil" style="--g1:#64748b;--g2:#2563eb">
@@ -1143,7 +1201,7 @@ footer{border-top:1px solid var(--border);padding:38px 0 30px;background:var(--s
             <div class="project-body">
               <p class="project-cat">Civil & 3D Work</p>
               <h3>5-Story Residential Building</h3><p>A structural and architectural design project for a 5-story residential building.</p>
-              <a class="project-link" href="https://wa.me/8801623334842" target="_blank" rel="noopener noreferrer">Discuss a project like this →</a>
+              <a class="project-link" href="https://wa.me/8801623334842" target="_blank" rel="noopener noreferrer" aria-label="Discuss a project like this →">Discuss →</a>
             </div>
           </article>
           <article class="project-card reveal" data-category="civil" style="--g1:#0ea5e9;--g2:#10b981">
@@ -1156,7 +1214,7 @@ footer{border-top:1px solid var(--border);padding:38px 0 30px;background:var(--s
             <div class="project-body">
               <p class="project-cat">Civil & 3D Work</p>
               <h3>Residential Floor Plan — AutoCAD</h3><p>Residential floor plans and working drawings prepared in AutoCAD to construction standards.</p>
-              <a class="project-link" href="https://wa.me/8801623334842" target="_blank" rel="noopener noreferrer">Discuss a project like this →</a>
+              <a class="project-link" href="https://wa.me/8801623334842" target="_blank" rel="noopener noreferrer" aria-label="Discuss a project like this →">Discuss →</a>
             </div>
           </article>
           <article class="project-card reveal" data-category="civil" style="--g1:#8b5cf6;--g2:#06b6d4">
@@ -1169,7 +1227,7 @@ footer{border-top:1px solid var(--border);padding:38px 0 30px;background:var(--s
             <div class="project-body">
               <p class="project-cat">Civil & 3D Work</p>
               <h3>Modern Villa — 3D Visualization</h3><p>A modern villa designed and visualized in SketchUp — 3D building model and render.</p>
-              <a class="project-link" href="https://wa.me/8801623334842" target="_blank" rel="noopener noreferrer">Discuss a project like this →</a>
+              <a class="project-link" href="https://wa.me/8801623334842" target="_blank" rel="noopener noreferrer" aria-label="Discuss a project like this →">Discuss →</a>
             </div>
           </article>
           <article class="project-card reveal" data-category="civil" style="--g1:#f59e0b;--g2:#ef4444">
@@ -1182,7 +1240,7 @@ footer{border-top:1px solid var(--border);padding:38px 0 30px;background:var(--s
             <div class="project-body">
               <p class="project-cat">Civil & 3D Work</p>
               <h3>House Design &amp; Floor Plans</h3><p>Ongoing client service work — house design and floor plans using AutoCAD drafting and SketchUp 3D modeling.</p>
-              <a class="project-link" href="https://wa.me/8801623334842" target="_blank" rel="noopener noreferrer">Discuss a project like this →</a>
+              <a class="project-link" href="https://wa.me/8801623334842" target="_blank" rel="noopener noreferrer" aria-label="Discuss a project like this →">Discuss →</a>
             </div>
           </article>
         </div>
