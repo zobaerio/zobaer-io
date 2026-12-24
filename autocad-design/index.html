@@ -121,7 +121,7 @@ footer a{color:#dbeafe;font-weight:650}
 .boq .bnote{color:var(--mut);line-height:1.6;font-size:.88rem;margin:7px 0 12px}
 .bwrap{overflow-x:auto}
 .boq table{width:100%;border-collapse:collapse;font-size:.86rem;background:#fff}
-.boq th,.boq td{border:1px solid var(--line);padding:8px 9px;text-align:left}
+.boq th,.boq td{border:1px solid var(--line);padding:7px 6px;text-align:left}
 .boq th{white-space:nowrap}
 .boq th{background:#0b1e3f;color:#fff}
 .boq tr.tot td{background:#e8f0fe;font-weight:850}
@@ -548,7 +548,7 @@ function planSVG(p,big){
  /* Simple true AutoCAD-style 2D plan: walls, columns, doors, windows,
     stair lines, dimensions only — NO interior/furniture/fixtures. */
  const L=dgLayout(p),{Wb,Db,rooms,poly,voids,shape}=L;
- const W=400,H=384,INK2='#14181f',NAV='#123a6d',GREY='#5b6572';
+ const W=400,H=404,INK2='#14181f',NAV='#123a6d',GREY='#5b6572';
  const s=Math.min(266/Wb,232/Db),bw=Wb*s,bh=Db*s,bx=(W-bw)/2+8,by=70,frontY=by+bh;
  const R=rooms.map(r=>({...r,X:bx+r.x*s,Y:by+r.y*s,W:r.w*s,H:r.h*s}));
  const polyPts=poly.map(pt=>[bx+pt[0]*s,by+pt[1]*s]);
@@ -665,9 +665,20 @@ function planSVG(p,big){
    g+=`<text x="${dxS-4}" y="${dg1(y+(rowSeg[i+1]-f)*s/2)}" font-size="7.6" font-weight="700" fill="${INK2}" text-anchor="middle" transform="rotate(-90 ${dg1(dxS-4)} ${dg1(y+(rowSeg[i+1]-f)*s/2)})">${dgFt(rowSeg[i+1]-f)}</text>`;});
  g+=tick(dxT,by)+tick(dxT,frontY)
    +`<text x="${dxT-5}" y="${dg1(by+bh/2)}" font-size="8.8" font-weight="800" fill="${INK2}" text-anchor="middle" transform="rotate(-90 ${dg1(dxT-5)} ${dg1(by+bh/2)})" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">${dgFt(Db)}</text>`;
+ /* dimension strings: bottom + right (all sides, reference style) */
+ const dyB=frontY+17;
+ g+=dgL(bx,dyB,bx+bw,dyB,INK2,1);
+ colSeg.forEach((f,i)=>{const x=bx+f*s;g+=tick(x,dyB);
+  if(i<colSeg.length-1&&colSeg[i+1]-f>3.2)
+   g+=dgT(x+(colSeg[i+1]-f)*s/2,dyB+11,dgFt(colSeg[i+1]-f),7.6,INK2,700);});
+ const dxR=bx+bw+14;
+ g+=dgL(dxR,by,dxR,frontY,INK2,1);
+ rowSeg.forEach((f,i)=>{const y=by+f*s;g+=tick(dxR,y);
+  if(i<rowSeg.length-1)
+   g+=`<text x="${dxR+9}" y="${dg1(y+(rowSeg[i+1]-f)*s/2)}" font-size="7.6" font-weight="700" fill="${INK2}" text-anchor="middle" transform="rotate(-90 ${dg1(dxR+9)} ${dg1(y+(rowSeg[i+1]-f)*s/2)})">${dgFt(rowSeg[i+1]-f)}</text>`;});
  /* north arrow + plot/setback note */
  g+=dgC(W-22,30,13,'#ffffff',NAV,1.4)+dgP([[W-22,20],[W-17,35],[W-22,31],[W-27,35]],NAV)+dgT(W-22,54,'N',9,NAV,800);
- if(big)g+=dgT(36,336,`PLOT ${shapeDims(p)} · ${SHAPE_LABEL[shape].toUpperCase()} · SETBACK 5'/3' (TYPICAL)`,7.8,GREY,700,'start');
+ if(big)g+=dgT(36,354,`PLOT ${shapeDims(p)} · ${SHAPE_LABEL[shape].toUpperCase()} · SETBACK 5'/3' (TYPICAL)`,7.8,GREY,700,'start');
  /* title strip */
  g+=dgR(0,H-36,W,36,'#0b1e3f');
  g+=dgT(12,H-21,`${p.code} · GROUND FLOOR PLAN`,10.5,'#ffffff',800,'start');
@@ -788,6 +799,20 @@ const dimV=(x,y1,y2,label,fs)=>dgL(x,y1,x,y2,'#334155',1.1)
  +`<text x="${x-5}" y="${dg1((y1+y2)/2)}" font-size="${fs||10}" font-weight="750" fill="#17263f" text-anchor="middle" transform="rotate(-90 ${x-5} ${dg1((y1+y2)/2)})" style="paint-order:stroke" stroke="#fdfdfa" stroke-width="3.5">${label}</text>`;
 const bubble=(x,y,t)=>dgC(x,y,10.5,'#ffffff',NAVY,1.8)+dgT(x,y+4,t,10.5,NAVY,800);
 const northArrow=(x,y)=>dgC(x,y,14,'#ffffff',NAVY,1.6)+dgP([[x,y-11],[x+4.5,y+6],[x,y+2],[x-4.5,y+6]],NAVY)+dgT(x,y+25,'N',10,NAVY,800);
+
+/* Schedule table (reference style): header band + rows, clean */
+function schedTable(x,y,w,title,heads,rows,colW){
+ let g=dgR(x,y,w,24,NAVY,'',0,5)+dgT(x+w/2,y+16.5,title,11.5,'#ffffff',800);
+ const hy=y+24;let cx=x;
+ g+=dgR(x,hy,w,20,'#dbe7f5','#9db9dd',1);
+ heads.forEach((h,i)=>{g+=dgT(cx+colW[i]/2,hy+14,h,9.5,NAVY,800);cx+=colW[i];});
+ rows.forEach((r,ri)=>{const ry=hy+20+ri*21;let rx=x;
+  g+=dgR(x,ry,w,21,ri%2?'#f4f8fd':'#ffffff','#c7d6ea',.9);
+  r.forEach((c,i)=>{g+=dgT(rx+colW[i]/2,ry+14.5,String(c),9.5,INK,i===0?800:650);rx+=colW[i];});});
+ return g;
+}
+const schedH=rows=>24+20+rows*21;
+
 function gridInfo(p){
  const L=dgLayout(p),Wb=L.Wb,Db=L.Db;
  const nx=Math.max(3,Math.round(Wb/12)+1),ny=Math.max(4,Math.round(Db/12)+1);
@@ -806,7 +831,7 @@ const footSize=(i,j,nx,ny)=>{const c=(i===0||i===nx-1)&&(j===0||j===ny-1),e=i===
 
 function gridSVG(p,mode){
  const gi=gridInfo(p),{Wb,Db,nx,ny,spX,spY}=gi,uid='g'+p.seed+(mode==='footing'?'F':'C');
- const W=400,H=492,s=Math.min(228/Wb,252/Db),bw=Wb*s,bh=Db*s,x0=200-bw/2,y0=120;
+ const W=400,H=716,s=Math.min(228/Wb,252/Db),bw=Wb*s,bh=Db*s,x0=200-bw/2,y0=120;
  const gx=i=>x0+i*bw/(nx-1),gy=j=>y0+j*bh/(ny-1);
  let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${mode} layout ${p.code}"><defs>
  <pattern id="${uid}hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fde9c8"/><line x1="0" y1="0" x2="0" y2="6" stroke="#d97706" stroke-width="1.5"/></pattern>
@@ -824,6 +849,9 @@ function gridSVG(p,mode){
  g+=dimH(x0,x0+bw,62,dgFt(Wb),11);
  for(let j=0;j<ny-1;j++)g+=dimV(x0-42,gy(j),gy(j+1),dgFt(spY),10);
  g+=dimV(Math.max(24,x0-64),y0,y0+bh,dgFt(Db),11);
+ /* marking dimensions: bottom + right (all sides) */
+ for(let i=0;i<nx-1;i++)g+=dimH(gx(i),gx(i+1),y0+bh+44,dgFt(spX),9.5);
+ for(let j=0;j<ny-1;j++)g+=dimV(x0+bw+42,gy(j),gy(j+1),dgFt(spY),9.5);
  /* beam / tie-beam centre lines: only between real columns inside footprint */
  const colSet=new Set(gi.cols.map(colKey));
  gi.cols.forEach(c=>{
@@ -850,7 +878,7 @@ function gridSVG(p,mode){
  if(mode==='footing'){const my=y0+bh/2;
   g+=dgC(W-22,my,10,'#fff','#dc2626',1.8)+dgT(W-22,my+4,"A'",9.5,'#dc2626',800)+dgP([[W-32,my-5],[W-44,my],[W-32,my+5]],'#dc2626');}
  /* legend */
- const ly=y0+bh+44;
+ const ly=y0+bh+60;
  g+=dgR(24,ly,W-48,34,'#f1f6fd','#b9cde8',1.2,6);
  if(mode==='footing'){
   g+=dgR(36,ly+9,16,16,`url(#${uid}hatch)`,'#92400e',1.8);
@@ -860,6 +888,26 @@ function gridSVG(p,mode){
   g+=dgR(36,ly+9,16,16,`url(#${uid}col)`,INK,2);
   g+=dgT(60,ly+22,'Column (typical): corner 10"×10" · edge 10"×12" · inner 12"×12"',10,INK,700,'start');
   g+=dgT(36,ly+52,'┄ Beam centre line · stair opening shown · grid '+dgFt(spX)+' × '+dgFt(spY),10,'#475569',650,'start');
+ }
+ /* schedule table (reference style) */
+ const cnt={corner:0,edge:0,inner:0};
+ gi.cols.forEach(c=>{const co=(c.i===0||c.i===nx-1)&&(c.j===0||c.j===ny-1),ed=c.i===0||c.j===0||c.i===nx-1||c.j===ny-1;
+  cnt[co?'corner':ed?'edge':'inner']++;});
+ const sy=ly+68;
+ if(mode==='footing'){
+  g+=schedTable(24,sy,352,'FOOTING SCHEDULE (TYPICAL)',['Mark','Type','Size (L × B × D)','Reinforcement','Nos'],
+   [['F1','Corner',"4'-6\" × 4'-6\" × 1'-3\"",'12mm @ 6" both ways',cnt.corner],
+    ['F2','Edge',"5'-0\" × 5'-0\" × 1'-6\"",'12mm @ 6" both ways',cnt.edge],
+    ['F3','Inner',"6'-0\" × 6'-0\" × 1'-9\"",'16mm @ 6" both ways',cnt.inner]],
+   [48,56,112,104,32]);
+  g+=dgT(24,sy+schedH(3)+18,'PCC 3" thick · founding depth 5\'-0" below GL · cover 3" bottom (typical).',9.5,'#475569',650,'start');
+ }else{
+  g+=schedTable(24,sy,352,'COLUMN SCHEDULE (TYPICAL)',['Mark','Type','Size','Main bars','Ties','Nos'],
+   [['C1','Corner','10" × 10"','8–16mm','8mm @ 6" c/c',cnt.corner],
+    ['C2','Edge','10" × 12"','8–16mm','8mm @ 6" c/c',cnt.edge],
+    ['C3','Inner','12" × 12"','10–16mm','8mm @ 6" c/c',cnt.inner]],
+   [48,58,72,72,70,32]);
+  g+=dgT(24,sy+schedH(3)+18,'Setting-out from grid centre lines · lap at mid-height · cover 1½" (typical).',9.5,'#475569',650,'start');
  }
  g+=titleStrip(p,W,H,`${p.code} · ${mode==='footing'?'FOOTING (TYPICAL)':'COLUMN LAYOUT'} · Zobaerio`,
    `${dgFt(Wb)} × ${dgFt(Db)} · NTS`);
@@ -1074,7 +1122,7 @@ const cadHead=(p,title,H,uid)=>`<svg viewBox="0 0 400 ${H}" role="img" aria-labe
 +sheetBar(52,16,296,title);
 const cadFoot=(p,H,left,right)=>titleStrip(p,400,H,left,right||'NTS — PRELIMINARY / TYPICAL')+'</svg>';
 function beamLayoutSVG(p){
- const gi=gridInfo(p),{Wb,Db,nx,ny,spX,spY}=gi,H=520;
+ const gi=gridInfo(p),{Wb,Db,nx,ny,spX,spY}=gi,H=716;
  let g=cadHead(p,'S-103 · Beam Layout Plan',H,'bl'+p.seed)+northArrow(366,34);
  const s=Math.min(232/Wb,300/Db),bw=Wb*s,bh=Db*s,x0=200-bw/2,y0=118;
  const gx=i=>x0+i*bw/(nx-1),gy=j=>y0+j*bh/(ny-1);
@@ -1095,6 +1143,13 @@ function beamLayoutSVG(p){
  const ly=y0+bh+42;
  g+=dgR(24,ly,352,44,'#f1f6fd','#b9cde8',1.2,6)+dgT(36,ly+19,'Beam B1 (main) 10" × 18" · B2 (secondary) 10" × 15" (typical)',10,INK,750,'start')
   +dgT(36,ly+37,'Blue grid = structural grid · marks B1…B'+bn+' · see Beam Detail S-106',9.5,'#475569',650,'start');
+ const bsy=ly+58;
+ g+=schedTable(24,bsy,352,'BEAM SCHEDULE (TYPICAL)',['Mark','Size','Top bars','Bottom bars','Stirrup'],
+  [['B1','10" × 18"','2–12mm + 2–16mm ext.','3–16mm','8mm @ 4/6"'],
+   ['B2','10" × 15"','2–12mm + 2–12mm ext.','3–12mm','8mm @ 6"'],
+   ['GB','10" × 15"','2–12mm','2–12mm','8mm @ 6"']],
+  [48,72,104,72,56]);
+ g+=dgT(24,bsy+schedH(3)+18,'Stirrup closer (4" c/c) near supports · cover 1½" · see Beam Detail S-106.',9.5,'#475569',650,'start');
  return g+cadFoot(p,H,`${p.code} · BEAM LAYOUT · Zobaerio`,`Grid ${dgFt(spX)} × ${dgFt(spY)} · NTS`);
 }
 function slabSVG(p){
@@ -1307,7 +1362,7 @@ function footingDetailSVG(p){
  return g+cadFoot(p,H,`${p.code} · FOOTING DETAIL (TYPICAL)`);
 }
 function beamDetailSVG(p){
- const gi=gridInfo(p),H=540,uid='bd'+p.seed;let g=cadHead(p,'S-106 · Beam Reinforcement Detail',H,uid);
+ const gi=gridInfo(p),H=792,uid='bd'+p.seed;let g=cadHead(p,'S-106 · Beam Reinforcement Detail',H,uid);
  g+=dgT(200,74,'Beam B1 — Longitudinal Section (typical span '+dgFt(gi.spX)+')',12,NAVY,800);
  const x1=64,x2=336,yt=150,yb=226;
  g+=dgR(x1-24,104,30,190,`url(#${uid}conc)`,INK,2.6)+dgR(x2-6,104,30,190,`url(#${uid}conc)`,INK,2.6);
@@ -1336,6 +1391,15 @@ function beamDetailSVG(p){
  g+=dgT(238,448,'B2 secondary: 10" × 15"',10,INK,700,'start');
  g+=dgT(238,472,'Clear cover 1½" · stirrup 8mm',10,'#475569',650,'start');
  g+=dgT(238,494,'Conceptual — verify by analysis.',9.5,'#991b1b',700,'start');
+ /* lintel beam design table by opening (reference style) */
+ const lty=540;
+ g+=sheetBar(96,lty,208,'Lintel Beam Design');
+ g+=schedTable(24,lty+42,352,'LINTEL TABLE (TYPICAL) — OPENING WIDTH',['Wall','Up to 4\'','4\'–7\'','7\'–10\'','10\'–13\''],
+  [['4.5" wall','8mm–4 nos','10mm–4 nos','12mm–4 nos','12mm–4 nos'],
+   ['9" wall','10mm 2+2','10/12mm 2+2','10+12mm 2+2','12mm 2+2']],
+  [72,70,70,70,70]);
+ g+=dgT(24,lty+42+schedH(2)+20,'Lintel depth 6" (4.5" wall) / 9" (9" wall) · bearing 9" each side min.',9.5,'#475569',650,'start');
+ g+=dgT(24,lty+42+schedH(2)+38,'Stirrup 8mm @ 6" c/c · extra bars at mid-span for wide openings (typical).',9.5,'#475569',650,'start');
  return g+cadFoot(p,H,`${p.code} · BEAM DETAIL (TYPICAL)`);
 }
 function stairSVG(p){
@@ -1573,10 +1637,12 @@ function boqHTML(p){
  return `<div class="boq">
  <h3>Preliminary BOQ &amp; Cost Estimate — ${p.code}</h3>
  <p class="bnote">${shapeLabel(p)} · building ${dgFt(b.Wb)} × ${dgFt(b.Db)} · footprint ${b.A.toLocaleString()} sqft · ${p.floors} storey · total floor area ${b.T.toLocaleString()} sqft. Quantities from stated areas; rates are <b>preliminary BD assumptions</b> for budgeting only — not a final estimate or certified calculation.</p>
- <div class="bwrap"><table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>
- ${b.rows.map(r=>`<tr><td>${r.item}</td><td>${r.qty.toLocaleString()} ${r.unit}</td><td>${fmt(r.rate)}</td><td>${fmt(r.amount)}</td></tr>`).join('')}
- <tr class="tot"><td>Preliminary total</td><td colspan="2">≈ ${fmt(Math.round(b.total/b.T))} / sqft</td><td>${fmt(b.total)}</td></tr>
+ <div class="bwrap"><table style="font-size:.72rem;table-layout:fixed"><colgroup><col style="width:7%"><col style="width:33%"><col style="width:11%"><col style="width:14%"><col style="width:13%"><col style="width:22%"></colgroup><thead><tr><th>Sl</th><th>Item of work</th><th>Unit</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>
+ ${b.rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.item}</td><td>${r.unit}</td><td>${r.qty.toLocaleString()}</td><td>${fmt(r.rate)}</td><td>${fmt(r.amount)}</td></tr>`).join('')}
+ <tr><td colspan="5">Subtotal (preliminary)</td><td>${fmt(b.total)}</td></tr>
+ <tr class="tot"><td colspan="5">Preliminary total ≈ ${fmt(Math.round(b.total/b.T))} / sqft</td><td>${fmt(b.total)}</td></tr>
  </tbody></table></div>
+ <p class="bnote">Detailed estimation format: item, unit, quantity, rate, amount. Contingency, approval and utility charges excluded. Final BOQ from approved drawings and current market rates.</p>
  <h3 style="margin-top:18px">Door / Window Schedule</h3>
  <div class="bwrap"><table><thead><tr><th>Mark</th><th>Type</th><th>Size</th><th>Nos</th><th>Material</th></tr></thead><tbody>
  ${scheduleData(p).map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}
