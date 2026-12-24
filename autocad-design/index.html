@@ -48,10 +48,10 @@ h1 .g{background:linear-gradient(90deg,#7db4ff,#fff);-webkit-background-clip:tex
 .tools input,.tools select{padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:.9rem;min-width:0}
 .tools input{flex:1 1 160px}
 .count{color:var(--mut);font-size:.86rem;margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:10px 0 30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px 0 30px}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(11,30,63,.16)}
-.thumb{background:#eef4ff;border-bottom:1px solid var(--line);aspect-ratio:4/3.4;display:grid;place-items:center;padding:6px}
+.thumb{background:#eef4ff;border-bottom:1px solid var(--line);aspect-ratio:2/1;display:grid;place-items:center;padding:6px}
 .thumb svg{width:100%;height:100%}
 .thumb.photo{padding:0;position:relative;overflow:hidden;background:#0b1e3f}
 .thumb.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
@@ -65,9 +65,11 @@ h1 .g{background:linear-gradient(90deg,#7db4ff,#fff);-webkit-background-clip:tex
 .stageimg{width:100%;border-radius:12px;display:block}
 .stagecap{color:var(--mut);font-size:.84rem;line-height:1.6;margin:9px 2px 14px}
 @media(max-width:640px){.flagimgs{grid-template-columns:1fr}.vizchip{font-size:.5rem;padding:2px 6px}}
-.cbody{padding:11px;display:flex;flex-direction:column;gap:5px;flex:1}
+.cbody{padding:8px 10px 9px;display:flex;flex-direction:column;gap:3px;flex:1}
+.prow{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.card .price{margin-top:0}
 .code{font-size:.66rem;font-weight:800;letter-spacing:.14em;color:var(--blue)}
-.card h3{font-size:.92rem;line-height:1.3}
+.card h3{font-size:.85rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
 .meta{font-size:.74rem;color:var(--mut);line-height:1.5}
 .price{margin-top:auto;font-weight:850;font-size:1rem}
 .price small{color:var(--mut);font-weight:600;font-size:.68rem;display:block}
@@ -131,11 +133,12 @@ footer a{color:#dbeafe;font-weight:650}
  .tblock{grid-template-columns:1fr}
  nav a{padding:7px 9px;font-size:.78rem}
  .hero{padding-top:102px}
- .grid{gap:8px}
- .cbody{padding:8px}
- .card h3{font-size:.76rem}
+ .grid{gap:7px}
+ .thumb{aspect-ratio:16/11}
+ .cbody{padding:6px 7px 7px}
+ .card h3{font-size:.7rem}
  .meta{font-size:.64rem}
- .price{font-size:.86rem}
+ .price{font-size:.78rem}
  .card .btn{padding:8px 4px;font-size:.72rem}
  .incl{grid-template-columns:1fr}
  .checkout{grid-template-columns:1fr}
@@ -1470,13 +1473,10 @@ const extAlt=p=>`${p.floors}-storey house exterior — 3D visualization (concept
 function planStage(p){return planSVG(p,true)+`<div style="margin-top:12px">${furnishedSVG(p)}</div><p class="stagecap"><b>Furnished view of this exact plan.</b> Same ${shapeLabel(p).toLowerCase()} layout, same rooms, walls, doors and windows as the AutoCAD 2D drawing above — shown furnished so you can feel the space. Column, footing, beam, slab and BOQ in the other tabs are all generated from this same footprint.</p>`}
 function isoStage(p){return `<img draggable="false" class="stageimg" src="${extFor(p)}" alt="${extAlt(p)}" loading="lazy"><p class="stagecap"><b>3D concept visualization</b> — final elevation matches your selected design/plot. This ${p.floors}-storey ${shapeLabel(p).toLowerCase()} concept shows the style; order the 3D Elevation add-on for a render of your exact house.</p>`}
 function cardHTML(p){
- return `<article class="card" data-code="${p.code}" tabindex="0" role="button" aria-label="View ${p.name} ${p.code}">
-  <div class="thumb photo"><span class="tagchip">${tagFor(p)}</span><img draggable="false" src="${BOARDS[p.code]||extFor(p)}" alt="${BOARDS[p.code]?p.code+' presentation board preview':extAlt(p)}" loading="lazy" style="object-position:${BOARDS[p.code]?'50% 18%':['30% 50%','50% 50%','70% 50%'][p.seed%3]}"><span class="vizchip">${BOARDS[p.code]?'2D + 3D Board':'3D · Concept'}</span></div>
-  <div class="cbody"><span class="code">${p.code} · ${p.facing} Facing</span>
-  <h3>${p.name}</h3>
-  <p class="meta"><b style="color:var(--blue)">${shapeLabel(p)}</b><br>${shapeDims(p)} plot · ${p.katha} katha<br>${p.floors} storey · ${p.beds} bed · ${p.baths} bath<br>${Math.round(dgLayout(p).area).toLocaleString()} sqft / floor</p>
-  <p class="price">${fmt(p.price)}<small>Full set DWG + PDF</small></p>
-  <span class="btn">View Details</span></div></article>`;
+ return `<article class="card" data-code="${p.code}" tabindex="0" role="button" aria-label="${p.name}, ${fmt(p.price)} — view details">
+  <div class="thumb photo"><img draggable="false" src="${BOARDS[p.code]||extFor(p)}" alt="${BOARDS[p.code]?p.code+' presentation board preview':extAlt(p)}" loading="lazy" style="object-position:${BOARDS[p.code]?'50% 18%':['30% 50%','50% 50%','70% 50%'][p.seed%3]}">${BOARDS[p.code]?'<span class="vizchip">2D + 3D Board</span>':''}</div>
+  <div class="cbody"><h3>${p.name}</h3>
+  <div class="prow"><span class="price">${fmt(p.price)}</span><button type="button" class="sharebtn shareicon" aria-label="Share ${p.name}" onclick="event.stopPropagation();shareDesign('${p.code}')" onkeydown="event.stopPropagation()">↗</button></div></div></article>`;
 }
 function render(){
  const q=$('#q').value.toLowerCase(),fl=$('#fFloor').value,bd=$('#fBed').value,so=$('#fSort').value,sh=$('#fShape').value;
@@ -1659,6 +1659,8 @@ if(location.hash){const c=location.hash.slice(1).toUpperCase();if(PLANS.some(p=>
 .sharebtn{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--blue,#2563eb);background:#fff;color:var(--blue,#2563eb);font-weight:700;font-size:.86rem;cursor:pointer}
 .sharebtn:active{transform:scale(.97)}
 .card .sharebtn{width:100%;justify-content:center}
+.card .shareicon{width:26px;height:26px;flex:0 0 26px;margin:0;padding:0;border-radius:50%;font-size:.8rem;line-height:1;justify-content:center}
+@media(max-width:640px){.card .shareicon{width:22px;height:22px;flex-basis:22px;font-size:.7rem}.vizchip{font-size:.46rem;padding:2px 5px;left:4px;bottom:4px}}
 .modalshare{margin:10px 0 2px}
 .flagshare{margin:12px 0}
 .sharemenu{position:fixed;inset:0;background:rgba(10,20,40,.55);z-index:9999;display:flex;align-items:flex-end;justify-content:center}
