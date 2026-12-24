@@ -990,6 +990,245 @@ function stairSectionSVG(p){
  return g+'</svg>';
 }
 
+/* ===== Separate CAD sheets (v9): one drawing per tab ===== */
+const cadHead=(p,title,H,uid)=>`<svg viewBox="0 0 400 ${H}" role="img" aria-label="${title} ${p.code}"><defs>
+<pattern id="${uid}conc" width="11" height="11" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="#eef1f5"/><circle cx="3" cy="4" r="1" fill="#9fb0c3"/><path d="M7 9l2.4-3 2 3z" fill="#b9c7d8"/></pattern>
+<pattern id="${uid}earth" width="12" height="9" patternUnits="userSpaceOnUse"><rect width="12" height="9" fill="#f0e7d3"/><path d="M0 9L6 2M6 9L12 2" stroke="#b39b72" stroke-width="1.1"/></pattern>
+<pattern id="${uid}hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ffffff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#64748b" stroke-width="1.2"/></pattern>
+</defs>`+dgR(0,0,400,H,'#ffffff')+dgR(7,7,386,H-14,'none',INK,1.8)+dgR(11,11,378,H-22,'none','#cbd5e1',.8)
++sheetBar(52,16,296,title);
+const cadFoot=(p,H,left,right)=>titleStrip(p,400,H,left,right||'NTS — PRELIMINARY / TYPICAL')+'</svg>';
+function beamLayoutSVG(p){
+ const gi=gridInfo(p),{Wb,Db,nx,ny,spX,spY}=gi,H=520;
+ let g=cadHead(p,'S-103 · Beam Layout Plan',H,'bl'+p.seed)+northArrow(366,34);
+ const s=Math.min(232/Wb,300/Db),bw=Wb*s,bh=Db*s,x0=200-bw/2,y0=118;
+ const gx=i=>x0+i*bw/(nx-1),gy=j=>y0+j*bh/(ny-1);
+ for(let i=0;i<nx;i++){g+=dgL(gx(i),y0-14,gx(i),y0+bh+14,'#2563eb',1,' stroke-dasharray="12 4 2 4" opacity=".65"');g+=bubble(gx(i),y0-25,String.fromCharCode(65+i))+bubble(gx(i),y0+bh+25,String.fromCharCode(65+i));}
+ for(let j=0;j<ny;j++){g+=dgL(x0-14,gy(j),x0+bw+14,gy(j),'#2563eb',1,' stroke-dasharray="12 4 2 4" opacity=".65"');g+=bubble(x0-25,gy(j),''+(j+1))+bubble(x0+bw+25,gy(j),''+(j+1));}
+ for(let i=0;i<nx-1;i++)g+=dimH(gx(i),gx(i+1),y0-40,dgFt(spX),9.5);
+ g+=dimH(x0,x0+bw,60,dgFt(Wb),11);
+ for(let j=0;j<ny-1;j++)g+=dimV(x0-40,gy(j),gy(j+1),dgFt(spY),9.5);
+ const cs=new Set(gi.cols.map(colKey));let bn=0;
+ gi.cols.forEach(c=>{
+  if(cs.has((c.i+1)+','+c.j)){bn++;g+=dgL(gx(c.i),gy(c.j),gx(c.i+1),gy(c.j),'#1d4ed8',7)+dgL(gx(c.i),gy(c.j),gx(c.i+1),gy(c.j),'#fff',1.1,' stroke-dasharray="7 5"');
+   g+=dgT((gx(c.i)+gx(c.i+1))/2,gy(c.j)-8,'B'+bn,9.5,NAVY,800,'middle',' style="paint-order:stroke" stroke="#fff" stroke-width="3.5"');}
+  if(cs.has(c.i+','+(c.j+1))){bn++;g+=dgL(gx(c.i),gy(c.j),gx(c.i),gy(c.j+1),'#1d4ed8',7)+dgL(gx(c.i),gy(c.j),gx(c.i),gy(c.j+1),'#fff',1.1,' stroke-dasharray="7 5"');
+   g+=dgT(gx(c.i)+10,(gy(c.j)+gy(c.j+1))/2,'B'+bn,9,NAVY,800,'start',' style="paint-order:stroke" stroke="#fff" stroke-width="3.5"');}});
+ g+=dgP(gi.L.poly.map(pt=>[x0+pt[0]*s,y0+pt[1]*s]),'none',INK,3);
+ if(gi.stair){const r=gi.stair;g+=dgR(x0+r.x*s,y0+r.y*s,r.w*s,r.h*s,'rgba(255,255,255,.85)',NAVY,1.6,0,' stroke-dasharray="5 3"')+dgT(x0+(r.x+r.w/2)*s,y0+(r.y+r.h/2)*s+3,'STAIR OPENING',8.5,NAVY,800);}
+ gi.cols.forEach(c=>g+=dgR(gx(c.i)-6.5,gy(c.j)-6.5,13,13,INK,INK,1.4)+dgT(gx(c.i)+9,gy(c.j)-8,'C'+c.n,8.5,NAVY,750,'start',' style="paint-order:stroke" stroke="#fff" stroke-width="3"'));
+ const ly=y0+bh+42;
+ g+=dgR(24,ly,352,44,'#f1f6fd','#b9cde8',1.2,6)+dgT(36,ly+19,'Beam B1 (main) 10" × 18" · B2 (secondary) 10" × 15" (typical)',10,INK,750,'start')
+  +dgT(36,ly+37,'Blue grid = structural grid · marks B1…B'+bn+' · see Beam Detail S-106',9.5,'#475569',650,'start');
+ return g+cadFoot(p,H,`${p.code} · BEAM LAYOUT · Zobaerio`,`Grid ${dgFt(spX)} × ${dgFt(spY)} · NTS`);
+}
+function slabSVG(p){
+ const gi=gridInfo(p),{Wb,Db,nx,ny}=gi,H=520,uid='sl'+p.seed;
+ let g=cadHead(p,'S-104 · Slab Reinforcement Plan',H,uid)+northArrow(366,34);
+ const s=Math.min(248/Wb,292/Db),bw=Wb*s,bh=Db*s,x0=200-bw/2,y0=104;
+ const pts=gi.L.poly.map(pt=>[x0+pt[0]*s,y0+pt[1]*s]);
+ g+=`<defs><clipPath id="${uid}clip"><polygon points="${pts.map(q=>dg1(q[0])+','+dg1(q[1])).join(' ')}"/></clipPath></defs>`;
+ for(let i=0;i<nx;i++){const x=x0+i*bw/(nx-1);g+=dgL(x,y0-12,x,y0+bh+12,'#2563eb',1,' stroke-dasharray="12 4 2 4" opacity=".6"')+bubble(x,y0-22,String.fromCharCode(65+i));}
+ for(let j=0;j<ny;j++){const y=y0+j*bh/(ny-1);g+=dgL(x0-12,y,x0+bw+12,y,'#2563eb',1,' stroke-dasharray="12 4 2 4" opacity=".6"')+bubble(x0-23,y,''+(j+1));}
+ g+=dgP(pts,'#f8fafc',INK,3);
+ g+='<g clip-path="url(#'+uid+'clip)">';
+ for(let i=1;i<nx-1;i++){const x=x0+bw*i/(nx-1);g+=dgL(x,y0,x,y0+bh,'#2563eb',6,' opacity=".5"');}
+ for(let j=1;j<ny-1;j++){const y=y0+bh*j/(ny-1);g+=dgL(x0,y,x0+bw,y,'#2563eb',6,' opacity=".5"');}
+ for(let x=x0+11;x<x0+bw-5;x+=16)g+=dgL(x,y0+6,x,y0+bh-6,'#dc2626',1.6,' opacity=".75"');
+ for(let y=y0+11;y<y0+bh-5;y+=20)g+=dgL(x0+6,y,x0+bw-6,y,'#2563eb',1.1,' opacity=".5"');
+ g+='</g>'+dgP(pts,'none',INK,3);
+ if(gi.stair){const r=gi.stair;g+=dgR(x0+r.x*s,y0+r.y*s,r.w*s,r.h*s,'rgba(255,255,255,.88)',NAVY,1.6,0,' stroke-dasharray="5 3"')+dgT(x0+(r.x+r.w/2)*s,y0+(r.y+r.h/2)*s+3,'STAIR OPENING',8.5,NAVY,800);}
+ gi.cols.forEach(c=>g+=dgR(x0+c.x*s-6,y0+c.y*s-6,12,12,INK,INK,1.2));
+ const cy=y0+bh+34;
+ g+=`<path d="M ${x0+6} ${cy} L ${x0+48} ${cy} L ${x0+78} ${cy-16} L ${x0+bw-78} ${cy-16} L ${x0+bw-48} ${cy} L ${x0+bw-6} ${cy}" fill="none" stroke="#991b1b" stroke-width="3"/>`;
+ g+=dgL(x0,cy+8,x0+bw,cy+8,'#64748b',1.4)+dgT(200,cy+26,'Crank / bent-up bars at supports',10,'#7f1d1d',750);
+ g+=dgT(24,cy+50,'Slab 5" thick · main 10mm @ 6" c/c · distribution 8mm @ 8" c/c',10,INK,750,'start');
+ g+=dgT(24,cy+68,'Extra top bars over supports · clear cover ¾" (typical)',9.5,'#475569',650,'start');
+ return g+cadFoot(p,H,`${p.code} · SLAB REINFORCEMENT · Zobaerio`);
+}
+function columnDetailSVG(p){
+ const H=520,uid='cd'+p.seed;let g=cadHead(p,'S-107 · Column Reinforcement Detail',H,uid);
+ g+=dgT(112,76,'Column Section C1 (typical)',12.5,NAVY,800);
+ g+=dgR(58,96,108,124,`url(#${uid}conc)`,INK,3)+dgR(71,109,82,98,'none','#dc2626',2.8,10);
+ [[84,122],[112,122],[140,122],[84,158],[140,158],[84,194],[112,194],[140,194]].forEach(c=>g+=dgC(c[0],c[1],7.5,INK)+dgC(c[0]-2.4,c[1]-2.4,2.1,'#7db4ff'));
+ g+=dimH(58,166,238,'10"',10.5)+dimV(184,96,220,'12"',10.5);
+ g+=dgT(112,262,'8–16mm main bars',10.5,INK,750)+dgT(112,280,'Tie 8mm @ 6" c/c · cover 1½"',10,'#475569',700);
+ g+=dgT(296,76,'Column Cage Elevation',12.5,NAVY,800);
+ const cx=268,cw=56,cy0=96,cy1=392;
+ g+=dgR(cx,cy0,cw,cy1-cy0,`url(#${uid}conc)`,INK,2.8);
+ g+=dgL(cx+11,cy0-16,cx+11,cy1+18,INK,3.4)+dgL(cx+cw-11,cy0-16,cx+cw-11,cy1+18,INK,3.4);
+ for(let y=cy0+10;y<cy1-8;y+=24)g+=dgR(cx+7,y,cw-14,9,'none','#dc2626',1.9,3);
+ g+=dgL(cx-34,cy0,cx+cw+34,cy0,'#334155',1.4,' stroke-dasharray="8 4"')+dgT(cx+cw+36,cy0+4,'Beam soffit',9.5,INK,700,'start');
+ g+=dgL(cx-34,cy1,cx+cw+34,cy1,'#334155',1.4,' stroke-dasharray="8 4"')+dgT(cx+cw+36,cy1+4,'Floor level',9.5,INK,700,'start');
+ g+=dgL(cx+cw,cy0+72,352,cy0+60,'#64748b',1.1)+dgT(386,cy0+56,'Tie 8mm',10,INK,750,'end')+dgT(386,cy0+72,'@ 6" c/c',10,INK,750,'end');
+ g+=dgL(cx+cw,cy1-52,352,cy1-44,'#64748b',1.1)+dgT(386,cy1-48,'8–16mm',10,INK,750,'end')+dgT(386,cy1-32,'main bars',10,INK,750,'end');
+ g+=dgT(24,330,'Column schedule (typical):',11,NAVY,800,'start');
+ g+=dgT(24,354,'Corner 10"×10" · Edge 10"×12" · Inner 12"×12"',10,INK,700,'start');
+ g+=dgT(24,376,'Lap splice at mid-height zone only;',10,'#475569',650,'start');
+ g+=dgT(24,394,'ties closer @ 4" c/c near joints (typical).',10,'#475569',650,'start');
+ g+=dgT(24,428,'Conceptual detail — final column size &',9.5,'#991b1b',700,'start');
+ g+=dgT(24,446,'reinforcement from structural analysis.',9.5,'#991b1b',700,'start');
+ return g+cadFoot(p,H,`${p.code} · COLUMN DETAIL (TYPICAL)`);
+}
+function footingDetailSVG(p){
+ const H=560,uid='fd'+p.seed;let g=cadHead(p,'S-108 · Isolated Footing Detail',H,uid);
+ g+=dgT(200,74,'Footing Section A–A′ (typical)',12.5,NAVY,800);
+ const gl=168,fx=76,fw=248;
+ g+=dgR(20,gl,360,150,`url(#${uid}earth)`,'none');
+ g+=dgL(18,gl,382,gl,'#6d4c41',2.6)+dgT(380,gl-8,'GL',10,'#6d4c41',800,'end');
+ g+=dgL(18,gl-36,382,gl-36,'#2563eb',1.2,' stroke-dasharray="8 4"')+dgT(22,gl-44,'Plinth level +2\'-6"',10,'#1d4ed8',750,'start');
+ g+=dgR(181,82,38,gl-82+52,`url(#${uid}conc)`,INK,2.8);
+ [104,132,160].forEach(y=>g+=dgR(185,y,30,8,'none','#dc2626',1.8,3));
+ g+=dgL(190,82,190,286,INK,3.2)+dgL(210,82,210,286,INK,3.2);
+ g+=dgL(219,104,300,96,'#64748b',1.1)+dgT(386,100,'Column 10"×12"',10,INK,750,'end');
+ g+=dgL(219,140,300,146,'#64748b',1.1)+dgT(386,150,'Starter bars',10,INK,750,'end');
+ g+=dgP([[fx+42,238],[fx+fw-42,238],[fx+fw-8,300],[fx+8,300]],`url(#${uid}conc)`,INK,3);
+ g+=dgR(fx,300,fw,11,'#b6c2d2','#64748b',1.4);
+ g+=dgL(fx+16,286,fx+fw-16,286,'#dc2626',3.8)+dgL(fx+16,286,fx+16,264,'#dc2626',3.2)+dgL(fx+fw-16,286,fx+fw-16,264,'#dc2626',3.2);
+ for(let i=0;i<9;i++)g+=dgC(fx+26+i*(fw-52)/8,286,4.2,'#991b1b');
+ g+=dimH(fx+8,fx+fw-8,338,'5\'-0" × 5\'-0" × 1\'-6" thick (typical)',10.5);
+ g+=dimV(356,gl,311,'5\'-0"',10.5);
+ g+=dgT(24,368,'Bottom mat: 12mm @ 6" c/c both ways · hooks up at ends',10,INK,750,'start');
+ g+=dgT(24,390,'PCC / blinding 3" thick · clear cover 3" bottom, 2" sides',10,'#475569',650,'start');
+ g+=dgT(112,430,'Footing Plan',11.5,NAVY,800);
+ g+=dgR(58,442,108,58,`url(#${uid}hatch)`,INK,2.4)+dgR(96,456,32,30,INK,INK,1.4);
+ g+=dgL(48,471,176,471,'#dc2626',1,' stroke-dasharray="7 4"')+dgL(112,434,112,508,'#dc2626',1,' stroke-dasharray="7 4"');
+ g+=dgT(112,516,'',9,INK,700);
+ g+=dgT(238,452,'Footing sizes (typical):',10.5,NAVY,800,'start');
+ g+=dgT(238,474,'Corner 4\'-6" sq · Edge 5\'-0" sq',10,INK,700,'start');
+ g+=dgT(238,494,'Inner 6\'-0" sq · founding depth 5\'-0"',10,INK,700,'start');
+ return g+cadFoot(p,H,`${p.code} · FOOTING DETAIL (TYPICAL)`);
+}
+function beamDetailSVG(p){
+ const gi=gridInfo(p),H=540,uid='bd'+p.seed;let g=cadHead(p,'S-106 · Beam Reinforcement Detail',H,uid);
+ g+=dgT(200,74,'Beam B1 — Longitudinal Section (typical span '+dgFt(gi.spX)+')',12,NAVY,800);
+ const x1=64,x2=336,yt=150,yb=226;
+ g+=dgR(x1-24,104,30,190,`url(#${uid}conc)`,INK,2.6)+dgR(x2-6,104,30,190,`url(#${uid}conc)`,INK,2.6);
+ g+=dgT(x1-9,96,'C1',10,NAVY,800)+dgT(x2+9,96,'C2',10,NAVY,800);
+ g+=dgR(x1,yt,x2-x1,yb-yt,`url(#${uid}conc)`,INK,3);
+ g+=dgR(x1-24,yt-16,x2-x1+54,16,'#dbe4ef',INK,2)+dgT(200,yt-24,'Slab 5" thick',10,'#475569',750);
+ /* longitudinal bars */
+ g+=dgL(x1-14,yt+14,x2+14,yt+14,INK,3.4)+dgL(x1-14,yt+26,x2+14,yt+26,INK,2.6);
+ g+=dgL(x1-14,yb-14,x2+14,yb-14,INK,3.8)+dgL(x1-14,yb-27,x2+14,yb-27,INK,2.8);
+ g+=dgL(x1+8,yt+14,x1+8,yb-14,INK,2.4)+dgL(x2-8,yt+14,x2-8,yb-14,INK,2.4);
+ /* stirrup zones: close near supports, wider mid */
+ for(let x=x1+16;x<x1+76;x+=13)g+=dgL(x,yt+7,x,yb-7,'#dc2626',2);
+ for(let x=x1+92;x<x2-84;x+=24)g+=dgL(x,yt+7,x,yb-7,'#dc2626',1.8);
+ for(let x=x2-72;x<x2-10;x+=13)g+=dgL(x,yt+7,x,yb-7,'#dc2626',2);
+ g+=dimH(x1,x2,yb+30,'Clear span ≈ '+dgFt(gi.spX-1),10.5);
+ g+=dgT(x1+34,yb+56,'8mm @ 4" c/c',9,'#991b1b',750)+dgT(200,yb+56,'Stirrup 8mm @ 6" c/c mid',9,'#991b1b',750)+dgT(x2-34,yb+56,'8mm @ 4" c/c',9,'#991b1b',750);
+ g+=dgT(24,330,'Top bars: 2–12mm continuous + 2–16mm extra over supports',10,INK,750,'start');
+ g+=dgT(24,352,'Bottom bars: 3–16mm · anchorage into column (typical)',10,INK,750,'start');
+ /* cross section */
+ g+=dgT(112,398,'Beam Cross-Section B1',12,NAVY,800);
+ g+=dgR(76,414,58,86,`url(#${uid}conc)`,INK,3)+dgR(84,422,42,70,'none','#dc2626',2.4,6);
+ [92,105,118].forEach(x=>g+=dgC(x,478,5.6,INK));
+ [92,118].forEach(x=>g+=dgC(x,434,4.4,INK));
+ g+=dimH(76,134,514,'10"',10)+dimV(150,414,500,'18"',10);
+ g+=dgT(238,424,'B1 main beam: 10" × 18"',10.5,INK,800,'start');
+ g+=dgT(238,448,'B2 secondary: 10" × 15"',10,INK,700,'start');
+ g+=dgT(238,472,'Clear cover 1½" · stirrup 8mm',10,'#475569',650,'start');
+ g+=dgT(238,494,'Conceptual — verify by analysis.',9.5,'#991b1b',700,'start');
+ return g+cadFoot(p,H,`${p.code} · BEAM DETAIL (TYPICAL)`);
+}
+function stairSVG(p){
+ const H=540,uid='st'+p.seed;let g=cadHead(p,'S-105 · Staircase Plan & Section',H,uid);
+ g+=dgT(200,74,'Staircase Section — Dog-Legged (typical)',12.5,NAVY,800);
+ const baseY=300,stepH=10,stepW=15,xa=34;
+ let pts=[[xa,baseY]];
+ for(let i=0;i<10;i++){pts.push([xa+(i+1)*stepW,baseY-i*stepH],[xa+(i+1)*stepW,baseY-(i+1)*stepH]);}
+ const landX=xa+10*stepW,landY=baseY-10*stepH;
+ g+=dgP([...pts,[landX+36,landY],[landX+36,landY+17],[xa+36,baseY-2]],`url(#${uid}conc)`,INK,2.6);
+ let pts2=[[landX+36,landY]];
+ for(let i=0;i<9;i++){pts2.push([landX+36-(i+1)*stepW,landY-i*stepH],[landX+36-(i+1)*stepW,landY-(i+1)*stepH]);}
+ const topX=landX+36-9*stepW,topY=landY-10*stepH;
+ g+=dgP([...pts2,[topX-stepW,topY],[topX-stepW,topY+17],[landX+12,landY+15],[landX+36,landY+17]],'#d7e3f2',INK,2.6);
+ g+=dgL(xa+8,baseY-36,landX-4,landY-32,'#7c4a21',3.4)+dgL(landX+28,landY-32,topX-6,topY-28,'#7c4a21',3.4);
+ for(let i=0;i<=5;i++){const x=xa+10+i*(landX-xa-22)/5,y=baseY-8-i*9.4;g+=dgL(x,y,x,y-27,'#7c4a21',2);}
+ for(let i=0;i<=5;i++){const x=landX+24-i*(landX-topX+18)/5,y=landY-6-i*9.4;g+=dgL(x,y,x,y-25,'#7c4a21',2);}
+ g+=dgL(16,baseY,386,baseY,'#334155',1.5)+dgT(384,baseY-7,'FFL ±0\'-0"',10,INK,800,'end');
+ g+=dgL(16,topY,386,topY,'#334155',1.2,' stroke-dasharray="8 4"')+dgT(384,topY-7,'FFL +10\'-0"',10,INK,800,'end');
+ g+=dgL(landX+42,landY,386,landY,'#94a3b8',1,' stroke-dasharray="6 4"')+dgT(384,landY-7,'Landing +5\'-0"',9.5,'#475569',750,'end');
+ g+=dimV(24,topY,baseY,'10\'-0"',10.5);
+ g+=dgT(24,baseY+30,'Tread 10" · Riser 6" × 20 = 10\'-0" · flight width 3\'-6"',10.5,INK,800,'start');
+ g+=dgT(24,baseY+52,'Waist slab 5" · railing 3\'-0" high · headroom ≥ 6\'-6" (typical)',10,'#475569',650,'start');
+ /* plan */
+ const ix=52,iy=392,iw=150,ih=104;
+ g+=dgT(ix+iw/2,iy-12,'Stair Plan',11.5,NAVY,800);
+ g+=dgR(ix,iy,iw,ih,'#ffffff',INK,2.4);
+ for(let i=1;i<10;i++){g+=dgL(ix+5,iy+ih*i/10,ix+iw/2-5,iy+ih*i/10,'#64748b',1.2);g+=dgL(ix+iw/2+5,iy+ih*i/10,ix+iw-5,iy+ih*i/10,'#64748b',1.2);}
+ g+=dgL(ix+iw/2,iy+5,ix+iw/2,iy+ih-5,NAVY,2.6);
+ g+=dgL(ix+iw/4,iy+ih-16,ix+iw/4,iy+24,NAVY,2.4)+dgP([[ix+iw/4-4,iy+26],[ix+iw/4+4,iy+26],[ix+iw/4,iy+15]],NAVY);
+ g+=dgT(ix+iw/4,iy+ih-22,'UP',10,NAVY,800,'middle',' style="paint-order:stroke" stroke="#fff" stroke-width="3"');
+ g+=dgT(ix+iw*0.75,iy+ih/2+4,'DOWN',9.5,'#475569',800);
+ g+=dgT(232,414,'Stair position matches',10.5,INK,800,'start');
+ g+=dgT(232,438,'floor plan + column/beam',10,'#475569',650,'start');
+ g+=dgT(232,458,'layout of same building.',10,'#475569',650,'start');
+ g+=dgT(232,478,'Opening trimmed by beams.',10,'#475569',650,'start');
+ return g+cadFoot(p,H,`${p.code} · STAIRCASE DETAIL · Zobaerio`);
+}
+function sectionSVG(p){
+ const floors=Math.min(p.floors,6),H=520,uid='se'+p.seed;
+ let g=cadHead(p,'A-201 · Building Section A–A′',H,uid);
+ const gx=92,gw=200,gy=430,fh=Math.min(52,300/floors);
+ g+=dgR(20,gy,360,34,`url(#${uid}earth)`,'none');
+ g+=dgL(18,gy,382,gy,'#6d4c41',2.6)+dgT(380,gy-8,'GL',10,'#6d4c41',800,'end');
+ [gx+2,gx+gw/2-16,gx+gw-34].forEach(x=>g+=dgP([[x-8,gy+30],[x+40,gy+30],[x+30,gy+8],[x+2,gy+8]],'#fde9c8','#92400e',2));
+ g+=dgL(18,gy-20,382,gy-20,'#2563eb',1.2,' stroke-dasharray="8 4"')+dgT(20,gy-27,'Plinth +1\'-6"',9.5,'#1d4ed8',750,'start');
+ const colXs=[gx,gx+gw/2-7,gx+gw-14];
+ for(let f=0;f<floors;f++){const yb=gy-20-f*fh,yt=yb-fh;
+  colXs.forEach(x=>g+=dgR(x,yt,14,fh,`url(#${uid}conc)`,INK,2.2));
+  g+=dgR(gx,yt-8,gw,9,'#cbd5e1',INK,2.2);
+  g+=dgR(gx+34,yt+10,36,fh-20,'#d8f1ff','#33506e',1.5)+dgL(gx+52,yt+10,gx+52,yt+fh-10,'#33506e',1.2);
+  g+=dgR(gx+gw-70,yt+10,36,fh-20,'#d8f1ff','#33506e',1.5)+dgL(gx+gw-52,yt+10,gx+gw-52,yt+fh-10,'#33506e',1.2);
+  let zp=`M ${gx+gw/2+14} ${yb}`;
+  for(let i=0;i<5;i++)zp+=` L ${gx+gw/2+14+(i+1)*10} ${yb-i*fh/5} L ${gx+gw/2+14+(i+1)*10} ${yb-(i+1)*fh/5}`;
+  g+=`<path d="${zp}" fill="none" stroke="#7c4a21" stroke-width="2.6"/>`;
+  g+=dgT(gx-16,yb-fh/2+4,'L'+(f+1),10,NAVY,800,'end');
+  g+=dgL(18,yb,382,yb,'#cbd5e1',1,' stroke-dasharray="6 5"');}
+ const roofY=gy-20-floors*fh-8;
+ g+=dgR(gx-6,roofY-16,gw+12,16,'#f3e9d2','#8a7a5c',1.8)+dgT(200,roofY-24,'Roof slab 5" + parapet 2\'-6"',10,'#475569',750);
+ g+=dimV(gx+gw+34,roofY,gy-20,(floors*10)+'\'-0"',11);
+ g+=dimV(44,gy-20-fh,gy-20,'10\'-0"',9.5);
+ g+=dgT(24,486,'Floor height 10\'-0" · '+floors+' storey · section through stair (conceptual)',10,'#475569',650,'start');
+ return g+cadFoot(p,H,`${p.code} · BUILDING SECTION A–A′ · Zobaerio`);
+}
+function elevationCAD(p,side){
+ const L=dgLayout(p),floors=Math.min(p.floors,6),H=520,uid='el'+p.seed+(side?'S':'F');
+ const widthFt=side?L.Db:L.Wb;
+ let g=cadHead(p,side?'A-104 · Side Elevation':'A-102 · Front Elevation',H,uid);
+ const fw=Math.min(292,widthFt*7.4),fx=200-fw/2,gy=428,fh=Math.min(54,320/floors),topY=gy-20-floors*fh;
+ g+=dgL(18,gy,382,gy,'#334155',2.6)+dgT(380,gy-8,'GL',10,INK,800,'end');
+ for(let i=0;i<16;i++)g+=dgL(24+i*23,gy,32+i*23,gy+10,'#94a3b8',1.2);
+ g+=dgL(18,gy-20,382,gy-20,'#2563eb',1.2,' stroke-dasharray="8 4"')+dgT(20,gy-27,'Plinth +1\'-6"',9.5,'#1d4ed8',750,'start');
+ g+=dgR(fx,topY,fw,gy-20-topY,'#ffffff',INK,2.8);
+ /* bays from structural grid */
+ const gi=gridInfo(p),nb=side?gi.ny:gi.nx;
+ for(let i=1;i<nb-1;i++){const x=fx+fw*i/(nb-1);g+=dgL(x,topY,x,gy-20,'#94a3b8',1.2,' stroke-dasharray="10 4 2 4"')+bubble(x,topY-18,side?''+(i+1):String.fromCharCode(65+i));}
+ if(nb>2){g+=bubble(fx,topY-18,side?'1':'A')+bubble(fx+fw,topY-18,side?''+nb:String.fromCharCode(64+nb));}
+ const doorRoom=L.rooms.filter(r=>r.y+r.h>L.Db-5).sort((a,b)=>Math.abs(a.x+a.w/2-L.Wb/2)-Math.abs(b.x+b.w/2-L.Wb/2))[0];
+ const doorCx=side?fx+fw*0.5:fx+fw*((doorRoom?doorRoom.x+doorRoom.w/2:L.Wb/2)/L.Wb);
+ for(let f=0;f<floors;f++){const yb=gy-20-f*fh,wy=yb-fh+11,wh=Math.min(32,fh-20);
+  if(f>0)g+=dgL(fx,yb,fx+fw,yb,INK,2);
+  for(let i=0;i<nb-1;i++){const cx=fx+fw*(i+0.5)/(nb-1),ww=Math.min(38,fw/(nb-1)-18);
+   if(!side&&f===0&&Math.abs(cx-doorCx)<34)continue;
+   if(side&&f===0&&i===Math.floor((nb-1)/2))continue;
+   g+=dgR(cx-ww/2,wy,ww,wh,'#d8f1ff',INK,1.8)+dgL(cx,wy,cx,wy+wh,INK,1.3)+dgL(cx-ww/2,wy+wh/2,cx+ww/2,wy+wh/2,INK,1);
+   if(!side&&f>0&&i===Math.floor((nb-1)/2)){g+=dgR(cx-ww/2-8,yb-6,ww+16,6,'#e2e8f0',INK,1.6);
+    for(let k=0;k<=7;k++)g+=dgL(cx-ww/2-7+k*(ww+14)/7,yb-6,cx-ww/2-7+k*(ww+14)/7,yb-21,'#475569',1.3);
+    g+=dgL(cx-ww/2-8,yb-21,cx+ww/2+8,yb-21,INK,2.2);}}
+  g+=dgT(fx-12,yb-fh/2+4,'L'+(f+1),9.5,NAVY,800,'end');}
+ const dh=Math.min(44,fh-6);
+ g+=dgR(doorCx-15,gy-20-dh,30,dh,'#ffffff',INK,2.6)+dgL(doorCx,gy-20-dh,doorCx,gy-20,INK,1.6)+dgC(doorCx+9,gy-20-dh/2,2.2,INK);
+ g+=dgR(doorCx-24,gy-20,48,7,'#e2e8f0',INK,1.4)+dgR(doorCx-30,gy-13,60,7,'#e2e8f0',INK,1.4)+dgR(doorCx-36,gy-6,72,6,'#e2e8f0',INK,1.4);
+ g+=dgR(fx-6,topY-16,fw+12,16,'#ffffff',INK,2.4)+dgL(fx-6,topY-16,fx+fw+6,topY-16,INK,2.4);
+ g+=dgT(200,topY-36,'Parapet 2\'-6" · roof slab 5"',10,'#475569',750);
+ g+=dimH(fx,fx+fw,gy+30,dgFt(widthFt),11);
+ g+=dimV(Math.min(378,fx+fw+34),topY,gy-20,(floors*10)+'\'-0"',10.5);
+ g+=dgT(24,472,(side?'Side':'Front')+' elevation — openings aligned to '+(side?'side rooms / stair window.':'front rooms & balcony.'),9.5,'#475569',650,'start');
+ return g+cadFoot(p,H,`${p.code} · ${side?'SIDE':'FRONT'} ELEVATION`,'NTS — SAMPLE');
+}
+
 /* ===== BOQ, schedules, beam/slab, stair/section, elevation, roof, flagship board ===== */
 const dgNest=(svg,x,y,w,h)=>svg.replace('<svg ',`<svg x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet" `);
 const fmtL=n=>n>=100000?'৳'+(n/100000).toFixed(2)+' lakh':fmt(Math.round(n));
@@ -1017,7 +1256,7 @@ function scheduleData(p){
   ['V1','Bath ventilator',"2'-0\" × 1'-6\"",p.baths*p.floors,'Aluminium louvre'],
  ];
 }
-const DRAWINGS=[['A-101','Floor plans (all floors)'],['A-102','Front elevation'],['A-103','Roof plan'],['A-201','Building section A–A′'],['S-101','Column layout'],['S-102','Footing layout & detail'],['S-103','Beam layout & reinforcement'],['S-104','Slab reinforcement'],['S-105','Staircase detail'],['Q-101','Preliminary BOQ & estimate']];
+const DRAWINGS=[['A-101','Floor plans (all floors)'],['A-102','Front elevation'],['A-103','Roof plan'],['A-104','Side elevation'],['A-201','Building section A–A′'],['S-101','Column layout'],['S-102','Footing layout'],['S-103','Beam layout'],['S-104','Slab reinforcement'],['S-105','Staircase plan & section'],['S-106','Beam reinforcement detail'],['S-107','Column reinforcement detail'],['S-108','Isolated footing detail'],['Q-101','Preliminary BOQ & estimate']];
 function boqHTML(p){
  const b=boqData(p),today=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
  return `<div class="boq">
@@ -1176,7 +1415,7 @@ let current=null;
 function openPlan(code){
  const p=PLANS.find(x=>x.code===code);if(!p)return;current=p;
  history.replaceState(null,'','#'+code.toLowerCase());
- const tabs=[...(BOARDS[p.code]?[['board','Presentation']]:[]),['plan','2D Plan'],['col','Column'],['foot','Footing'],['beam','Beam & Slab'],['stair','Stair & Section'],['iso','3D Preview'],['boq','BOQ & Schedule']];
+ const tabs=[...(BOARDS[p.code]?[['board','Presentation']]:[]),['plan','2D Floor Plan'],['col','Column Layout'],['foot','Footing Layout'],['beam','Beam Layout'],['slab','Slab Reinforcement'],['coldet','Column Detail'],['beamdet','Beam Detail'],['footdet','Footing Detail'],['stair','Staircase'],['front','Front Elevation'],['side','Side Elevation'],['section','Building Section'],['iso','3D View'],['boq','BOQ & Schedule']];
  $('#sheet').innerHTML=`<button class="x" onclick="closePlan()" aria-label="Close">✕</button>
   <span class="code">${p.code} · AUTOCAD DESIGN BY ZOBAERIO</span>
   <h2 style="font-size:clamp(1.35rem,4vw,2rem);margin:6px 0">${p.name}</h2>
@@ -1204,9 +1443,9 @@ function openPlan(code){
   <p class="note" style="margin-top:16px"><b>🔒 Preview only</b> — watermarked preview; full DWG + PDF set is delivered after order. <b>Note:</b> Sample/concept design with typical (indicative) column &amp; footing layouts. Final structural design must be verified for your actual site and soil by a licensed engineer before construction.</p>`;
  $('#modal').classList.add('open');document.body.style.overflow='hidden';
  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
   const t=b.dataset.t;
-  $('#stage').innerHTML=t==='board'?boardStage(p):t==='plan'?planStage(p):t==='col'?gridSVG(p,'col'):t==='foot'?gridSVG(p,'footing'):t==='beam'?beamSlabSVG(p)+detailSVG(p):t==='stair'?stairSectionSVG(p)+elevationSVG(p)+roofSVG(p):t==='boq'?boqHTML(p):isoStage(p);
+  $('#stage').innerHTML=t==='board'?boardStage(p):t==='plan'?planStage(p):t==='col'?gridSVG(p,'col'):t==='foot'?gridSVG(p,'footing'):t==='beam'?beamLayoutSVG(p):t==='slab'?slabSVG(p):t==='coldet'?columnDetailSVG(p):t==='beamdet'?beamDetailSVG(p):t==='footdet'?footingDetailSVG(p):t==='stair'?stairSVG(p):t==='front'?elevationCAD(p,false):t==='side'?elevationCAD(p,true):t==='section'?sectionSVG(p):t==='boq'?boqHTML(p):isoStage(p);
  });
 }
 function closePlan(){$('#modal').classList.remove('open');document.body.style.overflow='';history.replaceState(null,'','#plans')}
