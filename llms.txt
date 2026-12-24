@@ -10,7 +10,7 @@
 - Based in: Satkhira, Khulna Division, Bangladesh
 - Brand / company: Zobaerio Technologies (founder)
 - Portfolio: https://zobaer-io.vercel.app/
-- AutoCAD Design (60 house plan drawing sets, বাড়ির নকশা): https://zobaer-io.vercel.app/autocad-design/
+- AutoCAD Design (66 house plan drawing sets, বাড়ির নকশা): https://zobaer-io.vercel.app/autocad-design/
 
 ## Search identity
 
@@ -23,7 +23,7 @@ Zobaerio Technologies is the technology brand founded by MD Zobaer Hasan in Satk
 ## Products and projects (24 showcased on the portfolio)
 
 - CivilOS AI — https://civilosai.pro.bd — All-in-one civil engineering platform: house design, estimation, BOQ (Bill of Quantities), CAD, 3D design and project management. Flagship product of Zobaerio Technologies.
-- AutoCAD Design — https://zobaer-io.vercel.app/autocad-design/ — 60 ready house plan drawing sets (বাড়ির নকশা) with plan previews and details, price from ৳7,999.
+- AutoCAD Design — https://zobaer-io.vercel.app/autocad-design/ — 66 ready house plan drawing sets (বাড়ির নকশা) with plan previews and details, price from ৳7,999.
 - MegaMultiShop — https://megamultishop.vercel.app — Bangladesh online marketplace for fashion, electronics and everyday products, with cash on delivery.
 - NovaMart Global — https://novamart-global.vercel.app — International dropshipping store: 123 trending products across 13 categories, animated storefront, cart and checkout with card and bank-transfer payment, and a demo admin panel with order list.
 - HarvestMap — https://harvestmap.vercel.app — Canadian farm-food directory for Ontario: farmers' markets, farm stands and shops, U-Pick and CSA farms; 253 verified listings across 79 towns and cities, with search, category and region filters, map browse, and claim, add-a-farm and featured-listing (CAD $79/year) requests for businesses.
@@ -45,7 +45,7 @@ Zobaerio Technologies is the technology brand founded by MD Zobaer Hasan in Satk
 
 ## Services
 
-- AutoCAD Design — 60 ready house plan drawing sets (বাড়ির নকশা), price from ৳7,999: https://zobaer-io.vercel.app/autocad-design/
+- AutoCAD Design — 66 ready house plan drawing sets (বাড়ির নকশা), price from ৳7,999: https://zobaer-io.vercel.app/autocad-design/
 - House Design & Floor Plans (AutoCAD drafting, working drawings)
 - SketchUp 3D Visualization (3D building models and renders)
 - BOQ & Estimation (quantity takeoff, Bill of Quantities, cost estimation)
@@ -67,7 +67,7 @@ AutoCAD drafting, SketchUp 3D visualization, BOQ and estimation, quantity takeof
 ## Links
 
 - Portfolio: https://zobaer-io.vercel.app/
-- AutoCAD Design (60 house plan drawing sets, বাড়ির নকশা): https://zobaer-io.vercel.app/autocad-design/
+- AutoCAD Design (66 house plan drawing sets, বাড়ির নকশা): https://zobaer-io.vercel.app/autocad-design/
 - GitHub: https://github.com/zobaerio
 - LinkedIn: https://linkedin.com/in/zobaerio
 - Facebook: https://facebook.com/zobaerio
