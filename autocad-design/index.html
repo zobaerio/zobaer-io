@@ -86,7 +86,8 @@ footer a{color:#dbeafe;font-weight:650}
 .modal.open{display:flex}
 .sheet{background:#fff;border-radius:20px;max-width:980px;width:100%;max-height:94vh;overflow:auto;padding:20px;position:relative}
 .x{position:sticky;top:0;float:right;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.1rem;cursor:pointer;z-index:2}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.tabs{display:flex;gap:7px;flex-wrap:nowrap;overflow-x:auto;margin:14px 0;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.tabs button{white-space:nowrap;flex:0 0 auto}
 .tabs button{padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer;font-size:.85rem}
 .tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .stage{background:#eef4ff;border:1px solid var(--line);border-radius:16px;padding:10px}
@@ -96,7 +97,24 @@ footer a{color:#dbeafe;font-weight:650}
 .specs b{display:block;font-size:1rem}
 .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 .dgrid ul{margin-left:18px;line-height:1.75;color:#33465f;font-size:.92rem}
+.flagship{margin:28px 0 6px}
+.board{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 16px 40px rgba(11,30,63,.12)}
+.board svg{width:100%;height:auto;display:block;border-radius:12px}
+.flagbtns{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.boq h3{font-size:1.05rem}
+.boq .bnote{color:var(--mut);line-height:1.6;font-size:.88rem;margin:7px 0 12px}
+.bwrap{overflow-x:auto}
+.boq table{width:100%;border-collapse:collapse;font-size:.86rem;background:#fff}
+.boq th,.boq td{border:1px solid var(--line);padding:8px 9px;text-align:left}
+.boq th{white-space:nowrap}
+.boq th{background:#0b1e3f;color:#fff}
+.boq tr.tot td{background:#e8f0fe;font-weight:850}
+.tblock{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.tblock div{background:#0b1e3f;color:#fff;border-radius:12px;padding:11px}
+.tblock span{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#93c5fd;margin-bottom:4px}
+.tblock b{font-size:.86rem;line-height:1.45}
 @media(max-width:640px){
+ .tblock{grid-template-columns:1fr}
  nav a{padding:7px 9px;font-size:.78rem}
  .hero{padding-top:102px}
  .grid{gap:8px}
@@ -128,6 +146,17 @@ footer a{color:#dbeafe;font-weight:650}
 </div></header>
 
 <main class="wrap">
+ <section class="flagship" id="flagship">
+  <p class="kick" style="color:var(--blue)">Flagship Sample — Design of the Day</p>
+  <h2 style="font-size:clamp(1.5rem,4.4vw,2.3rem);margin:8px 0 10px">Modern Tropical Duplex — Complete Presentation Board</h2>
+  <p class="sub" style="color:var(--mut);line-height:1.65;max-width:820px">One complete A-to-Z sample set on a single board: furnished coloured floor plan, column &amp; footing layout, beam &amp; slab, staircase &amp; section, structural details, front elevation, roof plan, 3D preview, door/window schedule and a preliminary BOQ — every dimension consistent, every total verified. <span id="flagSpecs"></span></p>
+  <div class="board" id="flagBoard" style="margin-top:18px"></div>
+  <div class="flagbtns">
+   <a class="btn ghost" href="flagship-board.svg" download>⬇ Download Board (SVG)</a>
+   <a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/8801623334842?text=Assalamu%20alaikum%2C%20I%20want%20a%20complete%20house%20plan%20set%20like%20the%20Flagship%20Duplex%20sample">Order a Set Like This →</a>
+  </div>
+  <p style="color:var(--mut);font-size:.86rem;line-height:1.65;margin-top:12px"><b>Note:</b> Conceptual / preliminary sample. BOQ rates are preliminary BD assumptions for budgeting; final structural design must be verified for your actual site and soil by a licensed engineer before construction.</p>
+ </section>
  <div class="tools" id="plans">
   <div class="row">
    <input id="q" type="search" placeholder="Search plan, code, bed…" aria-label="Search plans">
@@ -209,96 +238,667 @@ const $=s=>document.querySelector(s);
 const fmt=n=>'৳'+n.toLocaleString('en-IN');
 function rnd(seed){let s=seed;return()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648}}
 
+/* ===== Realistic presentation drawing engine (seeded per plan) ===== */
+const dg1=v=>Math.round(v*10)/10;
+const dgR=(x,y,w,h,f,st,sw,rx,ex)=>`<rect x="${dg1(x)}" y="${dg1(y)}" width="${dg1(w)}" height="${dg1(h)}"${rx?` rx="${rx}"`:''} fill="${f||'none'}"${st?` stroke="${st}" stroke-width="${sw||1}"`:''}${ex||''}/>`;
+const dgC=(x,y,r,f,st,sw,ex)=>`<circle cx="${dg1(x)}" cy="${dg1(y)}" r="${dg1(r)}" fill="${f||'none'}"${st?` stroke="${st}" stroke-width="${sw||1}"`:''}${ex||''}/>`;
+const dgL=(x1,y1,x2,y2,st,sw,ex)=>`<line x1="${dg1(x1)}" y1="${dg1(y1)}" x2="${dg1(x2)}" y2="${dg1(y2)}" stroke="${st}" stroke-width="${sw||1}"${ex||''}/>`;
+const dgP=(pts,f,st,sw,ex)=>`<polygon points="${pts.map(q=>dg1(q[0])+','+dg1(q[1])).join(' ')}" fill="${f||'none'}"${st?` stroke="${st}" stroke-width="${sw||1}" stroke-linejoin="round"`:''}${ex||''}/>`;
+const dgT=(x,y,s,fs,f,w,an,ex)=>`<text x="${dg1(x)}" y="${dg1(y)}" font-size="${fs}" font-weight="${w||600}" fill="${f}" text-anchor="${an||'middle'}"${ex||''}>${s}</text>`;
+const dgTree=(x,y,r)=>dgC(x,y,r,'#2e7d32')+dgC(x-r*.38,y-r*.3,r*.66,'#43a047')+dgC(x+r*.4,y-r*.22,r*.6,'#388e3c')+dgC(x-r*.1,y+r*.34,r*.58,'#66bb6a')+dgC(x-r*.25,y-r*.42,r*.3,'#a5d6a7')+dgC(x,y,r*.16,'#6d4c41');
+const dgBush=(x,y,r)=>dgC(x,y,r,'#43a047')+dgC(x-r*.7,y+r*.25,r*.7,'#2e7d32')+dgC(x+r*.7,y+r*.25,r*.7,'#66bb6a');
+
+/* Real-feet layout: footprint inside plot w/ setbacks, realistic BD room sizes */
+const dgClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const dgFt=v=>{let f=Math.floor(v),i=Math.round((v-f)*12);if(i===12){f++;i=0}return f+"'-"+i+'"';};
+function dgLayout(p){
+ const Wb=dgClamp(p.w-6+((p.seed>>2)%3-1)*0.5,24,40);
+ let Db=dgClamp(p.d-12,34,40); if(Db>p.d-9)Db=p.d-9;
+ const R1=Db*0.325,R2=Db*0.30,F=Db-R1-R2,variant=p.seed%3;
+ const master=p.beds>=3?'MASTER':'BED 1';
+ const guest=p.beds>=4?'BED 3':p.beds===3?'GUEST':'FAMILY';
+ let rooms=[];const add=(x,y,w,h,name,type)=>rooms.push({x,y,w,h,name,type});
+ if(Wb<30){ /* narrow plot: 2 columns */
+  const A=10.5,B=Wb-A;
+  add(0,0,A,R1,master,'bed');
+  const bed2w=Math.min(12,B-4.5);
+  add(A,0,bed2w,R1,'BED 2','bed');
+  if(B-4.5-bed2w>0.3)add(A+bed2w,0,B-4.5-bed2w,R1,'WARDROBE','store');
+  add(Wb-4.5,0,4.5,7.5,'BATH','bath'); add(Wb-4.5,7.5,4.5,R1-7.5,'STORE','store');
+  add(0,R1,A,R2,'LIVING','living');
+  add(A,R1,B-7,R2,'DINING','dining'); add(Wb-7,R1,7,R2,'STAIR','stair');
+  add(0,R1+R2,A,F-4.5,p.beds>=3?'GUEST':'DRAWING',p.beds>=3?'bed':'drawing');
+  add(0,R1+R2+F-4.5,A,4.5,'VERANDA','balcony');
+  const kw=Math.min(9,B-4.5),kd=Math.min(9,F-4);
+  add(A,R1+R2,kw,kd,'KITCHEN','kitchen'); add(A,R1+R2+kd,kw,F-kd,'WASH','wash');
+  if(B-4.5-kw>0.3){add(A+kw,R1+R2,B-4.5-kw,kd,'STORE','store');add(A+kw,R1+R2+kd,B-4.5-kw,F-kd,'WASH','wash');}
+  add(Wb-4.5,R1+R2,4.5,7.5,'BATH','bath'); add(Wb-4.5,R1+R2+7.5,4.5,F-7.5,'STORE','store');
+ }else{ /* standard / wide: 3 columns (+ court/parking column when wide) */
+  const A=Wb>38?12.5:11,C=Wb>38?11.5:10.5,B=Wb-A-C,wide=B>12,B1=wide?9.5:B,B2=wide?B-9.5:0;
+  const cx=A+B; /* guest/bed2 column x */
+  add(0,0,A,R1,master,'bed');
+  const bw1=B1>10?4.5:B1/2,bw2=B1>10?4.5:B1-bw1;
+  add(A,0,bw1,7.5,'BATH','bath'); add(A+bw1,0,bw2,7.5,'BATH','bath');
+  if(B1-bw1-bw2>0.3)add(A+bw1+bw2,0,B1-bw1-bw2,7.5,'STORE','store');
+  add(A,7.5,B1,R1-7.5,'PASSAGE','passage');
+  if(wide){add(A+B1,0,B2,R1,B2<4.5?'SHAFT':'COURT','court');add(A+B1,R1,B2,R2,B2<4.5?'SHAFT':'GARDEN COURT','court');}
+  add(cx,0,C,R1,'BED 2','bed');
+  add(0,R1,A,R2,'LIVING','living');
+  add(A,R1,B1,R2,'DINING','dining');
+  add(cx,R1,C,R2-3.5,'KITCHEN','kitchen'); add(cx,R1+R2-3.5,C,3.5,'WASH','wash');
+  add(0,R1+R2,A,F-4.5,'DRAWING','drawing');
+  add(0,R1+R2+F-4.5,A,4.5,'VERANDA','balcony');
+  add(A,R1+R2,B1,F,'STAIR','stair');
+  if(wide){if(B2>=7.5)add(A+B1,R1+R2,B2,F,'PARKING','parking');
+   else{add(A+B1,R1+R2,B2,F-7,'STORE','store');add(A+B1,R1+R2+F-7,B2,7,'PORCH','parking');}}
+  add(cx,R1+R2,C,F-4.5,guest,'bed');
+  add(cx,R1+R2+F-4.5,C,4.5,'BALCONY','balcony');
+ }
+ if(variant===2){ /* alternate arrangement: living front, drawing mid */
+  rooms.forEach(r=>{if(r.name==='LIVING'){r.name='DRAWING';r.type='drawing'}
+   else if(r.name==='DRAWING'){r.name='LIVING';r.type='living'}});
+ }
+ if(variant===1)rooms.forEach(r=>r.x=Wb-r.x-r.w); /* mirrored */
+ return{Wb,Db,rooms,variant};
+}
+
 function planSVG(p,big){
- const R=rnd(p.seed),W=400,H=340,x0=52,y0=34,w=W-104,h=H-86;
- const lw=w*(0.42+R()*0.08);
- let rooms=[];
- const bedH=h/Math.max(2,Math.ceil(p.beds/1.4));
- let y=y0;const nb=Math.min(p.beds,3);
- for(let i=0;i<nb;i++){const rh=i===nb-1?y0+h*0.72-y:bedH*0.92;rooms.push([x0,y,lw,rh,'BED '+(i+1),p.beds>3&&i===0?'MASTER':'']);y+=rh}
- rooms.push([x0,y0+h*0.72,lw*0.55,h*0.28,'BATH','']);
- rooms.push([x0+lw*0.55,y0+h*0.72,lw*0.45,h*0.28,'STAIR','UP →']);
- const rx=x0+lw,rw=w-lw;
- rooms.push([rx,y0,rw,h*0.34,'LIVING','']);
- rooms.push([rx,y0+h*0.34,rw*0.58,h*0.34,'DINING','']);
- rooms.push([rx+rw*0.58,y0+h*0.34,rw*0.42,h*0.34,'KITCHEN','']);
- rooms.push([rx,y0+h*0.68,rw*0.5,h*0.32,p.beds>3?'BED '+(nb+1):'GUEST','']);
- rooms.push([rx+rw*0.5,y0+h*0.68,rw*0.5,h*0.32,'BALCONY','']);
- let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="2D floor plan ${p.code}"><rect width="${W}" height="${H}" fill="#f7fbff"/>`;
- for(let gx=0;gx<W;gx+=20)s+=`<line x1="${gx}" y1="0" x2="${gx}" y2="${H}" stroke="#dbeafe" stroke-width=".6"/>`;
- for(let gy=0;gy<H;gy+=20)s+=`<line x1="0" y1="${gy}" x2="${W}" y2="${gy}" stroke="#dbeafe" stroke-width=".6"/>`;
- rooms.forEach((r,i)=>{const fills=['#e0ecff','#e8f3e8','#fff3d6','#ffe9ec','#e6e0ff','#dff6f3','#fdeeda','#e8eef7'];
-  s+=`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" fill="${fills[i%8]}" stroke="#123a85" stroke-width="2.4"/>`;
-  const fw=(r[2]/w*p.w).toFixed(0),fh=(r[3]/h*p.d).toFixed(0);
-  s+=`<text x="${r[0]+r[2]/2}" y="${r[1]+r[3]/2-2}" text-anchor="middle" font-size="${big?12:11}" font-weight="700" fill="#0b2a63">${r[4]}</text>`;
-  s+=`<text x="${r[0]+r[2]/2}" y="${r[1]+r[3]/2+13}" text-anchor="middle" font-size="9" fill="#5b6b82">${r[5]?r[5]+' · ':''}${fw}'-0" × ${fh}'-0"</text>`;
-  // door swing
-  s+=`<path d="M ${r[0]+8} ${r[1]+r[3]} A 18 18 0 0 1 ${r[0]+26} ${r[1]+r[3]-18}" fill="none" stroke="#94a3b8" stroke-width="1.2"/>`;
+ const uid='p'+p.seed+(big?'B':'T'),{Wb,Db,rooms}=dgLayout(p);
+ const W=400,H=350,px=46,py=26,pw=310,ph=276;
+ const s=Math.min(288/Wb,228/Db),bw=Wb*s,bh=Db*s,bx=px+(pw-bw)/2,by=py+16;
+ const blanket=['#c0392b','#2563eb','#0e7490','#7c3aed','#b45309','#15803d'][p.seed%6];
+ const sofaC=['#31517d','#6d4c41','#37474f','#5b4a8a','#7a3b3b'][p.seed%5];
+ let g=`<svg viewBox="${big?'0 0 400 350':'16 4 368 342'}" role="img" aria-label="Furnished 2D floor plan ${p.code}"><defs>
+ <pattern id="${uid}wood" width="30" height="9" patternUnits="userSpaceOnUse"><rect width="30" height="9" fill="#dfa96b"/><rect width="30" height="4.5" fill="#e8ba82"/><path d="M0 0H30M0 4.5H30M0 9H30M9 0V4.5M22 4.5V9" stroke="#b97f45" stroke-width=".7"/></pattern>
+ <pattern id="${uid}wood2" width="30" height="9" patternUnits="userSpaceOnUse"><rect width="30" height="9" fill="#c98d54"/><rect width="30" height="4.5" fill="#d9a066"/><path d="M0 0H30M0 4.5H30M0 9H30M14 0V4.5M5 4.5V9" stroke="#9c6a38" stroke-width=".7"/></pattern>
+ <pattern id="${uid}tile" width="13" height="13" patternUnits="userSpaceOnUse"><rect width="13" height="13" fill="#d7ece7"/><path d="M0 0H13V13" fill="none" stroke="#9db8b2" stroke-width=".8"/><circle cx="6.5" cy="6.5" r="1.1" fill="#b7d3cc"/></pattern>
+ <pattern id="${uid}bath" width="11" height="11" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="#c9dcea"/><path d="M0 0H11V11" fill="none" stroke="#8fb0c9" stroke-width=".8"/></pattern>
+ <pattern id="${uid}marble" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#f3eee3"/><path d="M0 0H34V34" fill="none" stroke="#d8cfba" stroke-width=".9"/><path d="M2 26 Q12 14 20 18 T33 6M6 33 Q16 24 30 27" fill="none" stroke="#cbbfa3" stroke-width=".8"/></pattern>
+ <pattern id="${uid}terra" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#d99a76"/><rect width="6" height="6" fill="#c97f57"/><rect x="6" y="6" width="6" height="6" fill="#c97f57"/><path d="M0 0H12V12" fill="none" stroke="#a8643f" stroke-width=".7"/></pattern>
+ <pattern id="${uid}lawn" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#a8d89a"/><circle cx="4" cy="5" r="2.4" fill="#93c984"/><circle cx="12" cy="12" r="2.8" fill="#b9e2ab"/></pattern>
+ <pattern id="${uid}pave" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#ddd5c2"/><path d="M0 0H14V14M0 14L14 0" stroke="#b8ab8d" stroke-width=".8"/></pattern>
+ <linearGradient id="${uid}glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe3ff"/><stop offset=".55" stop-color="#6db3f2"/><stop offset="1" stop-color="#3b82c4"/></linearGradient>
+ </defs>`;
+ g+=dgR(0,0,W,H,'#fdfbf6');
+ /* plot, garden, boundary */
+ g+=dgR(px,py,pw,ph,`url(#${uid}lawn)`);
+ g+=dgR(px,py,pw,ph,'none','#4e7a45',1.6,0,' stroke-dasharray="7 4"');
+ const gateX=px+pw/2,frontY=by+bh;
+ /* side garden: car (vertical) + trees */
+ const carV=(x,y,c)=>dgR(x+2,y+3,32,58,'rgba(0,0,0,.18)','',0,9)+dgR(x,y,32,58,c,'#111827',1.2,9)
+  +dgR(x+4,y+16,24,26,'#1f2937','',0,5)+dgR(x+6,y+18,20,9,`url(#${uid}glass)`,'',0,3)+dgR(x+6,y+32,20,7,`url(#${uid}glass)`,'',0,3)
+  +[[0,8],[27,8],[0,44],[27,44]].map(q=>dgR(x+q[0],y+q[1],5,10,'#111827','',0,2)).join('')
+  +dgC(x+7,y+4,2.4,'#fde68a')+dgC(x+25,y+4,2.4,'#fde68a');
+ const sideL=bx-px,sideR=px+pw-(bx+bw),carRight=p.seed%2===0;
+ if(sideR>46&&carRight)g+=carV(bx+bw+8,frontY-72,['#b91c1c','#1d4ed8','#374151','#0f766e'][p.seed%4]);
+ else if(sideL>46)g+=carV(px+7,frontY-72,['#b91c1c','#1d4ed8','#374151','#0f766e'][p.seed%4]);
+ g+=dgTree(px+18,py+20,15)+dgTree(px+pw-18,py+19,14)+dgTree(px+20,frontY+22,13)+dgTree(px+pw-20,frontY+22,13);
+ g+=dgBush(bx-14,by+34,9)+dgBush(bx+bw+14,by+34,9)+dgBush(px+44,py+14,8)+dgBush(px+pw-46,py+14,8);
+ if(big)for(let i=0;i<8;i++)g+=dgC(px+20+i*(pw-40)/7,py+7,4.2,i%2?'#66bb6a':'#43a047');
+ /* gate + path to porch */
+ const entry=rooms.find(r=>r.type==='stair')||rooms[0];
+ const doorX=bx+(entry.x+entry.w/2)*s;
+ for(let i=0;i<3;i++)g+=dgR(doorX-11,frontY+12+i*9,22,6,'#e7ddc8','#c9b995',.7,2);
+ g+=dgL(doorX,frontY+34,gateX,frontY+34,'#e7ddc8',7)+dgL(gateX,frontY+34,gateX,py+ph,'#e7ddc8',9);
+ g+=dgR(gateX-20,py+ph-3,40,6,'#fdfbf6')+dgR(gateX-23,py+ph-5,6,10,'#8d6e63','#5d4037',.8)+dgR(gateX+17,py+ph-5,6,10,'#8d6e63','#5d4037',.8);
+ /* building shadow, veranda slab (front guest/drawing), porch */
+ g+=dgR(bx+5,by+6,bw,bh,'rgba(60,45,25,.28)','',0,3);
+ g+=dgR(doorX-24,frontY,48,13,'#e8e0cf','#8d7c5f',1.2)+dgC(doorX-20,frontY+10,2.8,'#5d4037')+dgC(doorX+20,frontY+10,2.8,'#5d4037');
+ g+=dgL(doorX-17,frontY+13,doorX+17,frontY+13,'#8d7c5f',1.4);
+ /* room floors (px rects from feet) */
+ const R=rooms.map(r=>({...r,X:bx+r.x*s,Y:by+r.y*s,W:r.w*s,H:r.h*s}));
+ const floorOf={bed:'wood',living:'wood2',drawing:'wood',dining:'marble',kitchen:'tile',bath:'bath',stair:'marble',passage:'marble',store:'tile',wash:'bath',court:'pave',parking:'pave',balcony:'terra'};
+ R.forEach(r=>g+=dgR(r.X,r.Y,r.W,r.H,`url(#${uid}${floorOf[r.type]||'marble'})`));
+ /* furniture, scaled to real room size */
+ const furn=r=>{const{x,y,w,h}={x:r.X,y:r.Y,w:r.W,h:r.H};let f='';
+  if(r.type==='bed'){const bw2=Math.min(w*.58,36),bh2=Math.min(h*.7,54),bx2=x+6,by2=y+6;
+   f+=dgR(bx2-3,by2-3,bw2+13,bh2+7,'rgba(120,53,15,.16)','',0,5);
+   f+=dgR(bx2,by2-4,bw2,6,'#6d4c41','',0,2)+dgR(bx2,by2,bw2,bh2,'#fffdf7','#9a8a76',1,4);
+   f+=dgR(bx2+2,by2+bh2*.34,bw2-4,bh2*.64,r.name==='MASTER'||r.name==='BED 1'?blanket:'#64748b','',0,4)
+     +dgR(bx2+2,by2+bh2*.34,bw2-4,4.5,'#ffffff','',0,2,' opacity=".55"');
+   f+=dgR(bx2+3,by2+3,bw2/2-5,11,'#ffffff','#d6cbb8',.8,4)+dgR(bx2+bw2/2+2,by2+3,bw2/2-5,11,'#ffffff','#d6cbb8',.8,4);
+   if(w>52)f+=dgR(x+w-16,y+6,11,h*.46,'#8d6e63','#5d4037',1)+dgL(x+w-10.5,y+6,x+w-10.5,y+6+h*.46,'#5d4037',1);
+   if(big&&w>52)f+=dgR(bx2+bw2+3,by2,9,9,'#a1887f','#6d4c41',.8)+dgC(bx2+bw2+7.5,by2+4.5,2.2,'#f59e0b');
+  }
+  else if(r.type==='living'||r.type==='drawing'){const cx=x+w/2;
+   f+=dgR(x+w*.14,y+h*.28,w*.72,h*.5,'rgba(37,99,235,.14)','#93c5fd',.8,6);
+   f+=dgR(cx-w*.26,y+4,w*.52,8,'#5d4037','',0,2)+dgR(cx-w*.21,y+5.2,w*.42,5.6,'#111827','',0,1)+dgL(cx-w*.14,y+9.5,cx+w*.08,y+5.6,'#60a5fa',1.4);
+   f+=dgR(cx-14,y+h*.44,28,14,'#8d6e63','#5d4037',1,3)+dgC(cx,y+h*.44+7,3.4,'#43a047');
+   const sy=y+h-23;f+=dgR(cx-w*.3,sy,w*.6,17,sofaC,'#1f2937',1,6)+dgR(cx-w*.3,sy,w*.6,5,'rgba(255,255,255,.25)','',0,3);
+   f+=dgL(cx-w*.1,sy,cx-w*.1,sy+17,'rgba(0,0,0,.3)',1.2)+dgL(cx+w*.1,sy,cx+w*.1,sy+17,'rgba(0,0,0,.3)',1.2);
+   if(w>54)f+=dgR(x+5,y+h*.42,14,20,sofaC,'#1f2937',1,5)+dgR(x+w-19,y+h*.42,14,20,sofaC,'#1f2937',1,5);
+  }
+  else if(r.type==='dining'){const cx=x+w/2,cy=y+h/2,tw=w*.52,th=h*.38,nc=w>46?3:2;
+   f+=dgR(cx-tw/2-7,cy-th/2-7,tw+14,th+14,'rgba(180,83,9,.13)','',0,6);
+   for(let i=0;i<nc;i++){const cxx=nc===1?cx:cx-tw/2+tw*(i/(nc-1||1))*(nc===2?.72:1)+(nc===2?tw*.14:0);
+    f+=dgR(cxx-7,cy-th/2-12,14,9,'#795548','#4e342e',.8,3)+dgR(cxx-7,cy+th/2+3,14,9,'#795548','#4e342e',.8,3);}
+   f+=dgR(cx-tw/2,cy-th/2,tw,th,'#a1887f','#5d4037',1.4,4)+dgR(cx-tw/2+3.5,cy-th/2+3.5,tw-7,th-7,'#bcaaa4','',0,3);
+   f+=dgC(cx,cy,5,'#fff','#c9b995',.8)+dgC(cx,cy,2.6,'#e11d48');
+  }
+  else if(r.type==='kitchen'){
+   f+=dgR(x+3,y+3,w-6,13,'#455a64','#263238',1)+dgR(x+w-15,y+3,12,h-6,'#455a64','#263238',1);
+   f+=dgR(x+7,y+5.5,17,8,'#cfd8dc','#78909c',1,2)+dgC(x+15.5,y+9.5,2.6,'#90a4ae');
+   const sx2=x+w-12.5,sy2=y+h*.44;[[0,0],[7,0],[0,8],[7,8]].forEach(q=>f+=dgC(sx2+q[0],sy2+q[1],3,'#111827','#000',.6));
+   f+=dgR(x+4,y+h-17,14,13,'#eceff1','#90a4ae',1,2)+dgL(x+4,y+h-12,x+18,y+h-12,'#90a4ae',1);
+  }
+  else if(r.type==='bath'){
+   f+=dgR(x+4,y+3,14,7,'#fff','#90a4ae',1,2)+`<ellipse cx="${dg1(x+11)}" cy="${dg1(y+17)}" rx="6.5" ry="8.5" fill="#fff" stroke="#90a4ae"/>`;
+   f+=dgR(x+w-20,y+3,16,11,'#fff','#90a4ae',1,4)+dgC(x+w-12,y+8.5,3.8,'#dbeafe','#90a4ae',.8);
+   f+=dgR(x+w*.4,y+h*.52,w*.56,h*.44,'rgba(125,211,252,.35)','#7dd3fc',1);
+   f+=dgC(x+w-9,y+h-10,4.2,'#e0f2fe','#0284c7',1)+dgL(x+w-9,y+h-10,x+w-13,y+h-4.5,'#0284c7',1)+dgL(x+w-9,y+h-10,x+w-5,y+h-4.5,'#0284c7',1);
+  }
+  else if(r.type==='stair'){ /* dog-legged: two flights + landing */
+   const sh=h*.72,fx1=x+5,fw1=(w-12)/2,n=6;
+   for(let i=0;i<n;i++){f+=dgL(fx1,y+5+i*sh/n,fx1+fw1,y+5+i*sh/n,'#8d7c5f',1.5);
+    f+=dgL(fx1+fw1+2,y+5+i*sh/n,fx1+2*fw1+2,y+5+i*sh/n,'#8d7c5f',1.5);}
+   f+=dgR(fx1,y+2,2*fw1+2,7,'rgba(180,83,9,.25)','#8d7c5f',.8);
+   f+=dgL(x+w/2-6,y+sh+2,x+w/2-6,y+14,'#b45309',2)+dgP([[x+w/2-10.5,y+16],[x+w/2-1.5,y+16],[x+w/2-6,y+8]],'#b45309');
+   f+=dgL(x+w/2+6,y+14,x+w/2+6,y+sh+2,'#64748b',1.6)+dgP([[x+w/2+1.5,y+sh-2],[x+w/2+10.5,y+sh-2],[x+w/2+6,y+sh+6]],'#64748b');
+   f+=dgR(x+w/2-13,y+h-13,26,8,'#b45309','',0,2,' opacity=".5"');
+  }
+  else if(r.type==='store'){for(let i=0;i<3;i++)f+=dgL(x+4,y+8+i*(h-14)/2,x+w-4,y+8+i*(h-14)/2,'#8d6e63',2);}
+  else if(r.type==='wash'){f+=dgR(x+5,y+4,15,10,'#fff','#90a4ae',1,3)+dgC(x+12.5,y+9,3.4,'#dbeafe','#90a4ae',.8);
+   if(w>40)f+=dgR(x+w-19,y+4,14,11,'#eceff1','#90a4ae',1,2);}
+  else if(r.type==='passage'){f+=dgR(x+6,y+h/2-6,w-12,12,'rgba(180,83,9,.3)','',0,4);}
+  else if(r.type==='court'){f+=dgTree(x+w/2,y+h*.34,Math.min(15,w*.32))+dgBush(x+11,y+h-13,7)+dgBush(x+w-11,y+h-13,7);}
+  else if(r.type==='balcony'){f+=dgL(x+3,y+h-4,x+w-3,y+h-4,'#374151',2.2);
+   for(let i=0;i<=6;i++)f+=dgL(x+4+i*(w-8)/6,y+h-4,x+4+i*(w-8)/6,y+h-9,'#6b7280',1);
+   f+=dgC(x+10,y+h/2,5,'#b45309')+dgTree(x+10,y+h/2-2,6)+dgR(x+w-22,y+h/2-6,14,12,sofaC,'#1f2937',.8,4);}
+  else if(r.type==='parking'){if(w>40&&h>52)f+=carV(x+w/2-16,y+h/2-29,['#374151','#1d4ed8','#b91c1c'][p.seed%3]);
+   else f+=dgBush(x+w/2,y+h/2,9);}
+  return f;};
+ R.forEach(r=>g+=furn(r));
+ /* double-line walls */
+ R.forEach(r=>{g+=dgR(r.X,r.Y,r.W,r.H,'none','#33261a',3.6);g+=dgR(r.X+2.4,r.Y+2.4,r.W-4.8,r.H-4.8,'none','rgba(255,248,236,.8)',1);});
+ /* windows on external walls */
+ const winH=(cx,wy,ww)=>dgR(cx-ww/2,wy-3.2,ww,6.4,`url(#${uid}glass)`,'#1e3a5f',1.2)+dgL(cx-ww/2,wy,cx+ww/2,wy,'#eff6ff',1.2)+dgL(cx,wy-3.2,cx,wy+3.2,'#1e3a5f',1);
+ const winV=(wx,cy,hh)=>dgR(wx-3.2,cy-hh/2,6.4,hh,`url(#${uid}glass)`,'#1e3a5f',1.2)+dgL(wx,cy-hh/2,wx,cy+hh/2,'#eff6ff',1.2)+dgL(wx-3.2,cy,wx+3.2,cy,'#1e3a5f',1);
+ R.forEach(r=>{if(['store','passage','wash','parking','balcony'].includes(r.type))return;
+  const ww=Math.min(30,r.W*.44),hh=Math.min(28,r.H*.42);
+  if(Math.abs(r.y)<.01)g+=winH(r.X+r.W/2,by,ww);
+  if(Math.abs(r.y+r.h-Db)<.01&&Math.abs(r.X+r.W/2-doorX)>30)g+=winH(r.X+r.W/2,frontY,ww);
+  if(Math.abs(r.x)<.01&&r.H>42)g+=winV(bx,r.Y+r.H/2,hh);
+  if(Math.abs(r.x+r.w-Wb)<.01&&r.H>42)g+=winV(bx+bw,r.Y+r.H/2,hh);});
+ /* doors: gap + leaf + swing */
+ R.forEach(r=>{if(['store','wash','passage','court','parking','balcony'].includes(r.type))return;
+  const dw2=16,onBottom=r.y+r.h<Db-.01,dx=r.X+r.W-7-dw2,dy=onBottom?r.Y+r.H:r.Y;
+  g+=dgR(dx,dy-2.4,dw2,4.8,'#fffdf7');
+  if(onBottom)g+=`<path d="M ${dg1(dx)} ${dg1(dy)} L ${dg1(dx)} ${dg1(dy-dw2)} A ${dw2} ${dw2} 0 0 1 ${dg1(dx+dw2)} ${dg1(dy)}" fill="rgba(146,64,14,.10)" stroke="#92400e" stroke-width="1"/>`+dgL(dx,dy,dx,dy-dw2,'#6d4c41',2);
+  else g+=`<path d="M ${dg1(dx+dw2)} ${dg1(dy)} L ${dg1(dx+dw2)} ${dg1(dy+dw2)} A ${dw2} ${dw2} 0 0 1 ${dg1(dx)} ${dg1(dy)}" fill="rgba(146,64,14,.10)" stroke="#92400e" stroke-width="1"/>`+dgL(dx+dw2,dy,dx+dw2,dy+dw2,'#6d4c41',2);
  });
- // windows on outer walls
- for(let i=0;i<5;i++){const wx=x0+18+i*(w-50)/4;s+=`<rect x="${wx}" y="${y0-3}" width="26" height="6" fill="#7db4ff" stroke="#123a85"/>`;
-  s+=`<rect x="${wx}" y="${y0+h-3}" width="26" height="6" fill="#7db4ff" stroke="#123a85"/>`}
- s+=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" stroke="#081633" stroke-width="4"/>`;
- // dimensions
- s+=`<line x1="${x0}" y1="${y0+h+22}" x2="${x0+w}" y2="${y0+h+22}" stroke="#33465f"/><text x="${x0+w/2}" y="${y0+h+36}" text-anchor="middle" font-size="11" font-weight="700" fill="#33465f">${p.w}'-0"</text>`;
- s+=`<line x1="${x0-22}" y1="${y0}" x2="${x0-22}" y2="${y0+h}" stroke="#33465f"/><text x="${x0-30}" y="${y0+h/2}" text-anchor="middle" font-size="11" font-weight="700" fill="#33465f" transform="rotate(-90 ${x0-30} ${y0+h/2})">${p.d}'-0"</text>`;
- // north arrow + title
- s+=`<circle cx="${W-34}" cy="34" r="16" fill="#fff" stroke="#123a85"/><path d="M ${W-34} 22 L ${W-28} 40 L ${W-34} 35 L ${W-40} 40 Z" fill="#2563eb"/><text x="${W-34}" y="60" text-anchor="middle" font-size="10" font-weight="800" fill="#123a85">N</text>`;
- s+=`<text x="${x0}" y="${H-8}" font-size="10" font-weight="700" fill="#5b6b82">${p.code} · GROUND FLOOR PLAN · ${p.facing} FACING</text></svg>`;
- return s;
+ /* main double door at entry */
+ g+=dgR(doorX-13,frontY-3.2,26,6.4,'#6d4c41','#3e2723',1.4)+dgL(doorX,frontY-3.2,doorX,frontY+3.2,'#fbbf24',1.4)+dgC(doorX-3,frontY,1.5,'#fbbf24')+dgC(doorX+3,frontY,1.5,'#fbbf24');
+ g+=dgR(bx,by,bw,bh,'none','#1c1410',6)+dgR(bx+3.4,by+3.4,bw-6.8,bh-6.8,'none','rgba(255,248,236,.9)',1.2);
+ /* labels: name (+ real size in detail) */
+ R.forEach(r=>{const fs=dgClamp(r.W/(r.name.length*0.8),6.4,big?10.5:9.5);
+  const ly=r.type==='bed'?r.Y+r.H-13:r.type==='stair'?r.Y+r.H*.82:r.Y+r.H/2+(r.type==='living'||r.type==='drawing'?-r.H*.36:0);
+  g+=dgT(r.X+r.W/2,ly,r.name,fs,'#17263f',800,'middle',' style="paint-order:stroke" stroke="rgba(255,255,255,.88)" stroke-width="3"');
+  if(big&&r.W>24&&!['passage','store','court','parking'].includes(r.type))
+   g+=dgT(r.X+r.W/2,ly+10,`${dgFt(r.w)} × ${dgFt(r.h)}`,r.W>40?7.4:6.3,'#52627a',700,'middle',' style="paint-order:stroke" stroke="rgba(255,255,255,.88)" stroke-width="2.6"');});
+ /* dimension strings: footprint segments top + left, real feet */
+ const colSeg=[...new Set(R.filter(r=>Math.abs(r.y)<.01).flatMap(r=>[r.x,r.x+r.w]))].sort((a,b)=>a-b);
+ const rowSeg=[...new Set(R.filter(r=>Math.abs(r.x)<.01).flatMap(r=>[r.y,r.y+r.h]))].sort((a,b)=>a-b);
+ const dy2=by-13;
+ g+=dgL(bx,dy2,bx+bw,dy2,'#334155',1.2);
+ colSeg.forEach((f,i)=>{const x=bx+f*s;g+=dgL(x,dy2+4,x,by-2,'#94a3b8',.8)+dgL(x-3,dy2+3,x+3,dy2-3,'#334155',1.6);
+  if(i<colSeg.length-1&&colSeg[i+1]-f>3.4)g+=dgT(x+(colSeg[i+1]-f)*s/2,dy2-3.5,dgFt(colSeg[i+1]-f),7.4,'#334155',700);});
+ g+=dgT(bx+bw/2,dy2-13,`BUILDING ${dgFt(Wb)}`,8.6,'#17263f',800);
+ const dx2=bx-13;
+ g+=dgL(dx2,by,dx2,frontY,'#334155',1.2);
+ rowSeg.forEach((f,i)=>{const y=by+f*s;g+=dgL(dx2-4,y,bx-2,y,'#94a3b8',.8)+dgL(dx2-3,y+3,dx2+3,y-3,'#334155',1.6);
+  if(i<rowSeg.length-1)g+=`<text x="${dx2-4}" y="${dg1(y+(rowSeg[i+1]-f)*s/2)}" font-size="7.4" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 ${dg1(dx2-4)} ${dg1(y+(rowSeg[i+1]-f)*s/2)})">${dgFt(rowSeg[i+1]-f)}</text>`;});
+ g+=`<text x="${dx2-15}" y="${dg1(by+bh/2)}" font-size="8.6" font-weight="800" fill="#17263f" text-anchor="middle" transform="rotate(-90 ${dg1(dx2-15)} ${dg1(by+bh/2)})">${dgFt(Db)}</text>`;
+ /* north + plot/setback note */
+ g+=dgC(W-21,42,13.5,'#fff','#123a85',1.4)+dgP([[W-21,31.5],[W-15.8,47],[W-21,42.5],[W-26.2,47]],'#2563eb')+dgT(W-21,65,'N',9,'#123a85',800);
+ if(big)g+=dgT(px+2,py+ph+13,`PLOT ${p.w}' × ${p.d}' · SETBACK FRONT 5' / SIDES-REAR 3' (TYPICAL)`,7.6,'#475569',700,'start');
+ /* title strip */
+ g+=dgR(0,H-32,W,32,'#0b1e3f');
+ g+=dgT(12,H-19,`${p.code} · GROUND FLOOR PLAN`,10.5,'#ffffff',800,'start');
+ g+=dgT(W-12,H-19,`${p.facing.toUpperCase()} FACING · NTS — SAMPLE`,9,'#bfdbfe',700,'end');
+ g+=dgT(12,H-7,'Zobaerio Technologies',8,'#93c5fd',650,'start');
+ g+=dgT(W-12,H-7,`${p.beds} BED · ${p.baths} BATH · ${p.floors} STOREY`,8,'#dbeafe',650,'end');
+ return g+'</svg>';
 }
+
 function gridSVG(p,mode){
- const W=400,H=330,x0=56,y0=36,w=W-112,h=H-92;
- const cols=Math.max(3,Math.round(p.w/11)+1),rows=Math.max(3,Math.round(p.d/12)+1);
- let s=`<svg viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#f7fbff"/>`;
- for(let i=0;i<cols;i++){const x=x0+i*w/(cols-1);s+=`<line x1="${x}" y1="${y0-14}" x2="${x}" y2="${y0+h+14}" stroke="#c7d7f2" stroke-dasharray="6 4"/><circle cx="${x}" cy="${y0-22}" r="10" fill="#fff" stroke="#2563eb"/><text x="${x}" y="${y0-18}" text-anchor="middle" font-size="10" font-weight="800" fill="#2563eb">${i+1}</text>`}
- for(let j=0;j<rows;j++){const y=y0+j*h/(rows-1);s+=`<line x1="${x0-14}" y1="${y}" x2="${x0+w+14}" y2="${y}" stroke="#c7d7f2" stroke-dasharray="6 4"/><circle cx="${x0-26}" cy="${y}" r="10" fill="#fff" stroke="#2563eb"/><text x="${x0-26}" y="${y+4}" text-anchor="middle" font-size="10" font-weight="800" fill="#2563eb">${String.fromCharCode(65+j)}</text>`}
- s+=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" stroke="#081633" stroke-width="3"/>`;
+ const{Wb,Db}=dgLayout(p),uid='g'+p.seed+(mode==='footing'?'F':'C');
+ const W=400,H=340,nx=Math.max(3,Math.round(Wb/12)+1),ny=Math.max(4,Math.round(Db/12)+1);
+ const s=Math.min(252/Wb,178/Db),bw=Wb*s,bh=Db*s,x0=(W-bw)/2+8,y0=56;
+ const gx=i=>x0+i*bw/(nx-1),gy=j=>y0+j*bh/(ny-1);
+ const spX=Wb/(nx-1),spY=Db/(ny-1);
+ let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${mode} layout ${p.code}"><defs>
+ <pattern id="${uid}hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fde68a"/><line x1="0" y1="0" x2="0" y2="7" stroke="#d97706" stroke-width="1.6"/></pattern>
+ <pattern id="${uid}conc" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e2e8f0"/><circle cx="2.5" cy="3" r=".9" fill="#94a3b8"/><circle cx="6.5" cy="7" r=".8" fill="#b6c2d2"/></pattern>
+ </defs>`+dgR(0,0,W,H,'#fdfbf6')+dgR(8,8,W-16,H-16,'none','#334155',1.6)+dgR(12,12,W-24,H-24,'none','#cbd5e1',.8);
+ for(let i=0;i<nx;i++){g+=dgL(gx(i),y0-14,gx(i),y0+bh+14,'#a9c3e8',1,' stroke-dasharray="9 4 2 4"');
+  g+=dgC(gx(i),y0-24,9.5,'#fff','#2563eb',1.6)+dgT(gx(i),y0-20.5,''+(i+1),9.5,'#1d4ed8',800);
+  g+=dgC(gx(i),y0+bh+24,9.5,'#fff','#2563eb',1.4)+dgT(gx(i),y0+bh+27.5,''+(i+1),9.5,'#1d4ed8',800);}
+ for(let j=0;j<ny;j++){g+=dgL(x0-14,gy(j),x0+bw+14,gy(j),'#a9c3e8',1,' stroke-dasharray="9 4 2 4"');
+  const L=String.fromCharCode(65+j);
+  g+=dgC(x0-25,gy(j),9.5,'#fff','#2563eb',1.6)+dgT(x0-25,gy(j)+3.5,L,9.5,'#1d4ed8',800);
+  g+=dgC(x0+bw+25,gy(j),9.5,'#fff','#2563eb',1.4)+dgT(x0+bw+25,gy(j)+3.5,L,9.5,'#1d4ed8',800);}
+ /* dimension strings, real spacing summing to footprint */
+ for(let i=0;i<nx-1;i++){const a=gx(i),b=gx(i+1),y=y0-40;
+  g+=dgL(a,y,b,y,'#334155',1.1)+dgL(a-3,y+3,a+3,y-3,'#334155',1.6)+dgL(b-3,y+3,b+3,y-3,'#334155',1.6);
+  g+=dgT((a+b)/2,y-3.5,dgFt(spX),7.8,'#334155',700);}
+ for(let j=0;j<ny-1;j++){const a=gy(j),b=gy(j+1),x=x0-42;
+  g+=dgL(x,a,x,b,'#334155',1.1)+dgL(x-3,a+3,x+3,a-3,'#334155',1.6)+dgL(x-3,b+3,x+3,b-3,'#334155',1.6);
+  g+=`<text x="${x-4}" y="${dg1((a+b)/2)}" font-size="7.8" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 ${x-4} ${dg1((a+b)/2)})">${dgFt(spY)}</text>`;}
+ /* beam / tie-beam lines along grids */
+ for(let j=0;j<ny;j++)g+=dgL(x0,gy(j),x0+bw,gy(j),mode==='footing'?'#d97706':'#2563eb',2.2,' stroke-dasharray="7 4" opacity=".7"');
+ for(let i=0;i<nx;i++)g+=dgL(gx(i),y0,gx(i),y0+bh,mode==='footing'?'#d97706':'#2563eb',2.2,' stroke-dasharray="7 4" opacity=".7"');
+ g+=dgR(x0,y0,bw,bh,'none','#17263f',3);
  let n=0;
- for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){n++;const x=x0+i*w/(cols-1),y=y0+j*h/(rows-1);
-  if(mode==='footing'){const fs=(i===0||j===0||i===cols-1||j===rows-1)?30:38;
-   s+=`<rect x="${x-fs/2}" y="${y-fs/2}" width="${fs}" height="${fs}" fill="#fde68a" stroke="#b45309" stroke-width="2"/><rect x="${x-7}" y="${y-7}" width="14" height="14" fill="#0b2a63"/><text x="${x}" y="${y+fs/2+12}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#92400e">F${n}</text>`}
-  else{s+=`<rect x="${x-8}" y="${y-8}" width="16" height="16" fill="#0b2a63" stroke="#2563eb" stroke-width="2"/><text x="${x+13}" y="${y-9}" font-size="8.5" font-weight="700" fill="#123a85">C${n}</text>`}
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){n++;const x=gx(i),y=gy(j);
+  const corner=(i===0||i===nx-1)&&(j===0||j===ny-1),edge=i===0||j===0||i===nx-1||j===ny-1;
+  if(mode==='footing'){const fs=(corner?4.5:edge?5:6)*s;
+   g+=dgR(x-fs/2+2,y-fs/2+3,fs,fs,'rgba(120,80,20,.25)');
+   g+=dgR(x-fs/2,y-fs/2,fs,fs,`url(#${uid}hatch)`,'#b45309',2);
+   g+=dgR(x-fs/2+4,y-fs/2+4,fs-8,fs-8,'none','#92400e',.9,0,' stroke-dasharray="4 3"');
+   g+=dgR(x-6,y-6,12,12,'#17263f','#0b1e3f',1);
+   g+=dgL(x-fs/2-5,y,x+fs/2+5,y,'#b45309',.9)+dgL(x,y-fs/2-5,x,y+fs/2+5,'#b45309',.9);
+   g+=dgT(x,y+fs/2+11,'F'+n+' '+(corner?"4'-6\"":edge?"5'-0\"":"6'-0\""),7.6,'#92400e',800);}
+  else{const cw=(corner?10:edge?10:12)/12*s*1.7,ch=(corner?10:12)/12*s*1.7;
+   g+=dgR(x-cw/2,y-ch/2,cw,ch,`url(#${uid}conc)`,'#17263f',2.2);
+   g+=dgR(x-cw/4,y-ch/4,cw/2,ch/2,'#17263f');
+   g+=dgL(x-cw/2-4,y,x+cw/2+4,y,'#64748b',.8)+dgL(x,y-ch/2-4,x,y+ch/2+4,'#64748b',.8);
+   g+=dgT(x+cw/2+3,y-ch/2-2,'C'+n,8,'#123a85',800,'start');}
  }
- s+=`<text x="${x0}" y="${H-10}" font-size="10" font-weight="700" fill="#5b6b82">${p.code} · ${mode==='footing'?'FOOTING LAYOUT (TYPICAL)':'COLUMN LAYOUT'} · GRID ${(p.w/(cols-1)).toFixed(1)}' × ${(p.d/(rows-1)).toFixed(1)}'</text></svg>`;
- return s;
+ if(mode==='footing'){
+  const my=y0+bh/2;
+  g+=dgC(24,my,10,'#fff','#dc2626',1.8)+dgT(24,my+3.5,'A',10,'#dc2626',800)+dgP([[34,my-5],[46,my],[34,my+5]],'#dc2626');
+  g+=dgC(W-24,my,10,'#fff','#dc2626',1.8)+dgT(W-24,my+3.5,"A'",9,'#dc2626',800)+dgP([[W-34,my-5],[W-46,my],[W-34,my+5]],'#dc2626');
+  g+=dgL(24,my,W-24,my,'#dc2626',1,' stroke-dasharray="12 5 3 5" opacity=".4"');
+ }
+ g+=dgT(18,H-58,mode==='footing'?'▦ Footing: corner 4\'-6" · edge 5\'-0" · inner 6\'-0" sq (typical)   ┄ Tie beam'
+   :'■ Column: corner 10"×10" · edge 10"×12" · inner 12"×12" (typical)   ┄ Beam line',8.4,'#475569',650,'start');
+ const tbY=H-46;
+ g+=dgR(14,tbY,W-28,32,'#0b1e3f');
+ g+=dgT(24,tbY+14,`${p.code} · ${mode==='footing'?'FOOTING LAYOUT (TYPICAL)':'COLUMN LAYOUT'}`,10.5,'#fff',800,'start');
+ g+=dgT(24,tbY+27,'Zobaerio Technologies',8,'#93c5fd',650,'start');
+ g+=dgL(W-158,tbY,W-158,tbY+32,'#3b5a8f',1.2);
+ g+=dgT(W-148,tbY+14,`BUILDING ${dgFt(Wb)} × ${dgFt(Db)}`,8.8,'#dbeafe',750,'start');
+ g+=dgT(W-148,tbY+27,'SCALE: NTS — SAMPLE',8,'#93c5fd',650,'start');
+ return g+'</svg>';
 }
+
 function detailSVG(p){
- return `<svg viewBox="0 0 400 330"><rect width="400" height="330" fill="#f7fbff"/>
- <text x="105" y="34" text-anchor="middle" font-weight="800" fill="#0b2a63">TYPICAL COLUMN</text>
- <rect x="45" y="55" width="120" height="120" fill="#e8eef7" stroke="#081633" stroke-width="3"/>
- <rect x="60" y="70" width="90" height="90" fill="none" stroke="#dc2626" stroke-width="2.5"/>
- ${[[72,82],[105,82],[138,82],[72,115],[138,115],[72,148],[105,148],[138,148]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="7" fill="#0b2a63"/>`).join('')}
- <text x="105" y="198" text-anchor="middle" font-size="11" fill="#33465f">10" × 12" · 8–16mm bars</text>
- <text x="105" y="216" text-anchor="middle" font-size="11" fill="#33465f">Tie 8mm @ 6" c/c</text>
- <text x="295" y="34" text-anchor="middle" font-weight="800" fill="#0b2a63">TYPICAL FOOTING</text>
- <path d="M215 175 L375 175 L345 95 L245 95 Z" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
- <rect x="278" y="45" width="34" height="55" fill="#0b2a63"/>
- <line x1="225" y1="160" x2="365" y2="160" stroke="#dc2626" stroke-width="3"/>
- ${[240,270,300,330,355].map(x=>`<circle cx="${x}" cy="160" r="4" fill="#dc2626"/>`).join('')}
- <text x="295" y="198" text-anchor="middle" font-size="11" fill="#33465f">5'-0" × 5'-0" × 1'-6" (typical)</text>
- <text x="295" y="216" text-anchor="middle" font-size="11" fill="#33465f">Bottom mat 12mm @ 6" c/c</text>
- <text x="200" y="262" text-anchor="middle" font-size="11.5" fill="#5b6b82">Indicative sizes only — final design verified for site &amp; soil</text>
- <text x="200" y="284" text-anchor="middle" font-size="11.5" fill="#5b6b82">by a licensed engineer before construction.</text>
- <text x="52" y="318" font-size="10" font-weight="700" fill="#5b6b82">${p.code} · STRUCTURAL DETAILS (TYPICAL)</text></svg>`;
+ const uid='d'+p.seed;
+ let g=`<svg viewBox="0 0 400 372" role="img" aria-label="Typical structural details ${p.code}"><defs>
+ <pattern id="${uid}conc" width="11" height="11" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="#e8edf3"/><circle cx="3" cy="4" r="1" fill="#9fb0c3"/><path d="M7 9l2.4-3 2 3z" fill="#b9c7d8"/></pattern>
+ <pattern id="${uid}earth" width="10" height="8" patternUnits="userSpaceOnUse"><rect width="10" height="8" fill="#e7dcc8"/><path d="M0 8L5 2M5 8L10 2" stroke="#b39b72" stroke-width="1"/></pattern>
+ </defs>`+dgR(0,0,400,372,'#fdfbf6')+dgR(8,8,384,356,'none','#334155',1.6);
+ /* column section */
+ g+=dgT(104,28,'TYPICAL COLUMN SECTION',10.5,'#0b2a63',800);
+ g+=dgR(44,48,104,118,`url(#${uid}conc)`,'#17263f',3);
+ g+=dgR(56,60,80,94,'none','#dc2626',2.6,10)+dgR(60,64,72,86,'none','#dc2626',1.1,8);
+ [[68,72],[96,72],[124,72],[68,107],[124,107],[68,142],[96,142],[124,142]].forEach(c=>{
+  g+=dgC(c[0],c[1],6.5,'#17263f','#0b1e3f',1)+dgC(c[0]-2,c[1]-2,1.9,'#7db4ff');});
+ g+=dgL(44,41,56,41,'#b45309',1.4)+dgL(44,37,44,45,'#b45309',1.2)+dgL(56,37,56,45,'#b45309',1.2)+dgT(62,44,'cover 1½"',7.4,'#92400e',800,'start');
+ g+=dgL(44,176,148,176,'#334155',1.2)+dgL(41,179,47,173,'#334155',1.6)+dgL(145,179,151,173,'#334155',1.6)+dgT(96,189,'10"',9.5,'#17263f',800);
+ g+=dgL(158,48,158,166,'#334155',1.2)+`<text x="169" y="107" font-size="9.5" font-weight="800" fill="#17263f" text-anchor="middle" transform="rotate(-90 169 107)">12"</text>`;
+ g+=dgT(44,205,'8–16mm main bars · cover 1½"',8.6,'#33465f',700,'start');
+ g+=dgT(44,218,'Tie 8mm @ 6" c/c (closer @ ends)',8.6,'#33465f',700,'start');
+ /* footing section */
+ const fx=222,fw2=132,fgl=138;
+ g+=dgT(288,34,'FOOTING SECTION A–A′',10.5,'#0b2a63',800);
+ g+=dgR(fx-8,fgl,fw2+16,66,`url(#${uid}earth)`,'none');
+ g+=dgL(fx-14,fgl,fx+fw2+14,fgl,'#6d4c41',2.2)+dgT(fx+fw2+12,fgl-6,'FGL',8,'#6d4c41',800,'end');
+ g+=dgR(fx+fw2/2-17,52,34,80,`url(#${uid}conc)`,'#17263f',2.4);
+ [70,92,114].forEach(y=>g+=dgR(fx+fw2/2-13,y,26,7,'none','#dc2626',1.6,3));
+ g+=dgL(fx+fw2/2-10,52,fx+fw2/2-10,186,'#17263f',3)+dgL(fx+fw2/2+10,52,fx+fw2/2+10,186,'#17263f',3);
+ g+=dgP([[fx+32,132],[fx+fw2-32,132],[fx+fw2-8,186],[fx+8,186]],`url(#${uid}conc)`,'#17263f',2.6);
+ g+=dgR(fx+2,186,fw2-4,9,'#b6c2d2','#64748b',1.2);
+ g+=dgT(fx+fw2/2,206,'PCC / blinding 3"',8,'#475569',700);
+ g+=dgL(fx+16,176,fx+fw2-16,176,'#dc2626',3.4);
+ g+=dgL(fx+16,176,fx+16,162,'#dc2626',3)+dgL(fx+fw2-16,176,fx+fw2-16,162,'#dc2626',3);
+ for(let i=0;i<7;i++)g+=dgC(fx+24+i*(fw2-48)/6,176,3.6,'#991b1b');
+ g+=dgL(fx+fw2-20,172,388,156,'#64748b',1)+dgT(390,152,'12mm @ 6" c/c both ways',8.2,'#33465f',750,'end',' style="paint-order:stroke" stroke="#fdfbf6" stroke-width="3"');
+ g+=dgL(fx+fw2/2+17,88,388,80,'#64748b',1)+dgT(390,76,'Starter bars',8.2,'#33465f',750,'end',' style="paint-order:stroke" stroke="#fdfbf6" stroke-width="3"');
+ g+=dgL(fx+8,218,fx+fw2-8,218,'#334155',1.2)+dgL(fx+5,221,fx+11,215,'#334155',1.6)+dgL(fx+fw2-11,221,fx+fw2-5,215,'#334155',1.6);
+ g+=dgT(fx+fw2/2,231,'5\'-0" × 5\'-0" × 1\'-6" (typical)',8.8,'#17263f',800);
+ /* beam section */
+ g+=dgT(96,246,'TYPICAL BEAM SECTION',10.5,'#0b2a63',800);
+ g+=dgR(68,254,56,72,`url(#${uid}conc)`,'#17263f',3);
+ g+=dgR(75,261,42,58,'none','#dc2626',2.2,6);
+ [84,96,108].forEach(x=>g+=dgC(x,311,5.2,'#17263f')+dgC(x-1.5,309.5,1.5,'#7db4ff'));
+ [84,108].forEach(x=>g+=dgC(x,269,4,'#17263f'));
+ g+=dgL(68,334,124,334,'#334155',1.2)+dgT(96,345,'10"',9,'#17263f',800);
+ g+=`<text x="134" y="290" font-size="9" font-weight="800" fill="#17263f" text-anchor="middle" transform="rotate(-90 134 290)">18"</text>`;
+ g+=dgT(146,274,'2–12mm top',8.4,'#33465f',700,'start');
+ g+=dgT(146,292,'Stirrup 8mm @ 6" c/c',8.4,'#33465f',700,'start');
+ g+=dgT(146,310,'3–16mm bottom',8.4,'#33465f',700,'start');
+ /* notes */
+ g+=dgT(386,262,'Indicative sizes only —',9,'#5b6b82',650,'end');
+ g+=dgT(386,277,'final design verified for',9,'#5b6b82',650,'end');
+ g+=dgT(386,292,'site & soil by a licensed',9,'#5b6b82',650,'end');
+ g+=dgT(386,307,'engineer before construction.',9,'#5b6b82',650,'end');
+ /* title */
+ g+=dgR(14,348,372,18,'#0b1e3f');
+ g+=dgT(24,360,`${p.code} · STRUCTURAL DETAILS (TYPICAL)`,9.5,'#fff',800,'start');
+ g+=dgT(376,360,'Zobaerio · NTS — SAMPLE',8.2,'#bfdbfe',700,'end');
+ return g+'</svg>';
 }
+
+
 function isoSVG(p){
- const floors=Math.min(p.floors,6),fh=34,baseY=272,cx=200,hw=Math.min(118,58+p.w*1.15),dep=54;
- let s=`<svg viewBox="0 0 400 330"><defs><linearGradient id="sky${p.seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfdbfe"/><stop offset="1" stop-color="#eff6ff"/></linearGradient></defs><rect width="400" height="330" fill="url(#sky${p.seed})"/><ellipse cx="200" cy="288" rx="165" ry="24" fill="#bbf7d0"/>`;
- for(let f=floors-1;f>=0;f--){const y=baseY-f*fh;
-  s+=`<polygon points="${cx-hw},${y} ${cx},${y-dep/2} ${cx+hw},${y} ${cx},${y+dep/2}" fill="#dbeafe" stroke="#123a85"/>`;
-  s+=`<polygon points="${cx-hw},${y} ${cx},${y+dep/2} ${cx},${y+dep/2-fh} ${cx-hw},${y-fh}" fill="${f%2?'#f8fafc':'#ffffff'}" stroke="#123a85"/>`;
-  s+=`<polygon points="${cx+hw},${y} ${cx},${y+dep/2} ${cx},${y+dep/2-fh} ${cx+hw},${y-fh}" fill="${f%2?'#e2e8f0':'#eef2f7'}" stroke="#123a85"/>`;
-  for(let i=0;i<3;i++){const wx=cx-hw+16+i*(hw-24)/2.4;s+=`<polygon points="${wx},${y-8-i*2} ${wx+15},${y-1-i*2} ${wx+15},${y-22-i*2} ${wx},${y-29-i*2}" fill="#7db4ff" stroke="#2563eb"/>`;
-   const vx=cx+14+i*(hw-30)/2.6;s+=`<polygon points="${vx},${y+14-i*3} ${vx+15},${y+7-i*3} ${vx+15},${y-14-i*3} ${vx},${y-7-i*3}" fill="#93c5fd" stroke="#2563eb"/>`}
+ const uid='i'+p.seed,floors=Math.min(p.floors,6),R=rnd(p.seed*7+2);
+ const fh=Math.min(44,186/floors),baseY=284,fx=92,fw=Math.min(188,128+p.w*1.25),sx=66,sy=-37;
+ const topY=baseY-floors*fh,pitched=floors<=2&&p.seed%2===0;
+ const wallA=['#fff7ea','#fdf3e3','#fffaf0','#f7f3ea'][p.seed%4],accent=['#b45309','#1d4ed8','#0f766e','#9a3412','#6d28d9'][p.seed%5];
+ const roofC=['#b4532a','#8a4b2f','#475569','#7c3f2c'][p.seed%4];
+ let s=`<svg viewBox="0 0 400 340" role="img" aria-label="3D preview ${p.code}"><defs>
+ <linearGradient id="${uid}sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc0f5"/><stop offset=".6" stop-color="#c9e8fd"/><stop offset="1" stop-color="#eef8ff"/></linearGradient>
+ <linearGradient id="${uid}wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${wallA}"/><stop offset="1" stop-color="#e9dcc4"/></linearGradient>
+ <linearGradient id="${uid}side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e5d8bf"/><stop offset="1" stop-color="#cdbb98"/></linearGradient>
+ <linearGradient id="${uid}glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8f1ff"/><stop offset=".5" stop-color="#6db3f2"/><stop offset="1" stop-color="#2f6fb3"/></linearGradient>
+ <linearGradient id="${uid}roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${roofC}"/><stop offset="1" stop-color="#5f3421"/></linearGradient>
+ <linearGradient id="${uid}lawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd07e"/><stop offset="1" stop-color="#57a047"/></linearGradient>
+ </defs>`+dgR(0,0,400,340,`url(#${uid}sky)`);
+ /* sun, clouds, birds */
+ s+=dgC(348,44,19,'#fde68a')+dgC(348,44,26,'rgba(253,230,138,.4)');
+ const cloud=(x,y,k)=>`<g fill="#ffffff" opacity=".92"><ellipse cx="${x}" cy="${y}" rx="${26*k}" ry="${10*k}"/><ellipse cx="${x+16*k}" cy="${y-6*k}" rx="${17*k}" ry="${9*k}"/><ellipse cx="${x-17*k}" cy="${y-4*k}" rx="${15*k}" ry="${8*k}"/></g>`;
+ s+=cloud(66,42,1)+cloud(196,30,.75)+cloud(300,72,.6);
+ s+=`<path d="M120 62 q5-5 10 0 q5-5 10 0M152 52 q4-4 8 0 q4-4 8 0" fill="none" stroke="#33506e" stroke-width="1.6" stroke-linecap="round"/>`;
+ /* distant skyline + ground */
+ s+=`<g fill="rgba(100,140,180,.35)"><rect x="6" y="196" width="34" height="72"/><rect x="356" y="182" width="36" height="86"/><rect x="330" y="212" width="24" height="56"/></g>`;
+ s+=dgP([[0,268],[400,268],[400,340],[0,340]],`url(#${uid}lawn)`);
+ s+=`<ellipse cx="${fx+fw/2+34}" cy="${baseY+16}" rx="${fw*.72}" ry="17" fill="rgba(30,60,30,.30)"/>`;
+ /* path */
+ const doorX=fx+fw*.30;
+ s+=dgP([[doorX-15,baseY+6],[doorX+15,baseY+6],[doorX+24,340],[doorX-24,340]],'#e7ddc8','#c9b995',1);
+ for(let i=0;i<4;i++)s+=dgL(doorX-16-i*2,baseY+16+i*11,doorX+16+i*2,baseY+16+i*11,'#c9b995',1.2);
+ /* side + front walls */
+ s+=dgP([[fx+fw,baseY],[fx+fw+sx,baseY+sy],[fx+fw+sx,topY+sy],[fx+fw,topY]],`url(#${uid}side)`,'#8a7a5c',1.4);
+ s+=dgR(fx,topY,fw,baseY-topY,`url(#${uid}wall)`,'#8a7a5c',1.4);
+ /* accent vertical band + stone ground band */
+ s+=dgR(doorX-26,topY,52,baseY-topY,accent,'','',0,' opacity=".88"');
+ for(let i=0;i<6;i++)s+=dgL(doorX-22+i*9,topY,doorX-22+i*9,baseY,'rgba(60,35,15,.45)',2.2);
+ s+=dgR(fx,baseY-Math.min(fh,34),fw,Math.min(fh,34),'rgba(120,95,70,.20)');
+ for(let yy=baseY-Math.min(fh,34)+8;yy<baseY;yy+=9)s+=dgL(fx,yy,fx+fw,yy,'rgba(90,70,50,.35)',1.2);
+ for(let i=0;i<8;i++)s+=dgL(fx+i*fw/8,baseY-Math.min(fh,34),fx+i*fw/8,baseY,'rgba(120,95,70,.35)',1);
+ /* floor bands */
+ for(let f=1;f<floors;f++){const y=baseY-f*fh;
+  s+=dgL(fx,y,fx+fw,y,'#c9b48c',3)+dgL(fx+fw,y,fx+fw+sx,y+sy,'#b39b72',3);}
+ s+=dgR(fx-3,baseY-7,fw+6,8,'#6b5b45');
+ /* windows */
+ const cols=p.w>=46?4:3,winW=Math.min(30,(fw-30)/cols-12),winH=Math.min(30,fh-14);
+ const winF=(x,y,w2,h2)=>dgR(x-2.5,y-2.5,w2+5,h2+5,'#f8fafc','#7a6a52',1.2)+dgR(x,y,w2,h2,`url(#${uid}glass)`,'#33506e',1.2)
+   +dgL(x+w2/2,y,x+w2/2,y+h2,'#f8fafc',1.8)+dgL(x,y+h2*.38,x+w2,y+h2*.38,'#f8fafc',1.4)
+   +dgL(x+3,y+h2-3,x+w2*.45,y+3,'rgba(255,255,255,.75)',2.4)+dgR(x-4,y+h2+2.5,w2+8,3.4,'#d8c9a8');
+ const winS=(t,y,w2,h2)=>{const x=fx+fw+sx*t,dx=sx*w2/66,dy=sy*w2/66;
+   return dgP([[x,y],[x+dx,y+dy],[x+dx,y+dy+h2],[x,y+h2]],`url(#${uid}glass)`,'#f8fafc',2.2)
+    +dgL(x+dx/2,y+dy/2,x+dx/2,y+dy/2+h2,'#f8fafc',1.6);};
+ for(let f=0;f<floors;f++){const yb=baseY-f*fh,wy=yb-fh+9;
+  for(let c=0;c<cols;c++){const wx=fx+14+c*(fw-28)/cols+((fw-28)/cols-winW)/2;
+   if(f===0&&Math.abs(wx+winW/2-doorX)<34)continue;
+   s+=winF(wx,wy,winW,winH);
+   if(f>0&&c===Math.floor(cols/2)){ /* balcony */
+    s+=dgR(wx-7,yb-6,winW+14,5,'#d8c9a8','#8a7a5c',1);
+    for(let i=0;i<=6;i++)s+=dgL(wx-6+i*(winW+12)/6,yb-6,wx-6+i*(winW+12)/6,yb-19,'#475569',1.3);
+    s+=dgL(wx-7,yb-19,wx+winW+7,yb-19,'#334155',2.2);
+    s+=dgC(wx-3,yb-9,3.4,'#43a047')+dgC(wx+winW+3,yb-9,3.4,'#e11d48');}
+   if((f+c+p.seed)%4===0)s+=dgR(wx+winW-9,wy+winH+6,13,9,'#e5e7eb','#9ca3af',.9)+dgC(wx+winW-2.5,wy+winH+10.5,3,'#9ca3af');
+  }
+  s+=winS(.16,wy+4,22,winH-4)+winS(.56,wy+4-6,22,winH-4);
  }
- const topY=baseY-floors*fh;
- s+=`<polygon points="${cx-hw-6},${topY} ${cx},${topY-dep/2-6} ${cx+hw+6},${topY} ${cx},${topY+dep/2+6}" fill="#123a85"/>`;
- s+=`<rect x="${cx-14}" y="${baseY-30}" width="26" height="34" fill="#92400e" stroke="#78350f"/>`;
- s+=`<circle cx="52" cy="252" r="24" fill="#22c55e"/><rect x="49" y="268" width="6" height="20" fill="#92400e"/><circle cx="350" cy="258" r="19" fill="#16a34a"/><rect x="347" y="270" width="6" height="17" fill="#92400e"/>`;
- s+=`<text x="200" y="318" text-anchor="middle" font-size="10.5" font-weight="700" fill="#33465f">${p.code} · 3D MASSING PREVIEW · ${p.floors} STOREY</text></svg>`;
- return s;
+ /* main door + porch + steps */
+ const dh=Math.min(40,fh-4);
+ s+=dgR(doorX-13,baseY-dh,26,dh,'#5d4037','#3e2723',1.6,2)+dgL(doorX,baseY-dh,doorX,baseY,'#fbbf24',1.4)
+   +dgR(doorX-10,baseY-dh+4,7,12,`url(#${uid}glass)`)+dgR(doorX+3,baseY-dh+4,7,12,`url(#${uid}glass)`)
+   +dgC(doorX-3,baseY-dh/2,1.7,'#fbbf24')+dgC(doorX+3,baseY-dh/2,1.7,'#fbbf24');
+ s+=dgP([[doorX-30,baseY-dh-8],[doorX+30,baseY-dh-8],[doorX+38,baseY-dh-15],[doorX-22,baseY-dh-15]],accent,'#5f3421',1.2);
+ s+=dgR(doorX-29,baseY-dh-8,5,dh+8,'#f3e9d2','#8a7a5c',1)+dgR(doorX+24,baseY-dh-8,5,dh+8,'#f3e9d2','#8a7a5c',1);
+ s+=dgR(doorX-20,baseY,40,5,'#cfc4ae','#8a7a5c',.9)+dgR(doorX-25,baseY+5,50,5,'#bfb198','#8a7a5c',.9);
+ s+=dgC(doorX-34,baseY+2,6,'#b45309')+dgTree(doorX-34,baseY-4,8)+dgC(doorX+34,baseY+2,6,'#b45309')+dgTree(doorX+34,baseY-4,8);
+ /* roof */
+ if(pitched){
+  const ry=topY-46,rx0=fx+26,rx1=fx+fw-6;
+  s+=dgP([[fx+fw,topY],[fx+fw+sx,topY+sy],[rx1+sx*.55,ry+sy*.55],[rx1,ry]],'#7d5138','#4e342e',1.4);for(let i=1;i<4;i++){const tt=i/4;s+=dgL(fx+fw+(rx1-fx-fw)*tt,topY+(ry-topY)*tt,fx+fw+sx+(rx1+sx*.55-fx-fw-sx)*tt,topY+sy+(ry+sy*.55-topY-sy)*tt,'rgba(0,0,0,.25)',1.3);}
+  s+=dgP([[fx-10,topY+2],[fx+fw+8,topY+2],[rx1,ry],[rx0,ry]],`url(#${uid}roof)`,'#4e342e',1.6);
+  for(let i=1;i<5;i++){const t=i/5;s+=dgL(fx-10+(rx0-fx+10)*t,topY+2+(ry-topY-2)*t,fx+fw+8+(rx1-fx-fw-8)*t,topY+2+(ry-topY-2)*t,'rgba(0,0,0,.28)',1.4);}
+  for(let i=0;i<9;i++){const x=fx+6+i*(fw-8)/8;s+=dgL(x,topY,x+(rx0-fx)*.55,ry+16,'rgba(255,255,255,.16)',1.2);}
+  s+=dgL(rx0,ry,rx1+sx*.55,ry+sy*.55,'#3e2723',4);
+  s+=dgR(fx+fw*.55,topY-30,26,24,`url(#${uid}wall)`,'#8a7a5c',1.2)+winF(fx+fw*.55+4,topY-26,18,16)
+    +dgP([[fx+fw*.55-3,topY-30],[fx+fw*.55+29,topY-30],[fx+fw*.55+13,topY-41]],roofC,'#4e342e',1.2);
+ }else{
+  s+=dgP([[fx-7,topY],[fx+fw+7,topY],[fx+fw+sx+7,topY+sy],[fx+sx-7,topY+sy]],'#d8c9a8','#8a7a5c',1.6);
+  s+=dgR(fx-7,topY-11,fw+14,11,wallA,'#8a7a5c',1.4)+dgR(fx-7,topY-14,fw+14,4,accent);
+  s+=dgP([[fx+fw+7,topY],[fx+fw+sx+7,topY+sy],[fx+fw+sx+7,topY+sy-11],[fx+fw+7,topY-11]],'#cdbb98','#8a7a5c',1.2);
+  for(let i=0;i<=10;i++)s+=dgL(fx+4+i*(fw-8)/10,topY-11,fx+4+i*(fw-8)/10,topY-21,'#475569',1.2);
+  s+=dgL(fx+2,topY-21,fx+fw-2,topY-21,'#334155',2);
+  /* water tank + pergola */
+  const tx=fx+fw+sx*.45,ty=topY+sy*.45;
+  s+=dgR(tx-13,ty-24,26,20,'#1f2937','#111827',1.2,3)+`<ellipse cx="${dg1(tx)}" cy="${dg1(ty-24)}" rx="13" ry="4.5" fill="#374151"/>`;
+  s+=dgL(fx+16,topY-11,fx+16,topY-30,'#6d4c41',3)+dgL(fx+52,topY-11,fx+52,topY-30,'#6d4c41',3);
+  for(let i=0;i<4;i++)s+=dgL(fx+10,topY-30+i*3.4,fx+58,topY-30+i*3.4,'#8d6e63',2.2);
+ }
+ /* trees, bushes, fence, car */
+ const tree=(x,y,r)=>dgR(x-2.4,y,4.8,r*.85,'#6d4c41')+dgTree(x,y-r*.55,r);
+ s+=tree(48,baseY+8,27)+tree(352,baseY+2,23)+tree(fx+fw+sx+22,baseY-16,17);
+ s+=dgBush(fx+16,baseY+7,10)+dgBush(fx+fw-14,baseY+7,10)+dgBush(doorX+44,baseY+8,9)+dgBush(doorX-46,baseY+8,9);
+ if(floors<=2){const cx2=318,cy2=baseY+22;
+  s+=`<ellipse cx="${cx2}" cy="${cy2+15}" rx="40" ry="7" fill="rgba(30,60,30,.3)"/>`;
+  s+=dgR(cx2-36,cy2-2,72,15,['#b91c1c','#1d4ed8','#374151'][p.seed%3],'#111827',1.2,6);
+  s+=dgP([[cx2-22,cy2-2],[cx2-12,cy2-15],[cx2+14,cy2-15],[cx2+24,cy2-2]],`url(#${uid}glass)`,'#111827',1.2);
+  s+=dgC(cx2-22,cy2+13,7,'#111827')+dgC(cx2+23,cy2+13,7,'#111827')+dgC(cx2-22,cy2+13,3,'#d1d5db')+dgC(cx2+23,cy2+13,3,'#d1d5db');
+ }
+ s+=dgR(0,326,400,14,'rgba(11,30,63,.92)');
+ s+=dgT(200,336,`${p.code} · 3D PREVIEW · ${p.floors} STOREY · ${p.facing.toUpperCase()} FACING — SAMPLE`,9,'#ffffff',750);
+ return s+'</svg>';
 }
+
+
+/* ===== BOQ, schedules, beam/slab, stair/section, elevation, roof, flagship board ===== */
+const dgNest=(svg,x,y,w,h)=>svg.replace('<svg ',`<svg x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet" `);
+const fmtL=n=>n>=100000?'৳'+(n/100000).toFixed(2)+' lakh':fmt(Math.round(n));
+function boqData(p){
+ const{Wb,Db}=dgLayout(p),A=Wb*Db,T=A*p.floors;
+ const nx=Math.max(3,Math.round(Wb/12)+1),ny=Math.max(4,Math.round(Db/12)+1),ncol=nx*ny;
+ const items=[
+  ['Earth excavation (footing pits)',Math.round(ncol*6*6*5),'cft',28],
+  ['RCC concrete (column/beam/slab)',Math.round(T*0.55),'cft',520],
+  ['Reinforcement steel',Math.round(T*3.8),'kg',115],
+  ['Brickwork (walls, less openings)',Math.round(2*(Wb+Db)*p.floors*10*0.35*0.85),'cft',300],
+  ['Formwork / shuttering',Math.round(T*1.15),'sqft',85],
+  ['Finishing (plaster, floor, paint)',Math.round(T*2.6),'sqft',320],
+  ['Sanitary, electrical & fixtures (allowance)',Math.round(T),'sqft',550],
+ ];
+ const rows=items.map(i=>({item:i[0],qty:i[1],unit:i[2],rate:i[3],amount:i[1]*i[3]}));
+ return{Wb,Db,A,T,ncol,rows,total:rows.reduce((a,r)=>a+r.amount,0)};
+}
+function scheduleData(p){
+ return[
+  ['D1','Main door',"3'-6\" × 7'-0\"",1,'Teak / engineered wood'],
+  ['D2','Bedroom / living door',"3'-0\" × 7'-0\"",(p.beds+2)*Math.min(p.floors,2),'Flush door'],
+  ['D3','Bath door',"2'-6\" × 7'-0\"",p.baths*Math.min(p.floors,2),'PVC / WPC'],
+  ['W1','Main window (sliding)',"5'-0\" × 4'-6\"",(p.beds+2)*p.floors,'Aluminium + glass'],
+  ['W2','Kitchen / stair window',"4'-0\" × 4'-0\"",2*p.floors,'Aluminium + glass'],
+  ['V1','Bath ventilator',"2'-0\" × 1'-6\"",p.baths*p.floors,'Aluminium louvre'],
+ ];
+}
+const DRAWINGS=[['A-101','Floor plans (all floors)'],['A-102','Front elevation'],['A-103','Roof plan'],['A-201','Building section A–A′'],['S-101','Column layout'],['S-102','Footing layout & detail'],['S-103','Beam layout & reinforcement'],['S-104','Slab reinforcement'],['S-105','Staircase detail'],['Q-101','Preliminary BOQ & estimate']];
+function boqHTML(p){
+ const b=boqData(p),today=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+ return `<div class="boq">
+ <h3>Preliminary BOQ &amp; Cost Estimate — ${p.code}</h3>
+ <p class="bnote">Building ${dgFt(b.Wb)} × ${dgFt(b.Db)} · footprint ${b.A.toLocaleString()} sqft · ${p.floors} storey · total floor area ${b.T.toLocaleString()} sqft. Quantities from stated areas; rates are <b>preliminary BD assumptions</b> for budgeting only — not a final estimate or certified calculation.</p>
+ <div class="bwrap"><table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>
+ ${b.rows.map(r=>`<tr><td>${r.item}</td><td>${r.qty.toLocaleString()} ${r.unit}</td><td>${fmt(r.rate)}</td><td>${fmt(r.amount)}</td></tr>`).join('')}
+ <tr class="tot"><td>Preliminary total</td><td colspan="2">≈ ${fmt(Math.round(b.total/b.T))} / sqft</td><td>${fmt(b.total)}</td></tr>
+ </tbody></table></div>
+ <h3 style="margin-top:18px">Door / Window Schedule</h3>
+ <div class="bwrap"><table><thead><tr><th>Mark</th><th>Type</th><th>Size</th><th>Nos</th><th>Material</th></tr></thead><tbody>
+ ${scheduleData(p).map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}
+ </tbody></table></div>
+ <h3 style="margin-top:18px">Drawing List</h3>
+ <div class="bwrap"><table><tbody>${DRAWINGS.map(d=>`<tr><td><b>${d[0]}</b></td><td>${d[1]}</td><td>Sample / typical</td></tr>`).join('')}</tbody></table></div>
+ <div class="tblock">
+  <div><span>Project</span><b>${p.code} — ${p.name}</b></div>
+  <div><span>Drawing No.</span><b>${p.code}-SET · Rev R0</b></div>
+  <div><span>Date</span><b>${today}</b></div>
+  <div><span>Scale</span><b>NTS — sample / concept</b></div>
+  <div><span>Designed by</span><b>MD Zobaer Hasan, Civil Engineer | Web &amp; App Developer</b></div>
+  <div><span>Note</span><b>Preliminary only — verify site, soil &amp; structure with a licensed engineer before construction.</b></div>
+ </div></div>`;
+}
+function beamSlabSVG(p){
+ const{Wb,Db}=dgLayout(p),uid='b'+p.seed;
+ const nx=Math.max(3,Math.round(Wb/12)+1),ny=Math.max(4,Math.round(Db/12)+1);
+ let g=`<svg viewBox="0 0 400 340" role="img" aria-label="Beam and slab layout ${p.code}">`+dgR(0,0,400,340,'#fdfbf6')+dgR(8,8,384,324,'none','#334155',1.6);
+ g+=dgT(104,34,'BEAM LAYOUT (TYPICAL)',10.5,'#0b2a63',800);
+ const s=Math.min(150/Wb,210/Db),bw=Wb*s,bh=Db*s,x0=104-bw/2,y0=52;
+ for(let j=0;j<ny;j++)g+=dgL(x0,y0+j*bh/(ny-1),x0+bw,y0+j*bh/(ny-1),'#2563eb',4.5);
+ for(let i=0;i<nx;i++)g+=dgL(x0+i*bw/(nx-1),y0,x0+i*bw/(nx-1),y0+bh,'#2563eb',4.5);
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)g+=dgR(x0+i*bw/(nx-1)-5,y0+j*bh/(ny-1)-5,10,10,'#17263f');
+ g+=dgR(x0,y0,bw,bh,'none','#17263f',2.6);
+ g+=dgT(104,y0+bh+24,'Beam B1: 10" × 18" (typical)',9,'#33465f',750);
+ g+=dgT(104,y0+bh+39,'Grid '+dgFt(Wb/(nx-1))+' × '+dgFt(Db/(ny-1)),8.6,'#64748b',650);
+ /* slab reinforcement */
+ g+=dgT(302,34,'SLAB REINFORCEMENT',10.5,'#0b2a63',800);
+ const sx0=222,sy0=52,sw=160,sh=196;
+ g+=dgR(sx0,sy0,sw,sh,'#eef2f7','#17263f',2.6);
+ for(let i=1;i<10;i++)g+=dgL(sx0+i*sw/10,sy0+6,sx0+i*sw/10,sy0+sh-6,'#dc2626',1.7);
+ for(let j=1;j<12;j++)g+=dgL(sx0+6,sy0+j*sh/12,sx0+sw-6,sy0+j*sh/12,'#2563eb',1.2,' opacity=".65"');
+ /* cranked bars near supports */
+ g+=`<path d="M ${sx0+10} ${sy0+sh-16} L ${sx0+34} ${sy0+sh-16} L ${sx0+52} ${sy0+sh-34} L ${sx0+sw-52} ${sy0+sh-34} L ${sx0+sw-34} ${sy0+sh-16} L ${sx0+sw-10} ${sy0+sh-16}" fill="none" stroke="#991b1b" stroke-width="2.4"/>`;
+ g+=dgT(302,sy0+sh+24,'5" slab · main 10mm @ 6" c/c',9,'#33465f',750);
+ g+=dgT(302,sy0+sh+39,'Distribution 8mm @ 8" c/c (typical)',8.6,'#64748b',650);
+ g+=dgR(14,300,372,26,'#0b1e3f')+dgT(24,317,`${p.code} · S-103 / S-104 · BEAM & SLAB (TYPICAL)`,9.5,'#fff',800,'start')+dgT(376,317,'NTS — SAMPLE',8.4,'#bfdbfe',700,'end');
+ return g+'</svg>';
+}
+function stairSectionSVG(p){
+ const floors=Math.min(p.floors,6);
+ let g=`<svg viewBox="0 0 400 340" role="img" aria-label="Staircase and building section ${p.code}">`+dgR(0,0,400,340,'#fdfbf6')+dgR(8,8,384,324,'none','#334155',1.6);
+ /* stair section: floor height 10'-0" = 20 risers x 6", tread 10" */
+ g+=dgT(104,34,'STAIRCASE SECTION',10.5,'#0b2a63',800);
+ const baseY=252,stepH=9.4,stepW=13;
+ let pts=[[30,baseY]];
+ for(let i=0;i<10;i++){pts.push([30+(i+1)*stepW,baseY-i*stepH],[30+(i+1)*stepW,baseY-(i+1)*stepH]);}
+ g+=dgP([...pts,[178,baseY-10*stepH],[178,baseY]],'#e8edf3','#17263f',2.2);
+ let pts2=[[178,baseY-10*stepH]];
+ for(let i=0;i<9;i++){pts2.push([178-(i+1)*stepW,baseY-(10+i)*stepH],[178-(i+1)*stepW,baseY-(11+i)*stepH]);}
+ g+=dgP([...pts2,[40,baseY-19*stepH],[40,baseY-16*stepH],[150,baseY-10*stepH],[178,baseY-10*stepH]],'#dbe4ef','#17263f',2);
+ g+=dgL(30,baseY,30,baseY-20*stepH,'#334155',1.1)+dgT(24,baseY-10*stepH,"10'-0\"",8.6,'#17263f',800,'end');
+ g+=dgT(104,baseY+22,'Riser 6" × 20 = 10\'-0" · Tread 10"',9,'#33465f',750);
+ g+=dgT(104,baseY+37,'Dog-legged · waist slab 5" (typical)',8.6,'#64748b',650);
+ /* building section */
+ g+=dgT(302,34,'BUILDING SECTION A–A′',10.5,'#0b2a63',800);
+ const gx=232,gw=140,gy=252,fh=Math.min(38,168/floors);
+ g+=dgL(gx-16,gy,gx+gw+16,gy,'#6d4c41',2.4)+dgT(gx+gw+14,gy-6,'FGL',8,'#6d4c41',800,'end');
+ for(let i=0;i<8;i++)g+=dgL(gx-14+i*22,gy,gx-6+i*22,gy+9,'#b39b72',1.2);
+ /* footing + column */
+ [gx+12,gx+gw-24].forEach(x=>{g+=dgP([[x-4,gy+22],[x+16,gy+22],[x+10,gy+6],[x+2,gy+6]],'#fde68a','#b45309',1.8);});
+ for(let f=0;f<floors;f++){const y=gy-f*fh;
+  g+=dgR(gx,y-fh,12,fh,'#e8edf3','#17263f',1.8)+dgR(gx+gw-12,y-fh,12,fh,'#e8edf3','#17263f',1.8);
+  g+=dgR(gx,y-fh-6,gw,7,'#cbd5e1','#17263f',1.8);
+  g+=dgR(gx+34,y-fh+10,26,fh-20,'#bfe3ff','#33506e',1.2)+dgR(gx+gw-60,y-fh+10,26,fh-20,'#bfe3ff','#33506e',1.2);}
+ const topY=gy-floors*fh-6;
+ g+=dgR(gx-4,topY-12,gw+8,12,'#f3e9d2','#8a7a5c',1.6)+dgT(302,topY-18,'Roof slab 5" + parapet',8.4,'#475569',700);
+ g+=dgL(gx+gw+24,gy,gx+gw+24,topY,'#334155',1.1);
+ g+=`<text x="${gx+gw+32}" y="${(gy+topY)/2}" font-size="8.6" font-weight="800" fill="#17263f" text-anchor="middle" transform="rotate(-90 ${gx+gw+32} ${(gy+topY)/2})">${floors*10}'-0" + parapet</text>`;
+ g+=dgT(302,baseY+22,'Floor height 10\'-0" · plinth 1\'-6"',9,'#33465f',750);
+ g+=dgT(302,baseY+37,'Conceptual section — typical only',8.6,'#64748b',650);
+ g+=dgR(14,300,372,26,'#0b1e3f')+dgT(24,317,`${p.code} · S-105 / A-201 · STAIR & SECTION`,9.5,'#fff',800,'start')+dgT(376,317,'NTS — SAMPLE',8.4,'#bfdbfe',700,'end');
+ return g+'</svg>';
+}
+function elevationSVG(p){
+ const{Wb}=dgLayout(p),floors=Math.min(p.floors,6),uid='e'+p.seed;
+ const fh=Math.min(42,196/floors),baseY=272,fx=200-Math.min(150,Wb*4.6)/2,fw=Math.min(300,Wb*4.6),topY=baseY-floors*fh;
+ let g=`<svg viewBox="0 0 400 330" role="img" aria-label="Front elevation ${p.code}"><defs>
+ <linearGradient id="${uid}sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ec9f5"/><stop offset="1" stop-color="#eef8ff"/></linearGradient>
+ <linearGradient id="${uid}glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8f1ff"/><stop offset=".5" stop-color="#6db3f2"/><stop offset="1" stop-color="#2f6fb3"/></linearGradient></defs>`
+ +dgR(0,0,400,330,`url(#${uid}sky)`)+dgC(352,40,17,'#fde68a');
+ g+=dgP([[0,272],[400,272],[400,330],[0,330]],'#6db35c');
+ g+=dgR(fx,topY,fw,baseY-topY,'#fff7ea','#8a7a5c',1.6);
+ /* wood cladding band + stone band */
+ const bandX=fx+fw*.36;g+=dgR(bandX,topY,fw*.2,baseY-topY,'#a9744f');
+ for(let i=0;i<7;i++)g+=dgL(bandX+4+i*fw*.028,topY,bandX+4+i*fw*.028,baseY,'rgba(80,50,25,.55)',2);
+ g+=dgR(fx+fw*.78,topY,fw*.14,baseY-topY,'#9a938a');
+ for(let y=topY+10;y<baseY;y+=13)g+=dgL(fx+fw*.78,y,fx+fw*.92,y,'rgba(70,65,60,.5)',1.4);
+ const cols=p.w>=46?4:3,winW=Math.min(34,(fw-30)/cols-14),winH=Math.min(30,fh-13),doorX=fx+fw*.46;
+ for(let f=0;f<floors;f++){const yb=baseY-f*fh,wy=yb-fh+8;
+  if(f>0)g+=dgL(fx,yb,fx+fw,yb,'#c9b48c',3);
+  for(let c=0;c<cols;c++){const wx=fx+15+c*(fw-30)/cols+((fw-30)/cols-winW)/2;
+   if(f===0&&Math.abs(wx+winW/2-doorX)<36)continue;
+   g+=dgR(wx-2.5,wy-2.5,winW+5,winH+5,'#f8fafc','#7a6a52',1.2)+dgR(wx,wy,winW,winH,`url(#${uid}glass)`,'#33506e',1.2)
+     +dgL(wx+winW/2,wy,wx+winW/2,wy+winH,'#f8fafc',1.8)+dgL(wx+3,wy+winH-3,wx+winW*.45,wy+3,'rgba(255,255,255,.75)',2.4);
+   if(f>0&&c===Math.floor(cols/2)){g+=dgR(wx-7,yb-5,winW+14,5,'#d8c9a8','#8a7a5c',1);
+    for(let i=0;i<=6;i++)g+=dgL(wx-6+i*(winW+12)/6,yb-5,wx-6+i*(winW+12)/6,yb-18,'#475569',1.3);
+    g+=dgL(wx-7,yb-18,wx+winW+7,yb-18,'#334155',2.2);}}}
+ const dh=Math.min(40,fh-4);
+ g+=dgR(doorX-14,baseY-dh,28,dh,'#5d4037','#3e2723',1.6,2)+dgL(doorX,baseY-dh,doorX,baseY,'#fbbf24',1.4);
+ g+=dgP([[doorX-34,baseY-dh-7],[doorX+34,baseY-dh-7],[doorX+40,baseY-dh-14],[doorX-28,baseY-dh-14]],'#8a4b2f','#5f3421',1.2);
+ g+=dgR(doorX-32,baseY-dh-7,5,dh+7,'#f3e9d2','#8a7a5c',1)+dgR(doorX+27,baseY-dh-7,5,dh+7,'#f3e9d2','#8a7a5c',1);
+ g+=dgR(doorX-21,baseY,42,5,'#cfc4ae','#8a7a5c',.9)+dgR(doorX-26,baseY+5,52,5,'#bfb198','#8a7a5c',.9);
+ if(floors<=2&&p.seed%2===0){g+=dgP([[fx-10,topY],[fx+fw+10,topY],[fx+fw-34,topY-42],[fx+34,topY-42]],'#9a4a2c','#5f3421',1.6);
+  for(let i=1;i<4;i++)g+=dgL(fx-10+44*i/4,topY-42*i/4,fx+fw+10-44*i/4,topY-42*i/4,'rgba(0,0,0,.28)',1.4);}
+ else{g+=dgR(fx-5,topY-12,fw+10,12,'#f3e9d2','#8a7a5c',1.4)+dgR(fx-5,topY-15,fw+10,4,'#b45309');}
+ g+=dgTree(44,252,24)+dgTree(358,256,20)+dgBush(fx+14,baseY+7,10)+dgBush(fx+fw-14,baseY+7,10);
+ g+=dgR(0,314,400,16,'rgba(11,30,63,.92)')+dgT(200,325,`${p.code} · A-102 · FRONT ELEVATION · ${dgFt(Wb)} WIDE`,9,'#fff',750);
+ return g+'</svg>';
+}
+function roofSVG(p){
+ const{Wb,Db}=dgLayout(p);
+ const s=Math.min(240/Wb,210/Db),bw=Wb*s,bh=Db*s,x0=200-bw/2,y0=48;
+ let g=`<svg viewBox="0 0 400 330" role="img" aria-label="Roof plan ${p.code}">`+dgR(0,0,400,330,'#fdfbf6');
+ g+=dgT(200,32,'ROOF PLAN (TYPICAL)',11,'#0b2a63',800);
+ g+=dgR(x0,y0,bw,bh,'#e7ddc8','#5d4037',3)+dgR(x0+9,y0+9,bw-18,bh-18,'#f3eee3','#8d7c5f',1.6);
+ /* slope arrows to corner drains */
+ [[x0+22,y0+22,-1,-1],[x0+bw-22,y0+22,1,-1],[x0+22,y0+bh-22,-1,1],[x0+bw-22,y0+bh-22,1,1]].forEach(a=>{
+  g+=dgL(a[0]-a[2]*26,a[1]-a[3]*26,a[0],a[1],'#2563eb',2)+dgC(a[0],a[1],5,'#2563eb');});
+ g+=dgT(200,y0+bh/2+30,'Slope 1:100 to rainwater outlets',8.6,'#475569',650);
+ /* stair headroom + tank + solar */
+ g+=dgR(x0+bw*.38,y0+bh*.3,bw*.26,bh*.2,'#fff7ea','#8a7a5c',2)+dgT(x0+bw*.51,y0+bh*.4+3,'STAIR',8.6,'#5b3a22',800);
+ g+=dgC(x0+bw*.82,y0+bh*.24,17,'#1f2937','#111827',1.4)+dgC(x0+bw*.82,y0+bh*.24,11,'none','#4b5563',1.4)+dgT(x0+bw*.82,y0+bh*.24+34,'WATER TANK',7.4,'#33465f',750);
+ for(let i=0;i<3;i++)g+=dgR(x0+18+i*36,y0+bh*.62,32,44,'#1d4ed8','#123a85',1.4)+dgL(x0+18+i*36,y0+bh*.62+22,x0+50+i*36,y0+bh*.62+22,'#93c5fd',1.2);
+ g+=dgT(x0+70,y0+bh*.62+58,'SOLAR PANELS (OPTIONAL)',7.4,'#33465f',750);
+ g+=dgT(200,y0+bh+26,`Building ${dgFt(Wb)} × ${dgFt(Db)} · parapet 2'-6" high`,9,'#33465f',750);
+ g+=dgR(0,314,400,16,'rgba(11,30,63,.92)')+dgT(200,325,`${p.code} · A-103 · ROOF PLAN — SAMPLE`,9,'#fff',750);
+ return g+'</svg>';
+}
+const FLAGSHIP={code:'ZD-FLAGSHIP',name:'Modern Tropical Duplex',w:36,d:48,floors:2,beds:4,baths:3,area:1728,katha:2.4,price:14999,facing:'South',road:20,seed:11};
+function flagshipBoardSVG(){
+ const p=FLAGSHIP,L=dgLayout(p),b=boqData(p);
+ const today=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+ let g=`<svg viewBox="0 0 1600 1180" role="img" aria-label="Flagship presentation board" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">`;
+ g+=dgR(0,0,1600,1180,'#eef3fa');
+ g+=dgR(0,0,1600,78,'#0b1e3f');
+ g+=dgT(28,36,'FLAGSHIP SAMPLE — MODERN TROPICAL DUPLEX',27,'#ffffff',850,'start');
+ g+=dgT(28,63,'2-storey duplex · 36\' × 48\' south-facing plot · furnished plan + structure + BOQ, fully consistent',16,'#bfdbfe',600,'start');
+ g+=dgT(1572,34,'Designed by MD Zobaer Hasan',19,'#ffffff',800,'end');
+ g+=dgT(1572,60,'Civil Engineer | Web & App Developer',15,'#93c5fd',650,'end');
+ const panel=(x,y,w,h,title,inner)=>dgR(x,y,w,h,'#ffffff','#c7d5ea',1.6,10)
+   +dgR(x+12,y+10,Math.min(w-24,title.length*9.4+26),30,'#123a85','',0,8)
+   +dgT(x+24,y+31,title,16,'#ffffff',800,'start')+inner;
+ const nest=(svg,x,y,w,h)=>dgNest(svg,x,y,w,h);
+ /* row 1 */
+ g+=panel(16,92,486,486,'A-101 · FURNISHED FLOOR PLAN',nest(planSVG(p,true),28,132,462,404));
+ g+=panel(514,92,332,486,'STRUCTURE GRID',nest(gridSVG(p,'col'),524,130,312,208)+nest(gridSVG(p,'footing'),524,344,312,208));
+ g+=panel(858,92,452,486,'3D PREVIEW + ELEVATION',nest(isoSVG(p),868,130,432,238)+nest(elevationSVG(p),868,372,214,190)+nest(roofSVG(p),1090,372,214,190));
+ const rooms=L.rooms.filter(r=>['bed','living','drawing','dining','kitchen','bath'].includes(r.type));
+ const spec=[`Plot: 36'-0" × 48'-0" (2.4 katha)`,`Building: ${dgFt(L.Wb)} × ${dgFt(L.Db)}`,`Floors: 2 (duplex) · 4 bed · 3 bath`,`Floor area: ${b.A.toLocaleString()} sqft / floor`,`Total area: ${b.T.toLocaleString()} sqft`,`Floor height: 10'-0" · plinth 1'-6"`,`Setback: front 5' / sides 3'`,``,...rooms.slice(0,9).map(r=>`${r.name}: ${dgFt(r.w)} × ${dgFt(r.h)}`)];
+ g+=panel(1322,92,262,486,'PROJECT DETAILS',
+   spec.map((t,i)=>dgT(1340,156+i*24,t,15,i<7?'#17263f':'#33465f',i<7?700:600,'start')).join(''));
+ /* row 2 */
+ g+=panel(16,590,392,420,'S-103/S-104 · BEAM & SLAB',nest(beamSlabSVG(p),28,632,368,313));
+ g+=panel(420,590,392,420,'S-105/A-201 · STAIR & SECTION',nest(stairSectionSVG(p),432,632,368,313));
+ g+=panel(824,590,392,420,'STRUCTURAL DETAILS',nest(detailSVG(p),836,632,368,342));
+ const short=['Excavation','RCC concrete','Rebar steel','Brickwork','Formwork','Finishing','Sanitary/electrical'];
+ const sch=scheduleData(p);
+ const boqLines=[...b.rows.map((r,i)=>`${short[i]}: ${fmtL(r.amount)}`),`TOTAL: ${fmtL(b.total)}`,`≈ ${fmt(Math.round(b.total/b.T))} / sqft (preliminary)`,``,
+  `Doors: D1 ×${sch[0][3]} · D2 ×${sch[1][3]} · D3 ×${sch[2][3]}`,`Windows: W1 ×${sch[3][3]} · W2 ×${sch[4][3]}`,`Ventilators: V1 ×${sch[5][3]} nos`];
+ g+=panel(1228,590,356,420,'Q-101 · BOQ + SCHEDULE',
+   boqLines.map((t,i)=>dgT(1248,652+i*26,t,15.5,t.startsWith('TOTAL')?'#0b2a63':'#33465f',t.startsWith('TOTAL')?850:600,'start')).join('')
+   +dgT(1248,652+boqLines.length*26+8,'Rates: preliminary BD assumptions.',13.5,'#64748b',600,'start'));
+ /* title block */
+ g+=dgR(16,1022,1568,142,'#0b1e3f','',0,10);
+ const tb=[['Project','ZD-FLAGSHIP — Modern Tropical Duplex'],['Drawing No.','ZD-FLAGSHIP-BOARD · Rev R0'],['Date',today],['Scale','NTS — presentation sample'],['Designed by','MD Zobaer Hasan, Civil Engineer | Web & App Developer'],['Status','Conceptual / preliminary — verify before construction']];
+ tb.forEach((r,i)=>{const x=36+(i%3)*524,y=1052+Math.floor(i/3)*58;
+  g+=dgT(x,y,r[0].toUpperCase(),13,'#93c5fd',750,'start')+dgT(x,y+24,r[1],i===5?14.5:16.5,'#ffffff',700,'start');});
+ return g+'</svg>';
+}
+
 
 function cardHTML(p){
  return `<article class="card" data-code="${p.code}" tabindex="0" role="button" aria-label="View ${p.name} ${p.code}">
@@ -326,7 +926,7 @@ let current=null;
 function openPlan(code){
  const p=PLANS.find(x=>x.code===code);if(!p)return;current=p;
  history.replaceState(null,'','#'+code.toLowerCase());
- const tabs=[['plan','2D Plan'],['col','Column Layout'],['foot','Footing'],['struct','Structural'],['iso','3D Preview']];
+ const tabs=[['plan','2D Plan'],['col','Column'],['foot','Footing'],['beam','Beam & Slab'],['stair','Stair & Section'],['iso','3D Preview'],['boq','BOQ & Schedule']];
  $('#sheet').innerHTML=`<button class="x" onclick="closePlan()" aria-label="Close">✕</button>
   <span class="code">${p.code} · AUTOCAD DESIGN BY ZOBAERIO</span>
   <h2 style="font-size:clamp(1.35rem,4vw,2rem);margin:6px 0">${p.name}</h2>
@@ -356,7 +956,7 @@ function openPlan(code){
  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
   const t=b.dataset.t;
-  $('#stage').innerHTML=t==='plan'?planSVG(p,true):t==='col'?gridSVG(p,'col'):t==='foot'?gridSVG(p,'footing'):t==='struct'?detailSVG(p):isoSVG(p);
+  $('#stage').innerHTML=t==='plan'?planSVG(p,true):t==='col'?gridSVG(p,'col'):t==='foot'?gridSVG(p,'footing'):t==='beam'?beamSlabSVG(p)+detailSVG(p):t==='stair'?stairSectionSVG(p)+elevationSVG(p)+roofSVG(p):t==='boq'?boqHTML(p):isoSVG(p);
  });
 }
 function closePlan(){$('#modal').classList.remove('open');document.body.style.overflow='';history.replaceState(null,'','#plans')}
@@ -386,6 +986,8 @@ $('#orderForm').addEventListener('submit',e=>{
  'Please share bKash / Nagad / Agrani Bank payment details for confirmation.'].filter(Boolean);
  open('https://wa.me/8801623334842?text='+encodeURIComponent(lines.join('\n')),'_blank');
 });
+$('#flagBoard').innerHTML=flagshipBoardSVG();
+{const fb=boqData(FLAGSHIP);$('#flagSpecs').textContent='Preliminary BOQ total '+fmt(fb.total)+' for '+fb.T.toLocaleString()+' sqft total floor area.';}
 render();calcTotal();
 if(location.hash){const c=location.hash.slice(1).toUpperCase();if(PLANS.some(p=>p.code===c))openPlan(c)}
 </script>
