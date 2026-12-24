@@ -1099,109 +1099,239 @@ function beamLayoutSVG(p){
 }
 function slabSVG(p){
  const gi=gridInfo(p),{Wb,Db,nx,ny,spX,spY}=gi,uid='sl'+p.seed;
- const s=Math.min(236/Wb,288/Db),bw=Wb*s,bh=Db*s,x0=200-bw/2,y0=122;
- const H=Math.round(y0+bh+22+72+40+30+92+10+6*21+22+20+5*17+58);
+ const s=Math.min(232/Wb,296/Db),bw=Wb*s,bh=Db*s,x0=200-bw/2,y0=128,x1=x0+bw,y1=y0+bh;
+ const mainH=spX<=spY; /* main bars parallel to short span */
+ const spanS=Math.min(spX,spY),spanL=Math.max(spX,spY);
+ const twoWay=spanL/spanS<=2;
+ const hasBalc=gi.L.rooms.some(r=>r.type==='balcony');
+ const extraBot=spanS>12.5;
+ const ly=y1+(mainH?24:46),secT=ly+96,detT=secT+224,bbsT=detT+238,noteT=bbsT+34+6*38+26;
+ const H=Math.round(noteT+24+6*18+58);
  let g=cadHead(p,'S-104 · Slab Reinforcement Plan',H,uid)+northArrow(366,34);
  const gx=i=>x0+i*bw/(nx-1),gy=j=>y0+j*bh/(ny-1);
  const pts=gi.L.poly.map(pt=>[x0+pt[0]*s,y0+pt[1]*s]);
  g+=`<defs><clipPath id="${uid}clip"><polygon points="${pts.map(q=>dg1(q[0])+','+dg1(q[1])).join(' ')}"/></clipPath></defs>`;
  /* dimensions + grid bubbles */
- g+=dimH(x0,x0+bw,62,dgFt(Wb)+' overall',11);
- for(let i=0;i<nx-1;i++)g+=dimH(gx(i),gx(i+1),y0-38,dgFt(spX),9.5);
- g+=dimV(Math.max(26,x0-58),y0,y0+bh,dgFt(Db),11);
- for(let j=0;j<ny-1;j++)g+=dimV(x0-38,gy(j),gy(j+1),dgFt(spY),9.5);
- for(let i=0;i<nx;i++){g+=dgL(gx(i),y0-14,gx(i),y0+bh+14,'#2563eb',1,' stroke-dasharray="12 4 2 4" opacity=".55"')+bubble(gx(i),y0-24,String.fromCharCode(65+i));}
- for(let j=0;j<ny;j++){g+=dgL(x0-14,gy(j),x0+bw+14,gy(j),'#2563eb',1,' stroke-dasharray="12 4 2 4" opacity=".55"')+bubble(x0-24,gy(j),''+(j+1));}
- g+=dgP(pts,'#f8fafc',INK,3);
+ g+=dimH(x0,x1,62,dgFt(Wb)+' overall',11);
+ for(let i=0;i<nx-1;i++)g+=dimH(gx(i),gx(i+1),y0-38,dgFt(spX),10);
+ g+=dimV(Math.max(26,x0-58),y0,y1,dgFt(Db),11);
+ for(let j=0;j<ny-1;j++)g+=dimV(x0-38,gy(j),gy(j+1),dgFt(spY),10);
+ for(let i=0;i<nx;i++){g+=dgL(gx(i),y0-14,gx(i),y1+14,'#2563eb',1,' stroke-dasharray="12 4 2 4" opacity=".5"')+bubble(gx(i),y0-24,String.fromCharCode(65+i));}
+ for(let j=0;j<ny;j++){g+=dgL(x0-14,gy(j),x1+14,gy(j),'#2563eb',1,' stroke-dasharray="12 4 2 4" opacity=".5"')+bubble(x0-24,gy(j),''+(j+1));}
+ g+=dgP(pts,'#fcfdff',INK,3);
  g+='<g clip-path="url(#'+uid+'clip)">';
- /* support beams between real columns */
+ /* support beams between real columns = continuous supports */
  const cs=new Set(gi.cols.map(colKey));
  gi.cols.forEach(c=>{
-  if(cs.has((c.i+1)+','+c.j))g+=dgL(gx(c.i),gy(c.j),gx(c.i+1),gy(c.j),'#1d4ed8',7,' opacity=".45"');
-  if(cs.has(c.i+','+(c.j+1)))g+=dgL(gx(c.i),gy(c.j),gx(c.i),gy(c.j+1),'#1d4ed8',7,' opacity=".45"');});
- /* bottom reinforcement: main (red) short-span direction + distribution (blue) */
- const mainVert=spX<=spY;
- if(mainVert){for(let x=x0+10;x<x0+bw-4;x+=15)g+=dgL(x,y0+6,x,y0+bh-6,'#dc2626',1.7,' opacity=".8"');
-  for(let y=y0+11;y<y0+bh-4;y+=20)g+=dgL(x0+6,y,x0+bw-6,y,'#2563eb',1.1,' opacity=".55"');}
- else{for(let y=y0+10;y<y0+bh-4;y+=15)g+=dgL(x0+6,y,x0+bw-6,y,'#dc2626',1.7,' opacity=".8"');
-  for(let x=x0+11;x<x0+bw-4;x+=20)g+=dgL(x,y0+6,x,y0+bh-6,'#2563eb',1.1,' opacity=".55"');}
- /* top extra bars over internal supports (dark red, perpendicular to beam) */
- for(let i=1;i<nx-1;i++){const x=gx(i);for(let y=y0+14;y<y0+bh-8;y+=26)g+=dgL(x-20,y,x+20,y,'#7f1d1d',2.6,' opacity=".9"');}
- for(let j=1;j<ny-1;j++){const y=gy(j);for(let x=x0+14;x<x0+bw-8;x+=26)g+=dgL(x,y-20,x,y+20,'#7f1d1d',2.6,' opacity=".9"');}
- /* corner torsion mesh */
- [[x0,y0,1,1],[x0+bw,y0,-1,1],[x0,y0+bh,1,-1],[x0+bw,y0+bh,-1,-1]].forEach(cn=>{
-  for(let k=1;k<=3;k++){g+=dgL(cn[0]+cn[2]*k*11,cn[1],cn[0]+cn[2]*k*11,cn[1]+cn[3]*38,'#b45309',1.6);
-   g+=dgL(cn[0],cn[1]+cn[3]*k*11,cn[0]+cn[2]*38,cn[1]+cn[3]*k*11,'#b45309',1.6);}});
- /* balcony / cantilever zones */
+  if(cs.has((c.i+1)+','+c.j))g+=dgL(gx(c.i),gy(c.j),gx(c.i+1),gy(c.j),'#1d4ed8',8,' opacity=".34"');
+  if(cs.has(c.i+','+(c.j+1)))g+=dgL(gx(c.i),gy(c.j),gx(c.i),gy(c.j+1),'#1d4ed8',8,' opacity=".34"');});
+ /* ---- reinforcement in (u = main-bar direction, v = across) coordinates ---- */
+ const Lu=mainH?bw:bh,Lv=mainH?bh:bw;
+ const P=(u,v)=>mainH?[x0+u,y0+v]:[x0+v,y0+u];
+ const supU=[]; /* internal support positions along u */
+ if(mainH){for(let i=1;i<nx-1;i++)supU.push(gx(i)-x0);}else{for(let j=1;j<ny-1;j++)supU.push(gy(j)-y0);}
+ const crankRun=Math.min(30,spanS*s/5),topExt=Math.min(46,spanS*s/4+10);
+ const path=arr=>`<path d="M ${arr.map(q=>dg1(q[0])+' '+dg1(q[1])).join(' L ')}" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+ /* distribution bars (perpendicular, below main layer) */
+ for(let u=12;u<Lu-5;u+=19){
+  g+=path([P(u,7),P(u,Lv-7)])+` stroke="#2563eb" stroke-width="1.15" opacity=".5"/>`;}
+ /* bottom main bars: alternate straight / cranked, 90° hooks at ends */
+ const mainVs=[];let mk=0;
+ for(let v=10;v<Lv-5;v+=13.5,mk++){
+  mainVs.push(v);
+  const cranked=mk%2===1&&supU.length>0;
+  let arr=[P(7,v-6),P(7,v)];
+  if(cranked){let cu=7;
+   supU.forEach(su=>{arr.push(P(su-crankRun,v),P(su,v-6.5),P(su+crankRun,v));cu=su+crankRun;});
+   arr.push(P(Lu-7,v));}
+  else arr.push(P(Lu-7,v));
+  arr.push(P(Lu-7,v-6));
+  g+=path(arr)+` stroke="${cranked?'#b91c1c':'#ef4444'}" stroke-width="${cranked?2:1.7}" opacity=".88"/>`;
+  if(cranked)supU.forEach(su=>{ /* bend marks at L/5 */
+   g+=dgL(...P(su-crankRun,v-4),...P(su-crankRun,v+4),'#7f1d1d',1.6);
+   g+=dgL(...P(su+crankRun,v-4),...P(su+crankRun,v+4),'#7f1d1d',1.6);});
+ }
+ /* extra bottom bars at midspan of long panels */
+ if(extraBot){const mid=Lu/2;
+  for(let v=16;v<Lv-8;v+=27)g+=path([P(mid-spanS*s/4,v),P(mid+spanS*s/4,v)])+` stroke="#dc2626" stroke-width="2.4"/>`;}
+ /* top extra bars over internal supports: extent L/4 each side, end hooks */
+ supU.forEach(su=>{
+  for(let v=14;v<Lv-7;v+=24){
+   g+=path([P(su-topExt,v-5),P(su-topExt,v),P(su+topExt,v),P(su+topExt,v-5)])+` stroke="#7f1d1d" stroke-width="2.7" opacity=".92"/>`;}});
+ /* top bars at discontinuous edges (L-shape anchorage into edge beam) */
+ [0,Lu].forEach(eu=>{const dir=eu===0?1:-1;
+  for(let v=14;v<Lv-7;v+=24){
+   g+=path([P(eu+dir*6,v-5),P(eu+dir*6,v),P(eu+dir*(6+topExt*.8),v),P(eu+dir*(6+topExt*.8),v-5)])+` stroke="#991b1b" stroke-width="2.2" opacity=".8"/>`;}});
+ /* corner torsion mesh, two layers */
+ [[x0,y0,1,1],[x1,y0,-1,1],[x0,y1,1,-1],[x1,y1,-1,-1]].forEach(cn=>{
+  for(let k=1;k<=4;k++){
+   g+=dgL(cn[0]+cn[2]*k*10,cn[1]+2,cn[0]+cn[2]*k*10,cn[1]+cn[3]*42,'#b45309',1.5,' opacity=".9"');
+   g+=dgL(cn[0]+2,cn[1]+cn[3]*k*10,cn[0]+cn[2]*42,cn[1]+cn[3]*k*10,'#d97706',1.5,' opacity=".75"');}});
+ /* cantilever / balcony: top main bars + anchorage back into slab */
  gi.L.rooms.filter(r=>r.type==='balcony').forEach(r=>{
-  g+=dgR(x0+r.x*s,y0+r.y*s,r.w*s,r.h*s,'rgba(254,243,199,.75)','#b45309',1.8,0,' stroke-dasharray="6 3"')
-   +dgT(x0+(r.x+r.w/2)*s,y0+(r.y+r.h/2)*s+3,'CANTILEVER',8,'#92400e',800);});
- g+='</g>'+dgP(pts,'none',INK,3);
- /* panel marks */
+  const bx=x0+r.x*s,by=y0+r.y*s,bw2=r.w*s,bh2=r.h*s;
+  g+=dgR(bx,by,bw2,bh2,'rgba(254,243,199,.65)','#b45309',1.8,0,' stroke-dasharray="6 3"');
+  const horiz=bw2>=bh2,anch=Math.min(52,Math.max(bw2,bh2)*1.5);
+  if(horiz){for(let x=bx+8;x<bx+bw2-4;x+=13)
+    g+=path([[x,by+bh2-5],[x,by-anch]]) +` stroke="#92400e" stroke-width="2.2"/>`;}
+  else{for(let y=by+8;y<by+bh2-4;y+=13)
+    g+=path([[bx+bw2-5,y],[bx-anch,y]]) +` stroke="#92400e" stroke-width="2.2"/>`;}
+  g+=dgT(bx+bw2/2,by+bh2/2+3.5,'CANTILEVER C1',8.5,'#92400e',800,'middle',' style="paint-order:stroke" stroke="#fff7e0" stroke-width="3"');});
+ g+='</g>'+dgP(pts,'none',INK,3.2);
+ /* panel marks: S#, spans, two-way / one-way */
  let sn=0;
- for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){sn++;if(!pointInPoly((i+.5)*spX,(j+.5)*spY,gi.L.poly))continue;
-  g+=dgT((gx(i)+gx(i+1))/2,(gy(j)+gy(j+1))/2+4,'S'+sn,10,NAVY,800,'middle',' style="paint-order:stroke" stroke="#fff" stroke-width="3.5"');}
- /* stair opening + trimming bars */
+ for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){sn++;
+  const cx=(i+.5)*spX,cy=(j+.5)*spY;
+  if(!pointInPoly(cx,cy,gi.L.poly))continue;
+  if(gi.stair&&cx>gi.stair.x&&cx<gi.stair.x+gi.stair.w&&cy>gi.stair.y&&cy<gi.stair.y+gi.stair.h)continue;
+  if(gi.L.rooms.some(r=>r.type==='balcony'&&cx>r.x&&cx<r.x+r.w&&cy>r.y&&cy<r.y+r.h))continue;
+  const px=(gx(i)+gx(i+1))/2,py=(gy(j)+gy(j+1))/2+(j===0?9:j===ny-2?-9:0);
+  g+=dgT(px,py+2,'S'+sn+' '+(twoWay?'TW':'OW'),10.5,NAVY,850,'middle',' style="paint-order:stroke" stroke="#fff" stroke-width="4"')
+    +dgT(px,py+15,dgFt(spX)+'×'+dgFt(spY),9,NAVY,750,'middle',' style="paint-order:stroke" stroke="#fff" stroke-width="3.5"');}
+ /* stair opening: trimming bars both sides + diagonal corner bars */
  if(gi.stair){const r=gi.stair,sx=x0+r.x*s,sy=y0+r.y*s,sw=r.w*s,sh=r.h*s;
-  g+=dgR(sx,sy,sw,sh,'rgba(255,255,255,.92)',NAVY,1.8,0,' stroke-dasharray="5 3"');
-  g+=dgR(sx-5,sy-5,sw+10,sh+10,'none','#7f1d1d',2.4)+dgR(sx-10,sy-10,sw+20,sh+20,'none','#7f1d1d',1.6);
-  [[sx-10,sy-10],[sx+sw+10,sy-10],[sx-10,sy+sh+10],[sx+sw+10,sy+sh+10]].forEach(c=>g+=dgL(c[0]-7,c[1]+7,c[0]+7,c[1]-7,'#b45309',2));
-  g+=dgT(sx+sw/2,sy+sh/2-2,'STAIR',8.5,NAVY,800)+dgT(sx+sw/2,sy+sh/2+11,'OPENING',8.5,NAVY,800);}
+  g+=dgR(sx-6,sy-6,sw+12,sh+12,'none','#7c3aed',2.6)+dgR(sx-12,sy-12,sw+24,sh+24,'none','#7c3aed',1.7);
+  [[sx-12,sy-12,1,1],[sx+sw+12,sy-12,-1,1],[sx-12,sy+sh+12,1,-1],[sx+sw+12,sy+sh+12,-1,-1]]
+   .forEach(c=>g+=dgL(c[0]-c[2]*11,c[1]+c[3]*11,c[0]+c[2]*11,c[1]-c[3]*11,'#7c3aed',2.4));
+  g+=dgR(sx,sy,sw,sh,'rgba(255,255,255,.94)',NAVY,1.9,0,' stroke-dasharray="5 3"');
+  g+=dgT(sx+sw/2,sy+sh/2-1,'STAIR',9,NAVY,850)+dgT(sx+sw/2,sy+sh/2+12,'OPENING',9,NAVY,850);
+  g+=dgL(sx+sw/2-30,sy-25,sx+sw/2-12,sy-12,'#7c3aed',1.2)
+    +dgR(sx+sw/2-47,sy-46,34,21,'#ffffff','#7c3aed',1.6,10)
+    +dgT(sx+sw/2-30,sy-31.5,'TR',10.5,'#7c3aed',850);}
  gi.cols.forEach(c=>g+=dgR(gx(c.i)-6,gy(c.j)-6,12,12,INK,INK,1.2));
- /* bar tags */
- const tag=(x,y,t,col)=>dgR(x-17,y-10,34,19,'#ffffff',col,1.6,9)+dgT(x,y+4,t,10,col,800);
- g+=tag(x0+bw-34,y0+bh-24,'B1','#dc2626')+tag(x0+bw-34,y0+24,'B2','#1d4ed8');
- if(nx>3)g+=tag(gx(1),y0+24,'T1','#7f1d1d');
+ /* spacing dimension ticks: first 4 spaces of B1 */
+ if(mainH){const dx=Math.min(372,x1+22),v0=mainVs[0];
+  g+=dgL(dx,y0+v0,dx,y0+mainVs[4],'#334155',1.1);
+  for(let k=0;k<=4;k++)g+=dgL(dx-4,y0+mainVs[k]+4,dx+4,y0+mainVs[k]-4,'#334155',1.7);
+  g+=`<text x="${dx+9}" y="${dg1(y0+(v0+mainVs[4])/2)}" font-size="9.5" font-weight="750" fill="#17263f" text-anchor="middle" transform="rotate(-90 ${dx+9} ${dg1(y0+(v0+mainVs[4])/2)})">4 @ 6" = 2'-0"</text>`;}
+ else{const dy=y1+18,v0=mainVs[0];
+  g+=dgL(x0+v0,dy,x0+mainVs[4],dy,'#334155',1.1);
+  for(let k=0;k<=4;k++)g+=dgL(x0+mainVs[k]-4,dy+4,x0+mainVs[k]+4,dy-4,'#334155',1.7);
+  g+=dgT(x0+(v0+mainVs[4])/2,dy+15,'4 @ 6" = 2\'-0" (B1 spacing)',9.5,'#17263f',750);}
+ /* bar-mark leaders */
+ const leader=(bx,by,tx,ty,txt,col)=>{
+  const w=txt.length*6.1+14;
+  return dgL(bx,by,tx,ty,col,1.3)+dgC(tx,ty,2.6,col)
+   +dgR(bx-w/2,by-11,w,22,'#ffffff',col,1.6,11)
+   +dgT(bx,by+4,txt,10.5,col,850);};
+ const b1p=P(Lu*.72,mainVs[Math.min(3,mainVs.length-1)]);
+ g+=leader(Math.min(324,x1-54),y1-17,b1p[0],b1p[1],'B1 10Ø@6" c/c','#b91c1c');
+ const b2p=P(30,Lv*.3);
+ g+=leader(x0+50,y0+17,b2p[0],b2p[1],'B2 8Ø@8" c/c','#1d4ed8');
+ if(supU.length){const t1p=P(supU[0],Lv*.22);
+  g+=leader(Math.min(324,x1-50),y0+17,t1p[0],t1p[1],'T1 10Ø@6"','#7f1d1d');
+  /* L/4 extent dimension over first internal support */
+  const ey=y0+33,su=supU[0];
+  const e1=P(su-topExt,0),e2=P(su,0),e3=P(su+topExt,0);
+  if(mainH){g+=dimH(e1[0],e2[0],ey,'L/4',9)+dimH(e2[0],e3[0],ey,'L/4',9);}
+  else{g+=dimV(x0+16,e1[1],e2[1],'L/4',9)+dimV(x0+16,e2[1],e3[1],'L/4',9);}}
  /* legend */
- const ly=y0+bh+22;
- g+=dgR(24,ly,352,52,'#f1f6fd','#b9cde8',1.2,6);
- g+=dgL(38,ly+17,66,ly+17,'#dc2626',3)+dgT(72,ly+21,'B1 bottom main 10mm @ 6" c/c',10,INK,750,'start')
-   +dgL(232,ly+17,260,ly+17,'#2563eb',2.4)+dgT(266,ly+21,'B2 distr. 8mm @ 8"',10,INK,750,'start');
- g+=dgL(38,ly+39,66,ly+39,'#7f1d1d',3.4)+dgT(72,ly+43,'T1 top extra over supports',10,INK,750,'start')
-   +dgL(232,ly+39,260,ly+39,'#b45309',2.6)+dgT(266,ly+43,'Corner torsion mesh',10,INK,750,'start');
- /* slab section + crank detail */
- const dy=ly+72;
- g+=dgT(24,dy,'Slab Section A–A′ (typical)',12,NAVY,800,'start');
- const sx0=44,sx1=356,top=dy+40,thick=30,bot=top+thick;
- g+=dgR(sx0,top,sx1-sx0,thick,`url(#${uid}conc)`,INK,2.4);
- [sx0+18,200,sx1-46].forEach(x=>g+=dgR(x,bot,28,34,`url(#${uid}conc)`,INK,2.2));
- g+=dgT(sx0+32,bot+48,'Beam',9.5,'#475569',700)+dgT(214,bot+48,'Beam',9.5,'#475569',700)+dgT(sx1-32,bot+48,'Beam',9.5,'#475569',700);
- /* bottom bars + crank profile */
- g+=`<path d="M ${sx0+8} ${bot-7} L 150 ${bot-7} L 182 ${top+7} L 218 ${top+7} L 250 ${bot-7} L ${sx1-8} ${bot-7}" fill="none" stroke="#dc2626" stroke-width="3"/>`;
- for(let x=sx0+24;x<sx1-14;x+=34)g+=dgC(x,bot-7,3.4,'#991b1b');
- /* top extra bars over supports */
- [sx0+32,214,sx1-32].forEach(x=>{g+=dgL(x-42,top+7,x+42,top+7,'#7f1d1d',3.4);
-  for(let k=-3;k<=3;k++)g+=dgC(x+k*13,top+7,3,'#7f1d1d');});
- /* chair / spacer */
- g+=`<path d="M 118 ${bot-7} L 128 ${top+12} L 138 ${bot-7}" fill="none" stroke="#b45309" stroke-width="2.4"/>`;
- g+=dgL(128,top+12,104,top-12,'#64748b',1.1)+dgT(102,top-16,'Chair @ 3\'-0" c/c',9.5,INK,750,'end');
- g+=dgL(300,top+7,330,top-12,'#64748b',1.1)+dgT(332,top-16,'T1 top bars',9.5,INK,750,'start');
- g+=dgT(200,top-16,'Crank / bent-up B1 at supports',10,'#7f1d1d',800);
- g+=dimV(30,top,bot,'5"',10.5);
- g+=dgT(24,bot+70,'Slab 5" thick · clear cover ¾" (20mm) · B1 cranked at supports',10,INK,750,'start');
- /* bar schedule */
- const ty=bot+92;
- g+=dgT(24,ty,'Bar Schedule (typical)',12,NAVY,800,'start');
- const rows=[['Mark','Bar','Spacing','Where / type'],
-  ['B1','10mm','6" c/c','Bottom main — cranked'],
-  ['B2','8mm','8" c/c','Bottom distribution'],
-  ['T1','10mm','6" c/c','Top extra over beams / edges'],
-  ['T2','8mm','6" c/c','Corner torsion mesh'],
-  ['TR','12mm','2 nos.','Trimming at openings']];
- const colX=[24,78,142,216],rowH=21;
- rows.forEach((r,ri)=>{const y=ty+10+ri*rowH;
-  g+=dgR(24,y,352,rowH,ri===0?NAVY:(ri%2?'#f1f6fd':'#ffffff'),'#b9cde8',1);
-  r.forEach((c,ci)=>g+=dgT(colX[ci]+8,y+15,c,10,ri===0?'#ffffff':INK,ri===0||ci===0?800:650,'start'));});
+ g+=dgR(24,ly,352,74,'#f1f6fd','#b9cde8',1.2,6);
+ const leg=(x,y,col,w,t)=>dgL(x,y,x+26,y,col,w)+dgT(x+32,y+3.5,t,10,INK,720,'start');
+ g+=leg(36,ly+16,'#b91c1c',3,'B1 main — alt. cranked')
+   +leg(224,ly+16,'#2563eb',2.2,'B2 distribution 8Ø @ 8"');
+ g+=leg(36,ly+38,'#7f1d1d',3.4,'T1 top extra — L/4 sides')
+   +leg(224,ly+38,'#b45309',2.6,'T2 corner torsion mesh');
+ g+=leg(36,ly+60,'#7c3aed',2.8,'TR trimming at opening')
+   +dgT(224,ly+63.5,(twoWay?'Two-way':'One-way')+' panels · slab 5" thick',10,INK,720,'start');
+ /* ===== Section A–A′ (bigger, realistic) ===== */
+ g+=dgT(24,secT,'Section A–A′ — through main span (typical)',12.5,NAVY,850,'start');
+ const sx0=52,sx1=330,top=secT+52,thick=46,bot=top+thick,midX=200;
+ const beamXs=[sx0+16,midX,sx1-16];
+ g+=dgR(sx0,top,sx1-sx0,thick,`url(#${uid}conc)`,INK,2.6);
+ beamXs.forEach(x=>g+=dgR(x-17,bot,34,52,`url(#${uid}conc)`,INK,2.4));
+ beamXs.forEach(x=>g+=dgT(x,bot+68,'Beam 10"×18"',9.5,'#475569',700));
+ /* distribution bars as circles (bottom layer) */
+ for(let x=sx0+16;x<sx1-8;x+=26)g+=dgC(x,bot-9,3.6,'#1d4ed8');
+ /* straight bottom bar with 90° hooks */
+ g+=`<path d="M ${sx0+9} ${bot-20} L ${sx0+9} ${bot-9} L ${sx1-9} ${bot-9} L ${sx1-9} ${bot-20}" fill="none" stroke="#ef4444" stroke-width="3" stroke-linejoin="round"/>`;
+ /* cranked bar: bends at L/5 from internal support, top over beam */
+ const cRun=(midX-sx0)/5;
+ g+=`<path d="M ${sx0+9} ${top+9} L ${sx0+9} ${bot-16} L ${midX-cRun} ${bot-16} L ${midX-14} ${top+9} L ${midX+14} ${top+9} L ${midX+cRun} ${bot-16} L ${sx1-9} ${bot-16} L ${sx1-9} ${top+9}" fill="none" stroke="#b91c1c" stroke-width="3.2" stroke-linejoin="round"/>`;
+ /* top extra bars over beams with hooks */
+ beamXs.forEach(x=>{
+  g+=`<path d="M ${x-46} ${top+17} L ${x-46} ${top+8} L ${x+46} ${top+8} L ${x+46} ${top+17}" fill="none" stroke="#7f1d1d" stroke-width="3.2" stroke-linejoin="round"/>`;
+  for(let k=-3;k<=3;k++)g+=dgC(x+k*14,top+8,3.1,'#7f1d1d');});
+ /* hat chair supporting top mat */
+ g+=`<path d="M 118 ${bot-9} L 126 ${top+16} L 146 ${top+16} L 154 ${bot-9}" fill="none" stroke="#b45309" stroke-width="2.6" stroke-linejoin="round"/>`;
+ g+=dgL(136,top+16,104,top-16,'#64748b',1.1)+dgT(102,top-20,'Chair @ 3\'-0" c/c',10,INK,750,'end');
+ g+=dgT(midX,top-20,'Crank bend at L/5 from support',10.5,'#7f1d1d',850);
+ g+=dgL(midX-cRun,bot-16,midX-cRun,bot+22,'#7f1d1d',1.1,' stroke-dasharray="4 3"')
+   +dgT(midX-cRun,bot+36,'L/5',9.5,'#7f1d1d',800);
+ g+=dimV(34,top,bot,'5"',11);
+ g+=dgL(sx1-9,bot-9,sx1+16,bot-9,'#64748b',1.1)+dgT(sx1+18,bot-13,'cover',9.5,INK,750,'start')
+   +dgT(sx1+18,bot+1,'¾" (20)',9.5,INK,750,'start');
+ g+=dgT(24,bot+88,'B1 straight + cranked · 90° hooks · B2 circles = distribution',10,INK,720,'start');
+ /* ===== Detail 1 junction + Detail 2 cantilever ===== */
+ g+=dgT(24,detT,'Detail 1 — Slab–Beam',12,NAVY,850,'start');
+ g+=dgT(212,detT,'Detail 2 — Cantilever',12,NAVY,850,'start');
+ const jy=detT+22;
+ /* junction: beam left, slab right */
+ g+=dgR(40,jy+34,64,132,`url(#${uid}conc)`,INK,2.6);
+ g+=dgR(40,jy+34,150,40,`url(#${uid}conc)`,INK,2.6);
+ g+=dgR(50,jy+46,44,108,'none','#dc2626',2.4,9); /* stirrup */
+ [[58,jy+56],[86,jy+56],[58,jy+142],[86,jy+142]].forEach(c=>g+=dgC(c[0],c[1],5.5,INK));
+ g+=`<path d="M 58 ${jy+44} L 58 ${jy+64} L 182 ${jy+64}" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round"/>`;
+ g+=`<path d="M 182 ${jy+44} L 66 ${jy+44} L 66 ${jy+58}" fill="none" stroke="#7f1d1d" stroke-width="3" stroke-linejoin="round"/>`;
+ for(let x=118;x<184;x+=22)g+=dgC(x,jy+64,3.4,'#1d4ed8');
+ g+=dgR(120,jy+68,16,6,'#94a3b8',INK,1.2)+dgR(158,jy+68,16,6,'#94a3b8',INK,1.2);
+ g+=dgL(86,jy+100,150,jy+104,'#64748b',1.1)+dgT(152,jy+100,'Stirrup 8Ø',9.5,INK,750,'start')
+   +dgT(152,jy+114,'@ 6" c/c',9.5,INK,750,'start');
+ g+=dgL(128,jy+71,150,jy+132,'#64748b',1.1)+dgT(152,jy+136,'Cover block',9.5,INK,750,'start');
+ g+=dgT(40,jy+186,'Slab bars anchor into beam',10,INK,720,'start');
+ g+=dgT(40,jy+202,'with 90° hook · cover ¾"',10,INK,720,'start');
+ /* cantilever: support beam centre, cantilever right, back span left */
+ const cy=jy+34;
+ g+=dgR(268,cy,44,132,`url(#${uid}conc)`,INK,2.6);
+ g+=dgP([[212,cy],[376,cy],[376,cy+26],[312,cy+40],[212,cy+40]],`url(#${uid}conc)`,INK,2.6);
+ g+=`<path d="M 222 ${cy+24} L 222 ${cy+10} L 368 ${cy+10} L 368 ${cy+22}" fill="none" stroke="#92400e" stroke-width="3.2" stroke-linejoin="round"/>`;
+ for(let x=326;x<372;x+=15)g+=dgC(x,cy+30,3.2,'#1d4ed8');
+ g+=dgL(368,cy+52,368,cy+40,'#334155',1.2)+dgT(368,cy+66,'drip',9,'#475569',700);
+ g+=dimH(222,290,cy-12,'anchorage ≥ 1.5L',9.5);
+ g+=dgT(212,jy+186,'C1 top main 10Ø @ 6" c/c',10,INK,720,'start');
+ g+=dgT(212,jy+202,'hook down at free end',10,INK,720,'start');
+ /* ===== Bar Bending Schedule with shape sketches ===== */
+ g+=dgT(24,bbsT,'Bar Bending Schedule (typical)',12.5,NAVY,850,'start');
+ const ft1=v=>dgFt(Math.round(v*2)/2);
+ const rows=[
+  ['B1','crank','10Ø','6" c/c','L + hooks − bends ≈ '+ft1(spanS+1.5)],
+  ['B2','straight','8Ø','8" c/c','clear span + 2×9" ≈ '+ft1(spanL+1)],
+  ['T1','ltop','10Ø','6" c/c','L/2 + 2×hook ≈ '+ft1(spanS/2+1)],
+  ['T2','mesh','8Ø','6" c/c','L/5 mesh, both layers'],
+  ['TR','trim','12Ø','2 nos.','opening + 2×2\'-0" ext.'],
+  ['C1','cant','10Ø','6" c/c','1.5L anchorage + hook']];
+ const colX=[24,68,188,230,292],rowH=38,hy=bbsT+12;
+ g+=dgR(24,hy,352,24,NAVY,'#b9cde8',1);
+ ['Mark','Shape','Dia','Spacing','Cut length'].forEach((c,ci)=>
+  g+=dgT(colX[ci]+8,hy+16,c,10.5,'#ffffff',850,'start'));
+ const sketch=(kind,x,y)=>{
+  const st=' fill="none" stroke="#b91c1c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+  if(kind==='crank')return `<path d="M ${x} ${y-8} L ${x} ${y+8} L ${x+34} ${y+8} L ${x+48} ${y-8} L ${x+66} ${y-8} L ${x+80} ${y+8} L ${x+104} ${y+8} L ${x+104} ${y-8}"${st}`;
+  if(kind==='straight')return `<path d="M ${x} ${y-8} L ${x} ${y+6} L ${x+104} ${y+6} L ${x+104} ${y-8}"${st.replace('#b91c1c','#2563eb')}`;
+  if(kind==='ltop')return `<path d="M ${x} ${y+10} L ${x} ${y-8} L ${x+104} ${y-8} L ${x+104} ${y+10}"${st.replace('#b91c1c','#7f1d1d')}`;
+  if(kind==='mesh'){let m='';for(let k=0;k<4;k++)m+=dgL(x+k*26,y-10,x+k*26,y+12,'#b45309',2.2)+dgL(x-6,y-8+k*7,x+86,y-8+k*7,'#d97706',2);return m;}
+  if(kind==='trim')return dgR(x,y-11,104,24,'none','#7c3aed',2.6)+dgR(x+7,y-5,90,12,'none','#7c3aed',1.8);
+  return `<path d="M ${x} ${y+8} L ${x} ${y-8} L ${x+104} ${y-8} L ${x+104} ${y+6}"${st.replace('#b91c1c','#92400e')}`;};
+ rows.forEach((r,ri)=>{const y=hy+24+ri*rowH;
+  g+=dgR(24,y,352,rowH,ri%2?'#f1f6fd':'#ffffff','#b9cde8',1);
+  g+=dgT(colX[0]+8,y+24,r[0],11.5,NAVY,850,'start');
+  g+=sketch(r[1],colX[1]+10,y+19);
+  g+=dgT(colX[2]+8,y+24,r[2],10.5,INK,750,'start');
+  g+=dgT(colX[3]+8,y+24,r[3],10.5,INK,750,'start');
+  const words=r[4].split(' ');let l1='',l2='';
+  words.forEach(w=>{if((l1+' '+w).length<=14)l1=(l1+' '+w).trim();else l2=(l2+' '+w).trim();});
+  g+=dgT(colX[4]+4,y+(l2?17:24),l1,9.5,INK,680,'start');
+  if(l2)g+=dgT(colX[4]+4,y+31,l2,9.5,INK,680,'start');});
  /* notes */
- const ny2=ty+10+rows.length*rowH+22;
- g+=dgT(24,ny2,'Notes',12,NAVY,800,'start');
- ['1. Concrete M20 (1:1.5:3) typical · clear cover ¾" (20mm).',
-  '2. Lap length 50× bar dia, staggered · anchorage into beams.',
-  '3. Fan / hook points: bend B1 ends 90° into edge beams.',
-  '4. Cure slab minimum 14 days · remove props as directed.',
-  '5. Preliminary / typical — final design verified for site,',
+ g+=dgT(24,noteT,'Notes',12.5,NAVY,850,'start');
+ ['1. Concrete M20 typical · clear cover ¾" (20mm) · slab 5" thick.',
+  '2. Lap 50× dia, staggered, away from max-moment zone.',
+  '3. Crank alternate B1 bars at L/5 · top bars extend L/4.',
+  '4. Chairs @ 3\'-0" c/c both ways · cover blocks under B1/B2.',
+  '5. Cure minimum 14 days · props removed as directed.',
+  '6. Preliminary / typical — final design verified for site,',
   '    soil & loads by a licensed engineer before construction.']
-  .forEach((t,i)=>g+=dgT(24,ny2+20+i*17,t,10,'#334155',650,'start'));
+  .forEach((t,i)=>g+=dgT(24,noteT+22+i*18,t,10.5,'#334155',650,'start'));
  return g+cadFoot(p,H,`${p.code} · SLAB REINFORCEMENT · Zobaerio`,`Grid ${dgFt(spX)} × ${dgFt(spY)} · NTS`);
 }
 function columnDetailSVG(p){
