@@ -391,6 +391,40 @@ section[id]{scroll-margin-top:96px}
  .tl-item::before{width:34px;height:34px}
  .tl-grid::before{left:17px}
 }
+
+/* gallery v2 2026-12-24: 8 smaller tiles, CivilOS top layer same size */
+.collage{height:700px;max-width:1020px}
+.collage figure{border-width:4px;border-radius:18px}
+.collage figure a{display:block;width:100%;height:100%}
+.gchip{position:absolute;left:8px;bottom:8px;z-index:2;background:rgba(5,10,20,.78);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.02em;padding:4px 9px;border-radius:99px;pointer-events:none;white-space:nowrap}
+.g-civilos{width:300px;height:188px;left:calc(50% - 150px);top:0;--r:-1deg;z-index:10}
+.g-suit{width:225px;height:225px;left:3%;top:36px;--r:-3deg;z-index:3}
+.g-rail{width:190px;height:340px;right:3%;top:26px;--r:3deg;z-index:3}
+.g-any{width:285px;height:178px;left:5%;top:292px;--r:2deg;z-index:4}
+.g-mega{width:285px;height:178px;left:calc(50% - 142px);top:222px;--r:-2deg;z-index:5}
+.g-nova{width:285px;height:178px;right:5%;top:392px;--r:2.5deg;z-index:4}
+.g-harvest{width:285px;height:178px;left:8%;bottom:0;--r:-2.5deg;z-index:3}
+.g-pulse{width:285px;height:178px;left:calc(50% - 60px);bottom:6px;--r:1.5deg;z-index:6}
+@media(max-width:900px){
+ .collage{height:660px}
+ .g-civilos{width:270px;height:169px;left:calc(50% - 135px)}
+ .g-suit{width:195px;height:195px;left:1%}
+ .g-rail{width:165px;height:300px;right:1%}
+ .g-any,.g-mega,.g-nova,.g-harvest,.g-pulse{width:255px;height:159px}
+ .g-mega{left:calc(50% - 127px)}
+}
+@media(max-width:640px){
+ .collage{height:668px}
+ .g-civilos{width:56%;height:118px;left:22%;top:0}
+ .g-suit{width:40%;height:152px;left:1%;top:104px}
+ .g-rail{width:40%;height:196px;right:1%;top:104px}
+ .g-any{width:47%;height:104px;left:1%;top:272px}
+ .g-mega{width:47%;height:104px;left:auto;right:1%;top:316px}
+ .g-nova{width:47%;height:104px;left:1%;top:392px}
+ .g-harvest{width:47%;height:104px;left:auto;right:1%;top:436px}
+ .g-pulse{width:56%;height:118px;left:22%;bottom:0}
+ .gchip{font-size:.6rem;padding:3px 7px;left:6px;bottom:6px}
+}
 </style>
 </head>
 <body>
@@ -672,12 +706,14 @@ section[id]{scroll-margin-top:96px}
   <div class="wrap">
     <div class="sec-head reveal"><p class="kick">Gallery</p><h2>Moments &amp; Work</h2></div>
     <div class="collage" id="collage">
-      <figure class="g1"><img decoding="async" width="700" height="700" src="assets/photo-railway.svg" alt="MD Zobaer Hasan (Zobaerio) by the railway in Satkhira, Bangladesh" loading="lazy"></figure>
-      <figure class="g2"><img decoding="async" width="700" height="700" src="assets/photo-suit.svg" alt="MD Zobaer Hasan (Zobaerio) portrait — Zobaerio Technologies founder" loading="lazy"></figure>
-      <figure class="g3"><img decoding="async" width="960" height="600" src="assets/projects/civilos.svg" alt="CivilOS AI website" loading="lazy"></figure>
-      <figure class="g4"><img decoding="async" width="960" height="600" src="assets/projects/anyengine.svg" alt="AnyEngine website" loading="lazy"></figure>
-      <figure class="g5"><img decoding="async" width="960" height="600" src="assets/projects/megamultishop.svg" alt="MegaMultiShop website" loading="lazy"></figure>
-      <figure class="g6"><img decoding="async" width="960" height="600" src="assets/projects/harvestmap.svg" alt="HarvestMap website" loading="lazy"></figure>
+      <figure class="g-civilos"><a href="https://civilosai.pro.bd" target="_blank" rel="noopener" aria-label="★ CivilOS AI · Flagship — open live website"><img decoding="async" width="960" height="600" src="assets/projects/civilos.svg" alt="CivilOS AI — flagship civil engineering platform by MD Zobaer Hasan" loading="lazy"><span class="gchip">★ CivilOS AI · Flagship</span></a></figure>
+      <figure class="g-suit"><img decoding="async" width="700" height="700" src="assets/photo-suit.svg" alt="MD Zobaer Hasan (Zobaerio) portrait — Zobaerio Technologies founder" loading="lazy"></figure>
+      <figure class="g-rail"><img decoding="async" width="700" height="700" src="assets/photo-railway.svg" alt="MD Zobaer Hasan (Zobaerio) by the railway in Satkhira, Bangladesh" loading="lazy"></figure>
+      <figure class="g-any"><a href="https://anyengine.net" target="_blank" rel="noopener" aria-label="AnyEngine — open live website"><img decoding="async" width="960" height="600" src="assets/projects/anyengine-gallery.svg" alt="AnyEngine — civil engineering platform and tools hub" loading="lazy"><span class="gchip">AnyEngine</span></a></figure>
+      <figure class="g-mega"><a href="https://megamultishop.vercel.app" target="_blank" rel="noopener" aria-label="MegaMultiShop — open live website"><img decoding="async" width="960" height="600" src="assets/projects/megamultishop.svg" alt="MegaMultiShop — online shop by MD Zobaer Hasan" loading="lazy"><span class="gchip">MegaMultiShop</span></a></figure>
+      <figure class="g-nova"><a href="https://novamart-global.vercel.app/" target="_blank" rel="noopener" aria-label="NovaMart Global — open live website"><img decoding="async" width="960" height="600" src="assets/projects/novamart.svg" alt="NovaMart Global — global online store" loading="lazy"><span class="gchip">NovaMart Global</span></a></figure>
+      <figure class="g-harvest"><a href="https://harvestmap.vercel.app" target="_blank" rel="noopener" aria-label="HarvestMap — open live website"><img decoding="async" width="960" height="600" src="assets/projects/harvestmap.svg" alt="HarvestMap — farm listings platform" loading="lazy"><span class="gchip">HarvestMap</span></a></figure>
+      <figure class="g-pulse"><a href="https://pulsewire-global-news.vercel.app/" target="_blank" rel="noopener" aria-label="PulseWire — open live website"><img decoding="async" width="960" height="600" src="assets/projects/pulsewire.svg" alt="PulseWire Global — AI news platform by MD Zobaer Hasan" loading="lazy"><span class="gchip">PulseWire</span></a></figure>
     </div>
   </div>
 </section>
