@@ -1099,145 +1099,159 @@ function beamLayoutSVG(p){
 }
 function slabSVG(p){
  const gi=gridInfo(p),{Wb,Db,nx,ny,spX,spY}=gi,uid='sl'+p.seed;
- const RED='#c0392b',BLUE='#2563eb',GREY='#94a3b8';
- const s=Math.min(248/Wb,292/Db),bw=Wb*s,bh=Db*s;
- const x0=200-bw/2,y0=140;
+ const RED='#c62828',BLUE='#1d4ed8',NAV='#0b2a5b',YEL='#f5b301';
+ const s=Math.min(252/Wb,318/Db),bw=Wb*s,bh=Db*s,x0=200-bw/2,y0=158;
  const gx=i=>x0+i*bw/(nx-1),gy=j=>y0+j*bh/(ny-1);
- const planBot=y0+bh;
- const secY=planBot+80, detY=secY+172, schY=detY+216, noteY=schY+232, H=noteY+152;
- const head=(y,t)=>dgT(24,y,t,12,NAVY,800,'start')+dgL(24,y+8,376,y+8,'#d7e0ec',1.4);
- let g=cadHead(p,'S-104 · Slab Reinforcement Plan',H,uid)+northArrow(366,34);
- g+=dgT(200,64,'Slab 5" thick · representative bars shown',10,'#475569',650);
-
- /* ---------- 1 · PLAN ---------- */
- g+=head(88,'1 · SLAB PLAN');
+ const planBot=y0+bh, secY=planBot+86, beamY=secY+196, detY=beamY+252;
+ const boxH=168, notesY=detY+5*(boxH+14)+16, footY=notesY+236, H=footY+96;
+ const pill=(cx,y,t,w)=>dgR(cx-(w||210)/2,y,(w||210),26,NAV,'',0,13)+dgT(cx,y+18,t,12,'#fff',800);
+ const zoneHead=(y,t)=>dgT(24,y,t,12.5,NAV,800,'start')+dgL(24,y+8,376,y+8,'#d7e0ec',1.4);
+ const halo=' style="paint-order:stroke" stroke="#ffffff" stroke-width="3.5"';
+ let g=`<svg viewBox="0 0 400 ${H}" role="img" aria-label="S-104 RCC slab reinforcement drawing ${p.code}"><defs>
+<pattern id="${uid}conc" width="11" height="11" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="#eef1f5"/><circle cx="3" cy="4" r="1" fill="#9fb0c3"/><path d="M7 9l2.4-3 2 3z" fill="#b9c7d8"/></pattern>
+<pattern id="${uid}hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ffffff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#64748b" stroke-width="1.2"/></pattern>
+</defs>`+dgR(0,0,400,H,'#ffffff')+dgR(7,7,386,H-14,'none',INK,1.8)+dgR(11,11,378,H-22,'none','#cbd5e1',.8);
+ /* header band like reference */
+ g+=dgT(22,32,'Zobaerio Technologies',10,NAV,800,'start')+dgT(24,47,'Build Smarter · Live Better',8.5,'#475569',650,'start')
+  +dgR(158,16,218,52,NAV,'',0,10)+dgT(267,38,'RCC Slab Reinforcement',14.5,'#fff',800)
+  +dgT(267,57,'S-104 · Typical Floor — 5" Slab with Beam',9.5,'#bfdbfe',700)
+  +dgT(376,82,'Structural Design · Safe | Strong | Durable',8.5,NAV,750,'end');
+ /* ---------- 1 · SLAB PLAN ---------- */
+ g+=pill(200,92,'Slab Top View (Reinforcement Layout)',264);
+ g+=dimH(x0,x0+bw,y0-14,dgFt(Wb),11)+dimV(x0-16,y0,y0+bh,dgFt(Db),11);
  const polyPts=gi.L.poly.map(pt=>[x0+pt[0]*s,y0+pt[1]*s]);
  g+=`<defs><clipPath id="${uid}clip"><polygon points="${polyPts.map(q=>dg1(q[0])+','+dg1(q[1])).join(' ')}"/></clipPath></defs>`;
- /* overall dims only */
- g+=dimH(x0,x0+bw,y0-12,dgFt(Wb),10.5)+dimV(x0-14,y0,y0+bh,dgFt(Db),10.5);
- /* grid bubbles top + left only */
- for(let i=0;i<nx;i++)g+=bubble(gx(i),y0-32,String.fromCharCode(65+i));
- for(let j=0;j<ny;j++)g+=bubble(x0-38,gy(j),''+(j+1));
- g+=dgP(polyPts,'#f8fafc',INK,2.6);
- let inner='';
- /* beams: light grey grid */
- for(let i=0;i<nx;i++)inner+=dgL(gx(i),y0,gx(i),y0+bh,GREY,5,' opacity=".28"');
- for(let j=0;j<ny;j++)inner+=dgL(x0,gy(j),x0+bw,gy(j),GREY,5,' opacity=".28"');
- const mainH=spX<=spY; /* main bars run along shorter span */
- const step=30;
- if(mainH){
-  /* distribution: sparse vertical blue */
-  for(let x=x0+22;x<x0+bw-8;x+=38)inner+=dgL(x,y0+8,x,y0+bh-8,BLUE,1.1,' opacity=".45"');
-  /* main: sparse horizontal red, alternate straight / cranked */
-  let k=0;
-  for(let y=y0+24;y<y0+bh-10;y+=step,k++){
-   if(k%2===0)inner+=`<path d="M ${dg1(x0+10)} ${dg1(y-6)} L ${dg1(x0+10)} ${dg1(y)} L ${dg1(x0+bw-10)} ${dg1(y)} L ${dg1(x0+bw-10)} ${dg1(y-6)}" fill="none" stroke="${RED}" stroke-width="1.7"/>`;
-   else{const c1=x0+bw*0.18,c2=x0+bw*0.82;
-    inner+=`<path d="M ${dg1(x0+10)} ${dg1(y-7)} L ${dg1(c1)} ${dg1(y-7)} L ${dg1(c1+14)} ${dg1(y+3)} L ${dg1(c2-14)} ${dg1(y+3)} L ${dg1(c2)} ${dg1(y-7)} L ${dg1(x0+bw-10)} ${dg1(y-7)}" fill="none" stroke="${RED}" stroke-width="1.7"/>`;}
-  }
-  /* top bars over internal supports: short segments */
-  for(let i=1;i<nx-1;i++)for(let y=y0+38;y<y0+bh-16;y+=step*2)
-   inner+=dgL(gx(i)-20,y,gx(i)+20,y,NAVY,2.6);
- }else{
-  for(let y=y0+22;y<y0+bh-8;y+=38)inner+=dgL(x0+8,y,x0+bw-8,y,BLUE,1.1,' opacity=".45"');
-  let k=0;
-  for(let x=x0+24;x<x0+bw-10;x+=step,k++){
-   if(k%2===0)inner+=`<path d="M ${dg1(x-6)} ${dg1(y0+10)} L ${dg1(x)} ${dg1(y0+10)} L ${dg1(x)} ${dg1(y0+bh-10)} L ${dg1(x-6)} ${dg1(y0+bh-10)}" fill="none" stroke="${RED}" stroke-width="1.7"/>`;
-   else{const c1=y0+bh*0.18,c2=y0+bh*0.82;
-    inner+=`<path d="M ${dg1(x-7)} ${dg1(y0+10)} L ${dg1(x-7)} ${dg1(c1)} L ${dg1(x+3)} ${dg1(c1+14)} L ${dg1(x+3)} ${dg1(c2-14)} L ${dg1(x-7)} ${dg1(c2)} L ${dg1(x-7)} ${dg1(y0+bh-10)}" fill="none" stroke="${RED}" stroke-width="1.7"/>`;}
-  }
-  for(let j=1;j<ny-1;j++)for(let x=x0+38;x<x0+bw-16;x+=step*2)
-   inner+=dgL(x,gy(j)-20,x,gy(j)+20,NAVY,2.6);
- }
- g+=`<g clip-path="url(#${uid}clip)">${inner}</g>`;
- g+=dgP(polyPts,'none',INK,2.6);
- /* panel labels, only where room */
- const cs=new Set(gi.cols.map(colKey));let pn=0;
+ g+=dgP(polyPts,'#fdfdfa',INK,2.6);
+ let mesh='';
+ for(let x=x0+7;x<x0+bw-2;x+=13)mesh+=dgL(x,y0+3,x,y0+bh-3,RED,1,' opacity=".5"');
+ for(let y=y0+7;y<y0+bh-2;y+=13)mesh+=dgL(x0+3,y,x0+bw-3,y,BLUE,1,' opacity=".5"');
+ /* beams between adjacent columns */
+ const cs=new Set(gi.cols.map(colKey));
+ gi.cols.forEach(c=>{
+  if(cs.has((c.i+1)+','+c.j))mesh+=dgL(gx(c.i),gy(c.j),gx(c.i+1),gy(c.j),NAV,5,' opacity=".8"');
+  if(cs.has(c.i+','+(c.j+1)))mesh+=dgL(gx(c.i),gy(c.j),gx(c.i),gy(c.j+1),NAV,5,' opacity=".8"');});
+ /* top extra bars across internal supports (short navy ticks) */
+ for(let i=1;i<nx-1;i++)for(let y=y0+16;y<y0+bh-8;y+=26)mesh+=dgL(gx(i)-13,y,gx(i)+13,y,NAV,1.6,' opacity=".75"');
+ for(let j=1;j<ny-1;j++)for(let x=x0+16;x<x0+bw-8;x+=26)mesh+=dgL(x,gy(j)-13,x,gy(j)+13,NAV,1.6,' opacity=".75"');
+ g+=`<g clip-path="url(#${uid}clip)">${mesh}</g>`;
+ /* stair opening + trimming */
+ if(gi.stair){const r=gi.stair,ox=x0+r.x*s,oy=y0+r.y*s,ow=r.w*s,oh=r.h*s;
+  g+=dgR(ox,oy,ow,oh,'#ffffff',NAV,1.8,0,' stroke-dasharray="5 3"')
+   +dgR(ox+4,oy+4,Math.max(ow-8,4),Math.max(oh-8,4),'none',RED,1.6)
+   +dgT(ox+ow/2,oy+oh/2-2,'STAIR',8,NAV,800,'middle',halo)
+   +dgT(ox+ow/2,oy+oh/2+10,'OPENING',7.5,NAV,800,'middle',halo);}
+ /* panel tags S1.. like reference */
+ let sn=0;
  for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){
-  if(cs.has(i+','+j)&&cs.has((i+1)+','+j)&&cs.has(i+','+(j+1))&&cs.has((i+1)+','+(j+1))){
-   pn++;const cx=(gx(i)+gx(i+1))/2,cy=(gy(j)+gy(j+1))/2;
-   if(bw/(nx-1)>40&&bh/(ny-1)>34&&!(gi.stair&&cx>x0+gi.stair.x*s-6&&cx<x0+(gi.stair.x+gi.stair.w)*s+6&&cy>y0+gi.stair.y*s-6&&cy<y0+(gi.stair.y+gi.stair.h)*s+6))
-    g+=dgT(cx,cy-2,'S'+pn,10,NAVY,800,'middle',' style="paint-order:stroke" stroke="#fff" stroke-width="4"')
-      +dgT(cx,cy+11,dgFt(spX)+' × '+dgFt(spY),8,'#475569',650,'middle',' style="paint-order:stroke" stroke="#fff" stroke-width="4"');
-  }}
- /* stair opening */
- if(gi.stair){const r=gi.stair,sx=x0+r.x*s,sy=y0+r.y*s,sw=r.w*s,sh=r.h*s;
-  g+=dgR(sx,sy,sw,sh,'#ffffff',NAVY,1.6,0,' stroke-dasharray="6 4"')
-   +dgT(sx+sw/2,sy+sh/2+3,'STAIR',8.5,NAVY,800);}
- /* columns */
- gi.cols.forEach(c=>g+=dgR(gx(c.i)-5,gy(c.j)-5,10,10,INK,INK,1.2));
- /* legend row below plan */
- const ly=planBot+30;
- g+=dgL(40,ly,72,ly,RED,2.2)+dgT(78,ly+4,'B1 main 10mm @ 6" c/c',9.5,INK,700,'start')
-   +dgL(40,ly+20,72,ly+20,BLUE,1.6)+dgT(78,ly+24,'B2 distribution 8mm @ 8" c/c',9.5,INK,700,'start')
-   +dgL(238,ly,270,ly,NAVY,3)+dgT(276,ly+4,'T1 top @ support',9.5,INK,700,'start')
-   +dgR(252,ly+15,10,10,INK,INK,1)+dgT(276,ly+24,'Column',9.5,INK,700,'start');
-
- /* ---------- 2 · SECTION ---------- */
- g+=head(secY,'2 · SECTION A–A′');
- const sy=secY+52,sx0=56,sx1=316,sw2=sx1-sx0;
- g+=dgR(sx0,sy,sw2,26,`url(#${uid}conc)`,INK,1.8);
- [sx0+18,sx0+sw2/2,sx1-18].forEach(bx=>g+=dgR(bx-13,sy+26,26,34,`url(#${uid}conc)`,INK,1.8));
- /* cranked main bar profile */
- const by=sy+19,ty=sy+7,mx=sx0+sw2/2;
- g+=`<path d="M ${sx0+12} ${ty} L ${sx0+58} ${ty} L ${sx0+84} ${by} L ${mx-44} ${by} L ${mx-18} ${ty} L ${mx+18} ${ty} L ${mx+44} ${by} L ${sx1-84} ${by} L ${sx1-58} ${ty} L ${sx1-12} ${ty}" fill="none" stroke="${RED}" stroke-width="2.2"/>`;
- g+=dgL(sx0+12,by,sx1-12,by,BLUE,1.4,' opacity=".7"');
- /* chair */
- g+=`<path d="M ${mx-70} ${by} l 7 -9 l 7 9 M ${mx+56} ${by} l 7 -9 l 7 9" fill="none" stroke="#475569" stroke-width="1.6"/>`;
- /* labels with short leaders, below */
- const labY=sy+84;
- g+=dgT(sx0+40,labY,'Crank @ L/5',9.5,RED,750)+dgL(sx0+52,sy+30,sx0+46,labY-12,RED,1)
-   +dgT(mx,labY,'Bottom bars + chair',9.5,INK,750)+dgL(mx-63,sy+22,mx-30,labY-12,'#475569',1)
-   +dgT(sx1-44,labY,'Top @ support',9.5,NAVY,750)+dgL(sx1-30,ty+4,sx1-40,labY-12,NAVY,1);
- g+=dimV(340,sy,sy+26,'5"',10)+dgT(340,sy+46,'cover ¾"',8.5,'#475569',650);
-
- /* ---------- 3 · DETAILS ---------- */
- g+=head(detY,'3 · DETAILS');
- const dy=detY+24;
- /* junction */
- g+=dgR(24,dy,168,144,'#fbfcfe','#d7e0ec',1.4,8)+dgT(108,dy+22,'Slab–Beam Junction',10.5,NAVY,800);
- const jx=108,jy=dy+52;
- g+=dgR(48,jy,120,16,`url(#${uid}conc)`,INK,1.6)+dgR(jx-22,jy+16,44,52,`url(#${uid}conc)`,INK,1.6);
- g+=dgR(jx-15,jy+22,30,40,'none','#475569',1.6,4);
- g+=dgC(jx-11,jy+58,3.4,INK)+dgC(jx+11,jy+58,3.4,INK);
- g+=`<path d="M 56 ${jy+11} L ${jx-8} ${jy+11} L ${jx-8} ${jy+22}" fill="none" stroke="${RED}" stroke-width="2.2"/>`;
- g+=`<path d="M 160 ${jy+11} L ${jx+8} ${jy+11} L ${jx+8} ${jy+22}" fill="none" stroke="${RED}" stroke-width="2.2"/>`;
- g+=dgT(108,dy+134,'Slab bar anchored into beam',9,'#475569',650);
- /* cantilever */
- g+=dgR(208,dy,168,144,'#fbfcfe','#d7e0ec',1.4,8)+dgT(292,dy+22,'Cantilever / Balcony',10.5,NAVY,800);
- const cx2=292,cy2=dy+52;
- g+=dgR(232,cy2,72,16,`url(#${uid}conc)`,INK,1.6)+dgR(304,cy2,52,12,`url(#${uid}conc)`,INK,1.6);
- g+=dgR(cx2-4,cy2+16,30,52,`url(#${uid}conc)`,INK,1.6);
- g+=`<path d="M 244 ${cy2+6} L 348 ${cy2+6} L 348 ${cy2+14}" fill="none" stroke="${RED}" stroke-width="2.2"/>`;
- g+=dgL(244,cy2+12,348,cy2+12,BLUE,1.3,' opacity=".7"');
- g+=dimH(304,356,cy2-10,'L',9.5);
- g+=dgT(292,dy+134,'Top main bar · anchorage ≥ 1.5L',9,'#475569',650);
-
- /* ---------- 4 · SCHEDULE ---------- */
- g+=head(schY,'4 · BAR SCHEDULE');
- const rows=[['B1','10mm main','@ 6" c/c','Bottom, short span'],
-             ['B2','8mm distribution','@ 8" c/c','Bottom, long span'],
-             ['T1','10mm top extra','@ 6" c/c','Over supports, L/4'],
-             ['T2','8mm corner mesh','@ 8" c/c','Two layers at corners'],
-             ['TR','10mm trimming','2 nos','Around stair opening']];
- const ty0=schY+22,rowH=30;
- g+=dgR(24,ty0,352,rowH,NAVY,'',0,6)
-   +dgT(52,ty0+20,'Mark',10,'#fff',800)+dgT(150,ty0+20,'Bar',10,'#fff',800)
-   +dgT(252,ty0+20,'Spacing',10,'#fff',800)+dgT(338,ty0+20,'Where',10,'#fff',800);
- rows.forEach((r,i)=>{const ry=ty0+rowH*(i+1);
-  g+=dgR(24,ry,352,rowH,i%2?'#f4f8fd':'#ffffff','#e2e8f0',1)
-    +dgT(52,ry+20,r[0],10.5,NAVY,800)+dgT(150,ry+20,r[1],10,INK,650)
-    +dgT(252,ry+20,r[2],10,INK,650)+dgT(338,ry+20,r[3],9,INK,600);});
-
- /* ---------- 5 · NOTES ---------- */
- g+=head(noteY,'5 · NOTES');
- const notes=['Concrete M20 (typical) · clear cover ¾" (20mm).',
-  'Lap length 50 × bar dia, staggered · chairs @ 3\'-0" c/c.',
-  'Cure slab minimum 14 days · provide fan/hook points.',
-  'Preliminary / typical only — final design to be verified',
-  'for actual site & soil by a licensed engineer.'];
- notes.forEach((n,i)=>g+=dgT(36,noteY+28+i*19,'•  '+n,10,'#334155',600,'start'));
- return g+cadFoot(p,H,`${p.code} · SLAB REINFORCEMENT · Zobaerio`,'S-104 · NTS — PRELIMINARY');
+  const cx=(gx(i)+gx(i+1))/2,cy=(gy(j)+gy(j+1))/2,pw=gx(i+1)-gx(i),ph=gy(j+1)-gy(j);
+  const fx=(cx-x0)/s,fy=(cy-y0)/s;
+  if(!pointInPoly(fx,fy,gi.L.poly))continue;
+  if(gi.stair&&fx>gi.stair.x-1&&fx<gi.stair.x+gi.stair.w+1&&fy>gi.stair.y-1&&fy<gi.stair.y+gi.stair.h+1)continue;
+  sn++;
+  if(pw<62||ph<52)continue;
+  g+=dgR(cx-34,cy-21,68,42,'rgba(255,255,255,.92)',NAV,1.1,4)
+   +dgT(cx,cy-8,'S'+sn,10,NAV,800)+dgT(cx,cy+4,'Ø10 @ 6" c/c',8.5,INK,750)
+   +dgT(cx,cy+15,'(Both Ways)',8,'#475569',650);}
+ gi.cols.forEach(c=>g+=dgR(gx(c.i)-6.5,gy(c.j)-6.5,13,13,NAV,NAV,1.2));
+ g+=dgP(polyPts,'none',INK,2.6);
+ /* legend + caption */
+ const ly=planBot+16;
+ g+=dgL(28,ly,52,ly,RED,2.4)+dgT(57,ly+3.5,'Main (bottom)',9,INK,700,'start')
+  +dgL(148,ly,172,ly,BLUE,2.4)+dgT(177,ly+3.5,'Distribution',9,INK,700,'start')
+  +dgL(262,ly,286,ly,NAV,2.4)+dgT(291,ly+3.5,'Top extra @ support',9,INK,700,'start')
+  +pill(200,ly+14,'Slab Plan',110);
+ /* ---------- 2 · TYPICAL SLAB SECTION ---------- */
+ g+=zoneHead(secY,'2 · TYPICAL SLAB SECTION');
+ const sy=secY+44;
+ g+=dgR(52,sy,296,26,`url(#${uid}conc)`,INK,2)
+  +dgR(52,sy+26,58,34,`url(#${uid}hatch)`,INK,1.8)+dgR(290,sy+26,58,34,`url(#${uid}hatch)`,INK,1.8)
+  +dgL(60,sy+19,340,sy+19,RED,2.2);
+ for(let x=72;x<=332;x+=24)g+=dgC(x,sy+19,3,RED);
+ g+=dgL(60,sy+7,150,sy+7,NAV,2)+dgL(250,sy+7,340,sy+7,NAV,2);
+ for(let x=76;x<=140;x+=22)g+=dgC(x,sy+7,2.6,NAV);
+ for(let x=262;x<=332;x+=22)g+=dgC(x,sy+7,2.6,NAV);
+ g+=dimV(38,sy,sy+26,'5"',10.5)
+  +dgL(238,sy+12,286,sy-16,INK,1.1)+dgT(292,sy-20,'Ø10 mm @ 6" c/c',10,INK,800,'start')
+  +dgT(292,sy-7,'(Both Ways)',9,'#475569',650,'start')
+  +dgT(200,sy+84,'Beam (9" × 1\'-0")',10.5,INK,800)
+  +dgT(200,sy+102,'Bottom mesh both ways · top extra bars over supports · cover ¾"',9.5,'#475569',650);
+ /* ---------- 3 · BEAM SECTION ---------- */
+ g+=zoneHead(beamY,'3 · BEAM SECTION');
+ const bx=118,by=beamY+34;
+ g+=dgP([[bx-52,by],[bx+118,by],[bx+118,by+18],[bx+66,by+18],[bx+66,by+138],[bx,by+138],[bx,by+18],[bx-52,by+18]],`url(#${uid}conc)`,INK,2)
+  +dgR(bx+9,by+24,48,105,'none',RED,2.2,7);
+ [[bx+16,by+33],[bx+50,by+33]].forEach(q=>g+=dgC(q[0],q[1],4.2,RED));
+ [[bx+16,by+120],[bx+33,by+120],[bx+50,by+120]].forEach(q=>g+=dgC(q[0],q[1],4.6,RED));
+ g+=dimV(bx-68,by,by+138,'1\'-0"',10.5)+dimH(bx,bx+66,by+158,'9"',10.5)
+  +dgT(bx-52,by-7,'5" Slab',10,INK,800,'start')
+  +dgL(bx+50,by+33,bx+118,by+6,INK,1.1)+dgT(bx+124,by+4,'2-Ø12 mm (Top)',10.5,INK,800,'start')
+  +dgL(bx+57,by+78,bx+118,by+78,INK,1.1)+dgT(bx+124,by+74,'Ø8 mm @ 6" c/c',10.5,INK,800,'start')
+  +dgT(bx+124,by+89,'(Stirrup)',9.5,'#475569',650,'start')
+  +dgL(bx+50,by+120,bx+118,by+128,INK,1.1)+dgT(bx+124,by+126,'3-Ø16 mm',10.5,INK,800,'start')
+  +dgT(bx+124,by+141,'(Bottom)',9.5,'#475569',650,'start');
+ /* ---------- 4 · DETAILS A–E ---------- */
+ g+=zoneHead(detY-8,'4 · REINFORCEMENT DETAILS');
+ const box=(y,t)=>dgR(20,y,360,boxH,'#ffffff','#b9cde8',1.4,8)+dgT(34,y+24,t,11.5,NAV,800,'start');
+ const beamBox=(x,y,edge)=>{
+  let o='';
+  if(edge)o+=dgP([[x-34,y],[x+66,y],[x+66,y+16],[x+66,y+118],[x,y+118],[x,y+16],[x-34,y+16]],`url(#${uid}conc)`,INK,1.8);
+  else o+=dgR(x,y,66,118,`url(#${uid}conc)`,INK,1.8);
+  o+=dgR(x+8,y+10,50,98,'none',RED,2.2,7);
+  [[x+16,y+19],[x+50,y+19]].forEach(q=>o+=dgC(q[0],q[1],4.2,RED));
+  [[x+16,y+99],[x+33,y+99],[x+50,y+99]].forEach(q=>o+=dgC(q[0],q[1],4.6,RED));
+  o+=dimV(x-14,y,y+118,'1\'-0"',10)+dimH(x,x+66,y+136,'9"',10)
+   +dgT(x+92,y+24,'2-Ø12 mm (Top)',10.5,INK,800,'start')
+   +dgT(x+92,y+58,'Ø8 mm Stirrup',10.5,INK,800,'start')
+   +dgT(x+92,y+73,'@ 6" c/c',9.5,'#475569',650,'start')
+   +dgT(x+92,y+104,'3-Ø16 mm (Bottom)',10.5,INK,800,'start');
+  return o;};
+ /* A slab mesh */
+ let ay=detY+14; g+=box(ay,'A. Slab Reinforcement Detail');
+ for(let i=0;i<6;i++)g+=dgL(58,ay+52+i*17,218,ay+52+i*17,RED,1.8);
+ for(let i=0;i<7;i++)g+=dgL(58+i*27,ay+44,58+i*27,ay+144,BLUE,1.8);
+ g+=dimH(58,85,ay+40,'6"',9.5)+dimV(44,ay+52,ay+69,'6"',9.5)
+  +dgT(234,ay+66,'Ø10 mm (Main Bar',10,INK,800,'start')+dgT(234,ay+81,'@ 6" c/c, Both Ways)',9.5,'#475569',650,'start')
+  +dgT(234,ay+116,'Ø10 mm (Distribution',10,INK,800,'start')+dgT(234,ay+131,'Bar @ 6" c/c)',9.5,'#475569',650,'start');
+ /* B beam */
+ let byy=ay+boxH+14; g+=box(byy,'B. Beam Reinforcement Detail')+beamBox(86,byy+34,false);
+ /* C edge beam */
+ let cy2=byy+boxH+14; g+=box(cy2,'C. Edge Beam Detail')+beamBox(110,cy2+34,true);
+ /* D corner torsion */
+ let dy=cy2+boxH+14; g+=box(dy,'D. Corner Detail — Torsion Reinforcement');
+ g+=dgP([[58,dy+52],[238,dy+52],[238,dy+92],[118,dy+92],[118,dy+148],[58,dy+148]],`url(#${uid}conc)`,INK,1.8);
+ for(let i=0;i<3;i++){g+=dgL(66,dy+62+i*13,230,dy+62+i*13,RED,1.6);g+=dgL(68+i*16,dy+58,68+i*16,dy+142,BLUE,1.6);}
+ for(let x=84;x<=224;x+=28)g+=dgC(x,dy+62,2.8,RED);
+ g+=dimV(44,dy+52,dy+92,'5"',9.5)+dimH(58,118,dy+162,'9"',9.5)
+  +dgT(252,dy+70,'Ø10 @ 6" c/c',10,INK,800,'start')+dgT(252,dy+85,'(Both Ways)',9.5,'#475569',650,'start')
+  +dgT(252,dy+112,'Corner mesh',10,INK,800,'start')+dgT(252,dy+127,'top + bottom',9.5,'#475569',650,'start');
+ /* E opening */
+ let ey=dy+boxH+14; g+=box(ey,'E. Landing / Opening Detail');
+ g+=dgR(58,ey+48,218,96,`url(#${uid}conc)`,INK,1.8)+dgR(96,ey+66,142,60,'#ffffff',INK,1.8)
+  +dgR(88,ey+58,158,76,'none',RED,2)+dgR(104,ey+74,126,44,'none',BLUE,1.6);
+ [[88,58],[246,58],[88,134],[246,134]].forEach(q=>g+=dgL(q[0]-9,ey+q[1]+9,q[0]+9,ey+q[1]-9,RED,1.8));
+ g+=dimV(44,ey+48,ey+96,'5"',9.5)
+  +dgT(290,ey+72,'Ø10 @ 6" c/c',10,INK,800,'start')+dgT(290,ey+87,'(Both Ways)',9.5,'#475569',650,'start')
+  +dgT(167,ey+158,'Extra bars around opening + diagonal corner bars',9.5,INK,750);
+ /* ---------- 5 · GENERAL NOTES ---------- */
+ g+=zoneHead(notesY,'5 · GENERAL NOTES');
+ const notes=[
+  'Slab thickness: 5" (127 mm) · typical floor',
+  'Main bar (both ways, bottom): Ø10 mm @ 6" c/c',
+  'Distribution bar: Ø10 mm @ 6" c/c · top extra over supports',
+  'Beam size: 9" × 1\'-0" · main beam bar 3-Ø16 (bottom), 2-Ø12 (top)',
+  'Stirrup: Ø8 mm @ 6" c/c (closer near supports)',
+  'Edge beam, corner torsion mesh & opening extra bars as detailed',
+  'Concrete grade: M20 · Steel grade: 60 (Fe 500W)',
+  'Cover: slab ¾" (20 mm) · beam 1.5" (38 mm)',
+  'Preliminary / typical — final design verified by licensed engineer'];
+ notes.forEach((t,i)=>g+=dgT(34,notesY+30+i*21,(i+1)+'. '+t,10,INK,650,'start'));
+ /* footer band like reference */
+ g+=dgR(16,footY,368,42,NAV,'',0,6)+dgP([[262,footY],[384,footY],[384,footY+42],[238,footY+42]],YEL)
+  +dgT(30,footY+27,'✓ Strong Structure',10,'#fff',800,'start')
+  +dgT(158,footY+27,'⌂ Modern Design',10,'#fff',800,'start')
+  +dgT(322,footY+19,'Zobaerio Technologies',9.5,NAV,800)
+  +dgT(322,footY+34,'Build Smarter · Live Better',8,NAV,700);
+ return g+cadFoot(p,H,`${p.code} · RCC SLAB · Zobaerio`);
 }
 function columnDetailSVG(p){
  const H=520,uid='cd'+p.seed;let g=cadHead(p,'S-107 · Column Reinforcement Detail',H,uid);
