@@ -201,6 +201,8 @@ footer a{color:#dbeafe;font-weight:650}
    <figure><img src="img/ext-duplex.svg" alt="Modern Tropical Duplex — photorealistic 3D exterior visualization" loading="eager"><figcaption>3D Visualization — Concept</figcaption></figure>
    <figure class="plan"><img src="img/plan-furnished-a.svg" alt="Furnished floor plan visualization with furniture, garden and porch" loading="lazy"><figcaption>Furnished Plan Visualization — Concept</figcaption></figure>
   </div>
+  <div class="board" style="margin-top:14px"><img draggable="false" src="img/board-zd-flagship.svg" alt="Modern Tropical Duplex presentation board — furnished 2D floor plan and matching 3D isometric view of the same layout" loading="lazy" style="width:100%;height:auto;display:block;border-radius:12px"></div>
+  <p style="color:var(--mut);font-size:.86rem;line-height:1.65;margin-top:10px"><b>Matching presentation board:</b> furnished 2D plan (left) and 3D isometric view (right) of the <b>same layout</b> — same rooms, same positions. Technical sheets below match this same footprint 100%.</p>
   <div class="board" id="flagBoard" style="margin-top:14px"></div>
   <div class="flagbtns">
    <span class="btn ghost" aria-label="Preview only">🔒 Preview Only — Full Set After Order</span>
@@ -1141,6 +1143,8 @@ function flagshipBoardSVG(){
 
 const EXT_POOL={1:['img/ext-1storey.svg'],2:['img/ext-duplex.svg','img/ext-wood.svg','img/ext-brick.svg'],3:['img/ext-3storey.svg','img/ext-white.svg']};
 const extFor=p=>{const pool=EXT_POOL[p.floors]||['img/ext-apartment.svg','img/ext-glass.svg'];return pool[Math.floor(p.seed/7)%pool.length]};
+const BOARDS={'ZD-002':'img/board-zd-002.svg','ZD-004':'img/board-zd-004.svg','ZD-007':'img/board-zd-007.svg'};
+function boardStage(p){return `<img draggable="false" class="stageimg" src="${BOARDS[p.code]}" alt="${p.code} presentation board — furnished 2D floor plan and matching 3D isometric view of the same layout" loading="lazy"><p class="stagecap"><b>Presentation board — 2D + 3D matching.</b> Furnished floor plan and 3D isometric view of this exact ${shapeLabel(p).toLowerCase()} layout: same rooms, same positions, same sizes. Column, footing, beam, slab, stair and BOQ in the other tabs all match this same footprint 100%. 🔒 Watermarked preview — full DWG + PDF set after order.</p>`}
 const planVizFor=p=>(Math.floor(p.seed/7)%2===0)?'img/plan-furnished-a.svg':'img/plan-furnished-b.svg';
 const tagFor=p=>p.floors===1?'Single Storey':p.floors===2?'Duplex':p.floors>=4?'Apartment':p.beds>=5?'Large Family':'Family Home';
 const extAlt=p=>`${p.floors}-storey house exterior — 3D visualization (concept) for plan ${p.code}`;
@@ -1148,7 +1152,7 @@ function planStage(p){return planSVG(p,true)+`<div style="margin-top:12px">${fur
 function isoStage(p){return `<img draggable="false" class="stageimg" src="${extFor(p)}" alt="${extAlt(p)}" loading="lazy"><p class="stagecap"><b>3D concept visualization</b> — final elevation matches your selected design/plot. This ${p.floors}-storey ${shapeLabel(p).toLowerCase()} concept shows the style; order the 3D Elevation add-on for a render of your exact house.</p>`}
 function cardHTML(p){
  return `<article class="card" data-code="${p.code}" tabindex="0" role="button" aria-label="View ${p.name} ${p.code}">
-  <div class="thumb photo"><span class="tagchip">${tagFor(p)}</span><img draggable="false" src="${extFor(p)}" alt="${extAlt(p)}" loading="lazy" style="object-position:${['30% 50%','50% 50%','70% 50%'][p.seed%3]}"><span class="vizchip">3D · Concept</span></div>
+  <div class="thumb photo"><span class="tagchip">${tagFor(p)}</span><img draggable="false" src="${BOARDS[p.code]||extFor(p)}" alt="${BOARDS[p.code]?p.code+' presentation board preview':extAlt(p)}" loading="lazy" style="object-position:${BOARDS[p.code]?'50% 18%':['30% 50%','50% 50%','70% 50%'][p.seed%3]}"><span class="vizchip">${BOARDS[p.code]?'2D + 3D Board':'3D · Concept'}</span></div>
   <div class="cbody"><span class="code">${p.code} · ${p.facing} Facing</span>
   <h3>${p.name}</h3>
   <p class="meta"><b style="color:var(--blue)">${shapeLabel(p)}</b><br>${shapeDims(p)} plot · ${p.katha} katha<br>${p.floors} storey · ${p.beds} bed · ${p.baths} bath<br>${Math.round(dgLayout(p).area).toLocaleString()} sqft / floor</p>
@@ -1172,7 +1176,7 @@ let current=null;
 function openPlan(code){
  const p=PLANS.find(x=>x.code===code);if(!p)return;current=p;
  history.replaceState(null,'','#'+code.toLowerCase());
- const tabs=[['plan','2D Plan'],['col','Column'],['foot','Footing'],['beam','Beam & Slab'],['stair','Stair & Section'],['iso','3D Preview'],['boq','BOQ & Schedule']];
+ const tabs=[...(BOARDS[p.code]?[['board','Presentation']]:[]),['plan','2D Plan'],['col','Column'],['foot','Footing'],['beam','Beam & Slab'],['stair','Stair & Section'],['iso','3D Preview'],['boq','BOQ & Schedule']];
  $('#sheet').innerHTML=`<button class="x" onclick="closePlan()" aria-label="Close">✕</button>
   <span class="code">${p.code} · AUTOCAD DESIGN BY ZOBAERIO</span>
   <h2 style="font-size:clamp(1.35rem,4vw,2rem);margin:6px 0">${p.name}</h2>
@@ -1183,7 +1187,7 @@ function openPlan(code){
    <div><b>${p.beds} bed · ${p.baths} bath</b>Rooms</div><div><b>${shapeLabel(p)}</b>Design shape</div>
   </div>
   <div class="tabs">${tabs.map((t,i)=>`<button data-t="${t[0]}" class="${i===0?'on':''}">${t[1]}</button>`).join('')}</div>
-  <div class="stage" id="stage">${planStage(p)}</div>
+  <div class="stage" id="stage">${BOARDS[p.code]?boardStage(p):planStage(p)}</div>
   <div class="dgrid">
    <div><h3>সেটে যা যা থাকবে</h3><ul>
     <li>Dimensioned 2D floor plan — every floor</li><li>Column layout with grid &amp; schedule</li>
@@ -1202,7 +1206,7 @@ function openPlan(code){
  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
   const t=b.dataset.t;
-  $('#stage').innerHTML=t==='plan'?planStage(p):t==='col'?gridSVG(p,'col'):t==='foot'?gridSVG(p,'footing'):t==='beam'?beamSlabSVG(p)+detailSVG(p):t==='stair'?stairSectionSVG(p)+elevationSVG(p)+roofSVG(p):t==='boq'?boqHTML(p):isoStage(p);
+  $('#stage').innerHTML=t==='board'?boardStage(p):t==='plan'?planStage(p):t==='col'?gridSVG(p,'col'):t==='foot'?gridSVG(p,'footing'):t==='beam'?beamSlabSVG(p)+detailSVG(p):t==='stair'?stairSectionSVG(p)+elevationSVG(p)+roofSVG(p):t==='boq'?boqHTML(p):isoStage(p);
  });
 }
 function closePlan(){$('#modal').classList.remove('open');document.body.style.overflow='';history.replaceState(null,'','#plans')}
