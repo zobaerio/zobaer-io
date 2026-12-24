@@ -10,6 +10,7 @@
 - Based in: Satkhira, Khulna Division, Bangladesh
 - Brand / company: Zobaerio Technologies (founder)
 - Portfolio: https://zobaer-io.vercel.app/
+- AutoCAD Design (60 house plan drawing sets, বাড়ির নকশা): https://zobaer-io.vercel.app/autocad-design/
 
 ## Search identity
 
@@ -64,6 +65,7 @@ AutoCAD drafting, SketchUp 3D visualization, BOQ and estimation, quantity takeof
 ## Links
 
 - Portfolio: https://zobaer-io.vercel.app/
+- AutoCAD Design (60 house plan drawing sets, বাড়ির নকশা): https://zobaer-io.vercel.app/autocad-design/
 - GitHub: https://github.com/zobaerio
 - LinkedIn: https://linkedin.com/in/zobaerio
 - Facebook: https://facebook.com/zobaerio
