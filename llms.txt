@@ -10,7 +10,7 @@
 - Based in: Satkhira, Khulna Division, Bangladesh
 - Brand / company: Zobaerio Technologies (founder)
 - Portfolio: https://zobaer-io.vercel.app/
-- AutoCAD Design (66 house plan drawing sets, বাড়ির নকশা): https://zobaer-io.vercel.app/autocad-design/
+- AutoCAD Design (66 house plan drawing sets): https://zobaer-io.vercel.app/autocad-design/
 
 ## Search identity
 
@@ -23,7 +23,7 @@ Zobaerio Technologies is the technology brand founded by MD Zobaer Hasan in Satk
 ## Products and projects (24 showcased on the portfolio)
 
 - CivilOS AI — https://civilosai.pro.bd — All-in-one civil engineering platform: house design, estimation, BOQ (Bill of Quantities), CAD, 3D design and project management. Flagship product of Zobaerio Technologies.
-- AutoCAD Design — https://zobaer-io.vercel.app/autocad-design/ — 66 ready house plan drawing sets (বাড়ির নকশা) with plan previews and details, price from ৳7,999.
+- AutoCAD Design — https://zobaer-io.vercel.app/autocad-design/ — 66 ready house plan drawing sets with plan previews and details, price from ৳7,999.
 - MegaMultiShop — https://megamultishop.vercel.app — Bangladesh online marketplace for fashion, electronics and everyday products, with cash on delivery.
 - NovaMart Global — https://novamart-global.vercel.app — International dropshipping store: 123 trending products across 13 categories, animated storefront, cart and checkout with card and bank-transfer payment, and a demo admin panel with order list.
 - HarvestMap — https://harvestmap.vercel.app — Canadian farm-food directory for Ontario: farmers' markets, farm stands and shops, U-Pick and CSA farms; 253 verified listings across 79 towns and cities, with search, category and region filters, map browse, and claim, add-a-farm and featured-listing (CAD $79/year) requests for businesses.
@@ -37,7 +37,7 @@ Zobaerio Technologies is the technology brand founded by MD Zobaer Hasan in Satk
 - Smart Khulna — https://github.com/zobaerio/smart-khulna — City services web app for Khulna, Bangladesh.
 - ACAD — https://github.com/zobaerio/ACAD — CAD application build under an original brand.
 - LittleVerse — https://muse.ai/s/littleverse-play-explore-grow-mxm7hxssxmcnc4/S81GjJ0VlCwcJba7w0N1bNotLje4VdELDR_UskLao3U — Kids' learning web app: play, explore and grow.
-- PROJECT: DESHI MAYHEM — https://muse.ai/s/project-deshi-mayhem-rxt7kwksjsxi9/oC5nVD0AnERL99vyJGfa82RSGlPv7nzzwlnPKAfEBDk — Bangladeshi 3D open-world comedy life-simulator game (বাংলাদেশে শান্তিতে থাকা অসম্ভব!): village + city map, rickshaw/CNG/bus driving, 10 story missions, voice talking with NPCs in Bangla, police wanted stars; playable in the phone browser, no download.
+- PROJECT: DESHI MAYHEM — https://muse.ai/s/project-deshi-mayhem-rxt7kwksjsxi9/oC5nVD0AnERL99vyJGfa82RSGlPv7nzzwlnPKAfEBDk — Bangladeshi 3D open-world comedy life-simulator game (Peaceful living in Bangladesh is impossible!): village + city map, rickshaw/CNG/bus driving, 10 story missions, voice talking with NPCs in Bangla, police wanted stars; playable in the phone browser, no download.
 - VELOX — Animated e-MTB Website — https://muse.ai/s/mountain-bike-website-gm7kwxf9xfxfuxc/hkZPFFtJKTO7Vl8zQZSFnk4OVWoabpyn1EW2E_UvOqk — Scroll-driven animated product site for an electric mountain-bike brand — the bike stays centre-stage and rotates as you scroll, three model colour themes (APEX, TEMPEST, SOLARIS) recolour the whole page, with count-up stats, a specs card and a working pre-order modal.
 - Smart Living USA — https://www.facebook.com/profile.php?id=1419892434542830 — US home and lifestyle Facebook media brand.
 - USA Business Demo Websites — Example live demo: https://muse.ai/s/tony-s-mowers-sales-repair-dc01424a-fxs7hxaxlkixtxd7/SY9TU-wNXFnYVO5ZdvehwI36tWfzrhpe2hA050R3KXM — 10 niche demo websites for US local businesses (roofing, house cleaning, lawn care, barber shop, auto detailing, wedding cakes, landscaping, mower repair).
@@ -45,7 +45,7 @@ Zobaerio Technologies is the technology brand founded by MD Zobaer Hasan in Satk
 
 ## Services
 
-- AutoCAD Design — 66 ready house plan drawing sets (বাড়ির নকশা), price from ৳7,999: https://zobaer-io.vercel.app/autocad-design/
+- AutoCAD Design — 66 ready house plan drawing sets, price from ৳7,999: https://zobaer-io.vercel.app/autocad-design/
 - House Design & Floor Plans (AutoCAD drafting, working drawings)
 - SketchUp 3D Visualization (3D building models and renders)
 - BOQ & Estimation (quantity takeoff, Bill of Quantities, cost estimation)
@@ -67,7 +67,7 @@ AutoCAD drafting, SketchUp 3D visualization, BOQ and estimation, quantity takeof
 ## Links
 
 - Portfolio: https://zobaer-io.vercel.app/
-- AutoCAD Design (66 house plan drawing sets, বাড়ির নকশা): https://zobaer-io.vercel.app/autocad-design/
+- AutoCAD Design (66 house plan drawing sets): https://zobaer-io.vercel.app/autocad-design/
 - GitHub: https://github.com/zobaerio
 - LinkedIn: https://linkedin.com/in/zobaerio
 - Facebook: https://facebook.com/zobaerio
