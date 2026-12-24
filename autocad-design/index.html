@@ -1361,30 +1361,134 @@ function stairSVG(p){
  return g+cadFoot(p,H,`${p.code} · STAIRCASE DETAIL · Zobaerio`);
 }
 function sectionSVG(p){
- const floors=Math.min(p.floors,6),H=520,uid='se'+p.seed;
+ const floors=Math.min(p.floors,6),uid='se'+p.seed;
+ const fh=floors===1?142:floors===2?114:floors===3?94:floors===4?84:floors===5?76:70;
+ const x0=84,x1=316;                       /* building faces */
+ const cXs=[84,174,246,304];               /* column left edges, 12 wide */
+ const mumtyH=floors>1?Math.round(fh*0.64):0;
+ const roofY=114+mumtyH;                    /* top of roof slab */
+ const plinthY=roofY+floors*fh;            /* ground floor level */
+ const glY=plinthY+15;                     /* ground level, plinth +1'-6" */
+ const foundBot=glY+64;
+ const H=foundBot+104;
+ const halo=' style="paint-order:stroke" stroke="#ffffff" stroke-width="3.5"';
  let g=cadHead(p,'A-201 · Building Section A–A′',H,uid);
- const gx=92,gw=200,gy=430,fh=Math.min(52,300/floors);
- g+=dgR(20,gy,360,34,`url(#${uid}earth)`,'none');
- g+=dgL(18,gy,382,gy,'#6d4c41',2.6)+dgT(380,gy-8,'GL',10,'#6d4c41',800,'end');
- [gx+2,gx+gw/2-16,gx+gw-34].forEach(x=>g+=dgP([[x-8,gy+30],[x+40,gy+30],[x+30,gy+8],[x+2,gy+8]],'#fde9c8','#92400e',2));
- g+=dgL(18,gy-20,382,gy-20,'#2563eb',1.2,' stroke-dasharray="8 4"')+dgT(20,gy-27,'Plinth +1\'-6"',9.5,'#1d4ed8',750,'start');
- const colXs=[gx,gx+gw/2-7,gx+gw-14];
- for(let f=0;f<floors;f++){const yb=gy-20-f*fh,yt=yb-fh;
-  colXs.forEach(x=>g+=dgR(x,yt,14,fh,`url(#${uid}conc)`,INK,2.2));
-  g+=dgR(gx,yt-8,gw,9,'#cbd5e1',INK,2.2);
-  g+=dgR(gx+34,yt+10,36,fh-20,'#d8f1ff','#33506e',1.5)+dgL(gx+52,yt+10,gx+52,yt+fh-10,'#33506e',1.2);
-  g+=dgR(gx+gw-70,yt+10,36,fh-20,'#d8f1ff','#33506e',1.5)+dgL(gx+gw-52,yt+10,gx+gw-52,yt+fh-10,'#33506e',1.2);
-  let zp=`M ${gx+gw/2+14} ${yb}`;
-  for(let i=0;i<5;i++)zp+=` L ${gx+gw/2+14+(i+1)*10} ${yb-i*fh/5} L ${gx+gw/2+14+(i+1)*10} ${yb-(i+1)*fh/5}`;
-  g+=`<path d="${zp}" fill="none" stroke="#7c4a21" stroke-width="2.6"/>`;
-  g+=dgT(gx-16,yb-fh/2+4,'L'+(f+1),10,NAVY,800,'end');
-  g+=dgL(18,yb,382,yb,'#cbd5e1',1,' stroke-dasharray="6 5"');}
- const roofY=gy-20-floors*fh-8;
- g+=dgR(gx-6,roofY-16,gw+12,16,'#f3e9d2','#8a7a5c',1.8)+dgT(200,roofY-24,'Roof slab 5" + parapet 2\'-6"',10,'#475569',750);
- g+=dimV(gx+gw+34,roofY,gy-20,(floors*10)+'\'-0"',11);
- g+=dimV(44,gy-20-fh,gy-20,'10\'-0"',9.5);
- g+=dgT(24,486,'Floor height 10\'-0" · '+floors+' storey · section through stair (conceptual)',10,'#475569',650,'start');
- return g+cadFoot(p,H,`${p.code} · BUILDING SECTION A–A′ · Zobaerio`);
+ g+=dgT(200,64,floors+(floors===1?' storey':' storeys')+' · floor height 10\'-0" · section through stair',10,'#475569',650);
+
+ /* ---------- soil + foundation ---------- */
+ g+=dgR(20,glY,360,foundBot-glY+8,`url(#${uid}earth)`,'none');
+ g+=dgL(18,glY,382,glY,'#6d4c41',2.6);
+ for(let i=0;i<15;i++){const tx=26+i*24;if(tx>x0-14&&tx<x1+30)continue;
+  g+=dgL(tx,glY,tx+7,glY+9,'#a1887f',1.2);}
+ g+=dgT(358,glY-7,'GL ±0\'-0"',9,'#6d4c41',800,'end');
+ /* footings + PCC + column stubs */
+ cXs.forEach(cx=>{const cc=cx+6;
+  g+=dgR(cc-27,glY+56,54,7,'#d6c7a8','#8a7a5c',1.4);                       /* PCC */
+  g+=dgP([[cc-23,glY+56],[cc+23,glY+56],[cc+11,glY+34],[cc-11,glY+34]],'#f3e2bd','#92400e',1.8); /* footing */
+  g+=dgR(cx,glY+8,12,28,`url(#${uid}conc)`,INK,1.8);});                     /* stub */
+ /* grade beam + plinth wall */
+ g+=dgR(x0,glY-2,x1-x0,13,'#cfd9e6',INK,1.8);
+ g+=dgR(x0,plinthY,x1-x0,glY-plinthY,'#e8dcc4',INK,1.6);
+ g+=dgT(200,plinthY+11,'',9,NAVY,700);
+
+ /* ---------- mumty / stair room ---------- */
+ if(floors>1){
+  const mx=192,mw=72,my=roofY-mumtyH;
+  g+=dgR(mx,my,mw,mumtyH,'#fff6e8',INK,2.2);
+  g+=dgR(mx-5,my-7,mw+10,8,'#dbe4ef',INK,2);                              /* mumty roof slab */
+  g+=dgR(mx+8,my+mumtyH-34,17,34,'#a9744f','#5d4037',1.6);                 /* door */
+  g+=dgC(mx+21,my+mumtyH-17,1.8,'#3e2723');
+  g+=dgR(mx+38,my+17,24,19,'#cfeaff','#33506e',1.6)+dgL(mx+50,my+17,mx+50,my+36,'#33506e',1.1);
+  g+=dgT(mx+mw/2,my+11,'STAIR ROOM',8.5,NAVY,800,'middle',halo);
+ }
+ /* parapet + coping */
+ g+=dgR(x0,roofY-19,9,19,'#f3e9d2',INK,1.8)+dgR(x1-9,roofY-19,9,19,'#f3e9d2',INK,1.8);
+ g+=dgR(x0-3,roofY-23,15,5,'#dbe4ef',INK,1.4)+dgR(x1-12,roofY-23,15,5,'#dbe4ef',INK,1.4);
+ g+=dgL(x0+9,roofY-19,floors>1?190:x1-9,roofY-19,'#b8a888',1.2,' stroke-dasharray="7 5"');
+ if(floors>1)g+=dgL(266,roofY-19,x1-9,roofY-19,'#b8a888',1.2,' stroke-dasharray="7 5"');
+ g+=dgT(x0-6,roofY-30,'Parapet 2\'-6"',9,'#475569',700,'start');
+ g+=dgL(x0+4,roofY-27,x0+4,roofY-20,'#94a3b8',1.1);
+ g+=dgT(x1+22,roofY-30,'Roof slab 5"',9,'#475569',700,'end');
+ g+=dgL(x1-4,roofY-27,x1-4,roofY-6,'#94a3b8',1.1);
+
+ /* ---------- floors ---------- */
+ const leftNames=['DRAWING','BED','BED','BED','BED','BED'];
+ const rightNames=['KITCHEN','MASTER BED','BED 2','BED 2','BED 2','BED 2'];
+ for(let f=0;f<floors;f++){
+  const yb=plinthY-f*fh, yt=yb-fh;                 /* floor level / ceiling */
+  /* room interiors (behind cut) */
+  g+=dgR(x0+12,yt+7,78,fh-7,f===0?'#fff7ea':'#fdf3e3','none');
+  g+=dgR(186,yt+7,60,fh-7,'#f4f8fc','none');       /* stair bay */
+  g+=dgR(258,yt+7,46,fh-7,f===0?'#eef7ee':'#fff7ea','none');
+  /* end walls (poché) */
+  g+=dgR(x0,yt,12,fh,'#e8dcc4',INK,1.6)+dgR(x1-12,yt,12,fh,'#e8dcc4',INK,1.6);
+  /* windows on back wall */
+  const win=(cx,w)=>{const wy=yt+fh*0.30,wh=fh*0.40;
+   return dgR(cx-w/2,wy,w,wh,'#cfeaff','#33506e',1.8)
+    +dgL(cx,wy,cx,wy+wh,'#33506e',1.2)+dgL(cx-w/2,wy+wh/2,cx+w/2,wy+wh/2,'#33506e',1)
+    +dgR(cx-w/2-3,wy+wh,w+6,4,'#e2e8f0',INK,1.2);};
+  g+=win(126,38)+win(281,30);
+  /* door (left room, beside stair) */
+  const dh=fh*0.64;
+  g+=dgR(152,yb-dh,17,dh,'#b07d54','#5d4037',1.6)+dgL(160.5,yb-dh,160.5,yb,'#5d4037',1)+dgC(165,yb-dh/2,1.9,'#3e2723');
+  /* furniture silhouettes */
+  if(f===0){ /* sofa left, kitchen counter right */
+   g+=dgR(98,yb-24,44,10,'#c9b8a3','#8a7a5c',1.2)+dgR(98,yb-34,9,20,'#c9b8a3','#8a7a5c',1.2)+dgR(133,yb-34,9,20,'#c9b8a3','#8a7a5c',1.2);
+   g+=dgR(260,yb-26,42,26,'#d7e3d0','#6b8f71',1.2)+dgL(260,yb-26,302,yb-26,'#455a4a',2.4)+dgL(292,yb-26,292,yb-36,'#455a4a',2)+dgL(292,yb-36,286,yb-36,'#455a4a',2);
+  }else{ /* beds */
+   g+=dgR(98,yb-17,52,12,'#d9c6e8','#7e6aa8',1.2)+dgR(98,yb-24,14,8,'#ffffff','#7e6aa8',1.1);
+   g+=dgR(260,yb-17,42,12,'#f3d9c8','#b07d54',1.2)+dgR(260,yb-24,12,8,'#ffffff','#b07d54',1.1);
+  }
+  /* ceiling fan (left room) */
+  g+=dgL(112,yt+7,112,yt+14,'#64748b',1.6)+dgL(96,yt+15,128,yt+15,'#64748b',2.6)+dgC(112,yt+15,3,'#475569');
+  /* stair flight: 10 risers across bay */
+  const sx0=190,sx1=242,steps=10,sw=(sx1-sx0)/steps,rise=fh/steps;
+  let zp=`M ${sx0} ${yb}`;
+  for(let i=0;i<steps;i++)zp+=` L ${dg1(sx0+(i+1)*sw)} ${dg1(yb-i*rise)} L ${dg1(sx0+(i+1)*sw)} ${dg1(yb-(i+1)*rise)}`;
+  g+=`<path d="${zp} L ${sx1} ${yb-fh+9} L ${sx0} ${yb-9+rise} Z" fill="#e8dcc4" stroke="#7c4a21" stroke-width="1.6" stroke-linejoin="round"/>`;
+  g+=`<path d="${zp}" fill="none" stroke="#5d4037" stroke-width="2.4" stroke-linejoin="round"/>`;
+  /* railing */
+  g+=dgL(sx0+3,yb-27,sx1-2,yt+9,'#475569',2.2);
+  [0.12,0.38,0.64,0.9].forEach(t=>{const px=sx0+(sx1-sx0)*t,py=yb-fh*t;
+   g+=dgL(px,py-2,px,py-27+ (fh-36)*0 + (27- (27)) , '#475569',1.3);});
+  g+=dgT(207,yt+18,'STAIR',8.5,NAVY,800,'middle',halo);
+  /* balcony (upper floors, right) */
+  if(f>0){
+   g+=dgR(x1,yb-6,26,6,'#dbe4ef',INK,1.6);
+   for(let k=0;k<=5;k++)g+=dgL(x1+2+k*4.6,yb-6,x1+2+k*4.6,yb-24,'#475569',1.2);
+   g+=dgL(x1,yb-24,x1+26,yb-24,INK,2.2);
+  }
+  /* columns (cut, bold) */
+  cXs.forEach(cx=>g+=dgR(cx,yt,12,fh,`url(#${uid}conc)`,INK,2.2));
+  /* slab + beams at ceiling */
+  g+=dgR(x0-4,yt,x1-x0+8,7,'#dbe4ef',INK,2);
+  cXs.forEach(cx=>g+=dgR(cx-7,yt+7,26,9,`url(#${uid}conc)`,INK,1.6));
+  /* floor finish line */
+  g+=dgL(x0, yb, x1, yb, INK, 2.2);
+  /* room labels */
+  g+=dgT(132,yt+27,leftNames[f],10,NAVY,800,'middle',halo);
+  g+=dgT(281,yt+26,rightNames[f],rightNames[f].length>7?8.5:10,NAVY,800,'middle',halo);
+  /* floor tag */
+  g+=dgC(66,yb-fh/2,10,'#ffffff',NAVY,1.6)+dgT(66,yb-fh/2+3.5,'L'+(f+1),8.5,NAVY,800);
+ }
+ /* roof slab band */
+ g+=dgR(x0-4,roofY,x1-x0+8,7,'#dbe4ef',INK,2);
+
+ /* ---------- levels + dimensions ---------- */
+ const lvl=(y,txt)=>dgP([[44,y],[52,y-4],[52,y+4]],NAVY)+dgL(52,y,80,y,'#94a3b8',1,' stroke-dasharray="5 4"')
+   +dgT(42,y+3,txt,8,NAVY,750,'end',halo);
+ g+=lvl(plinthY,'+1\'-6"');
+ for(let f=1;f<floors;f++)g+=lvl(plinthY-f*fh,'+'+(1+f*10)+'\'-6"');
+ g+=lvl(roofY,'+'+(1+floors*10)+'\'-6"');
+ g+=dimV(23,plinthY-fh,plinthY,'10\'-0"',9);
+ g+=dimV(366,roofY,plinthY,(floors*10)+'\'-0"',10);
+ g+=dgT(366,roofY-12,'TOTAL',8,'#475569',750);
+
+ /* ---------- foundation labels + notes ---------- */
+ g+=dgT(24,foundBot+24,'Footing + PCC below GL · grade beam at plinth (typical)',9.5,'#475569',650,'start');
+ g+=dgT(24,foundBot+41,'Cut columns / beams / slabs shown bold · rooms behind cut line.',9.5,'#475569',650,'start');
+ g+=dgT(24,foundBot+58,'Preliminary / typical section — verify with licensed engineer for site & soil.',9.5,'#475569',650,'start');
+ return g+cadFoot(p,H,`${p.code} · BUILDING SECTION A–A′`);
 }
 function elevationCAD(p,side){
  const L=dgLayout(p),floors=Math.min(p.floors,6),H=520,uid='el'+p.seed+(side?'S':'F');
