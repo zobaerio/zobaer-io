@@ -1482,5 +1482,70 @@ document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventD
 render();calcTotal();
 if(location.hash){const c=location.hash.slice(1).toUpperCase();if(PLANS.some(p=>p.code===c))openPlan(c)}
 </script>
+<style>
+.sharebtn{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--blue,#2563eb);background:#fff;color:var(--blue,#2563eb);font-weight:700;font-size:.86rem;cursor:pointer}
+.sharebtn:active{transform:scale(.97)}
+.card .sharebtn{width:100%;justify-content:center}
+.modalshare{margin:10px 0 2px}
+.flagshare{margin:12px 0}
+.sharemenu{position:fixed;inset:0;background:rgba(10,20,40,.55);z-index:9999;display:flex;align-items:flex-end;justify-content:center}
+.sharebox{background:#fff;width:min(430px,94vw);border-radius:20px 20px 0 0;padding:18px;margin-bottom:0}
+@media(min-width:640px){.sharemenu{align-items:center}.sharebox{border-radius:20px}}
+.sharebox h3{margin:0 0 4px;font-size:1.05rem}.sharebox p{margin:0 0 12px;color:#5b6b82;font-size:.88rem;word-break:break-all}
+.sharebox a,.sharebox button{display:flex;width:100%;box-sizing:border-box;justify-content:center;padding:12px;margin:7px 0;border-radius:12px;border:1px solid #dbe4f0;background:#f6f9ff;color:#123a6d;font-weight:700;text-decoration:none;cursor:pointer;font-size:.95rem}
+.sharetoast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#123a6d;color:#fff;padding:11px 18px;border-radius:999px;z-index:10000;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+</style>
+<script>
+(function(){
+const BASE='https://zobaer-io.vercel.app/autocad-design/';
+function shareData(p){return{title:p.code+' — '+p.name,text:'🏠 '+p.name+' ('+p.code+')\n'+shapeDims(p)+' plot · '+shapeLabel(p)+' · '+p.floors+' storey · '+p.beds+' bed '+p.baths+' bath\nFull AutoCAD drawing set (DWG + PDF): '+fmt(p.price)+'\n2D plan, column, footing, beam, slab, BOQ — A-to-Z preview:',url:BASE+'#'+p.code.toLowerCase()};}
+function toast(m){const t=document.createElement('div');t.className='sharetoast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2400);}
+function menu(d){
+ const u=encodeURIComponent(d.url),t=encodeURIComponent(d.text+' '+d.url);
+ const m=document.createElement('div');m.className='sharemenu';
+ m.innerHTML='<div class="sharebox"><h3>Share this design</h3><p>'+d.url+'</p>'+
+ '<a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+u+'">Facebook-এ Share</a>'+
+ '<a target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url='+u+'">LinkedIn-এ Share</a>'+
+ '<a target="_blank" rel="noopener" href="https://wa.me/?text='+t+'">WhatsApp-এ Share</a>'+
+ '<button type="button" data-copy>🔗 Copy Link</button><button type="button" data-close>Close</button></div>';
+ m.addEventListener('click',e=>{if(e.target===m||e.target.hasAttribute('data-close'))m.remove();
+  if(e.target.hasAttribute('data-copy')){navigator.clipboard&&navigator.clipboard.writeText(d.url).then(()=>{toast('Link copied ✓');m.remove();}).catch(()=>toast(d.url));}});
+ document.body.appendChild(m);
+}
+window.shareDesign=async function(code){
+ const p=PLANS.find(x=>x.code===code);if(!p)return;const d=shareData(p);
+ if(navigator.share){try{await navigator.share(d);return;}catch(e){if(e&&e.name==='AbortError')return;}}
+ menu(d);
+};
+window.shareFlagship=async function(){
+ const d={title:'Modern Tropical Duplex — AutoCAD Design by Zobaerio',text:'🏠 Modern Tropical Duplex (Flagship)\n36\'×48\' plot · 2 storey duplex · 4 bed 3 bath\nFull AutoCAD drawing set (DWG + PDF): '+fmt(FLAGSHIP.price)+'\n2D + 3D matching presentation board, column, footing, beam, slab, BOQ:',url:BASE};
+ if(navigator.share){try{await navigator.share(d);return;}catch(e){if(e&&e.name==='AbortError')return;}}
+ menu(d);
+};
+function addButtons(){
+ document.querySelectorAll('.card[data-code]').forEach(c=>{
+  if(c.querySelector('.sharebtn'))return;
+  const b=document.createElement('button');b.type='button';b.className='sharebtn';b.textContent='↗ Share Design';
+  b.setAttribute('aria-label','Share '+c.dataset.code);
+  b.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();shareDesign(c.dataset.code);});
+  b.addEventListener('keydown',e=>e.stopPropagation());
+  (c.querySelector('.cbody')||c).appendChild(b);
+ });
+ const sheet=document.querySelector('#sheet');
+ if(sheet&&current&&!sheet.querySelector('.modalshare')){
+  const b=document.createElement('button');b.type='button';b.className='sharebtn modalshare';b.textContent='↗ Share This Design';
+  b.addEventListener('click',()=>shareDesign(current.code));
+  const h=sheet.querySelector('h2');if(h)h.after(b);
+ }
+ const fb=document.querySelector('#flagBoard');
+ if(fb&&!document.querySelector('.flagshare')){
+  const b=document.createElement('button');b.type='button';b.className='sharebtn flagshare';b.textContent='↗ Share Flagship Design';
+  b.addEventListener('click',shareFlagship);fb.before(b);
+ }
+}
+new MutationObserver(()=>addButtons()).observe(document.body,{childList:true,subtree:true});
+addButtons();
+})();
+</script>
 </body>
 </html>
