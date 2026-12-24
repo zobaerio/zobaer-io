@@ -495,6 +495,26 @@ section[id]{scroll-margin-top:96px}
  .sec-head.in h2{animation:none}
  .to-top{transition:none}
 }
+
+/* cards small round 2026-12-24: compact project/service cards on phone only (desktop/tablet untouched) */
+@media(max-width:640px){
+ .carousel{gap:14px;padding-top:6px;padding-bottom:18px;align-items:flex-start}
+ .pcard{flex-basis:min(320px,76vw);border-radius:19px}
+ .pbanner{aspect-ratio:16/7.6}
+ .pbadge{top:9px;left:9px;font-size:.62rem;padding:4px 9px;gap:5px}
+ .pbadge i{width:6px;height:6px}
+ .pdom{left:9px;bottom:9px;font-size:.62rem;padding:3px 8px;max-width:calc(100% - 18px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .pbody{padding:12px 14px 13px}
+ .pkick{font-size:.6rem;letter-spacing:.15em;margin-bottom:4px}
+ .pbody h3{font-size:1.05rem;line-height:1.22;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .pdesc{font-size:.84rem;line-height:1.5;margin:5px 0 10px;-webkit-line-clamp:3}
+ .pbtn{padding:10px 16px;border-radius:12px;min-height:42px;font-size:.92rem}
+ .svc-track{gap:14px;padding-bottom:18px;align-items:flex-start}
+ .svc-track .svc{flex-basis:min(320px,76vw);border-radius:19px;padding:20px 18px}
+ .svc-ic{font-size:.76rem}
+ .svc h3{font-size:1rem;margin:7px 0 6px;line-height:1.3}
+ .svc p{font-size:.86rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+}
 </style>
 </head>
 <body>
