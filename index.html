@@ -1124,6 +1124,32 @@ a.hs-pill:hover{background:rgba(255,255,255,.26)}
 .testi-who span{color:var(--mut);font-size:.85rem}
 @media(max-width:900px){.testi-grid{grid-template-columns:1fr}}
 </style>
+
+<style>/* compact1 slider+estimator smaller, realistic */
+.ba-card{gap:18px;padding:20px;margin-bottom:18px;border-radius:22px}
+.ba-kick,.est-kick{font-size:.62rem;padding:5px 10px;margin-bottom:8px}
+.ba-card h3,.est-card h3{font-size:clamp(1.25rem,2.6vw,1.6rem);margin-bottom:7px}
+.ba-card p{font-size:.88rem;line-height:1.52;margin-bottom:8px}
+.ba-hint{font-size:.82rem}.ba-src{margin-top:8px;font-size:.74rem}
+.ba-stage{aspect-ratio:4/5;max-width:400px;border-radius:16px;background:#f7f3ea;box-shadow:0 14px 34px rgba(5,12,26,.32),inset 0 0 0 1px rgba(255,255,255,.5)}
+.ba-stage img{object-fit:contain}
+.ba-handle{width:42px;height:42px;font-size:1.15rem}
+.ba-tag{top:9px;font-size:.64rem;padding:6px 10px;backdrop-filter:blur(4px)}
+.ba-tag-l{left:9px}.ba-tag-r{right:9px}
+.est-card{padding:20px;margin-bottom:18px;border-radius:22px}
+.est-sub{font-size:.88rem;line-height:1.52;margin-bottom:13px}
+.est-grid{gap:10px}.est-field label{font-size:.74rem;margin-bottom:5px}
+.est-field input{padding:10px 12px;border-radius:12px}
+.est-out{margin-top:13px;padding:15px 16px;gap:12px;border-radius:15px}
+.est-out small{font-size:.64rem;margin-bottom:4px}.est-out b{font-size:clamp(.98rem,2.3vw,1.25rem)}
+.est-note{font-size:.78rem;line-height:1.5;margin-top:11px}
+.est-wa{margin-top:12px;padding:11px 21px;font-size:.92rem}
+@media(max-width:820px){
+ .ba-card{gap:13px;padding:16px}.ba-stage{max-width:330px}
+ .est-card{padding:16px}.est-out{grid-template-columns:1fr 1fr 1fr;gap:8px;padding:13px 12px}
+ .est-out b{font-size:.92rem}.est-cost b{font-size:.98rem}
+}
+</style>
 </head>
 <body>
 <nav class="nav" id="mainNav" aria-label="Main">
@@ -2187,9 +2213,16 @@ initRoadCar(document.getElementById("road"));
 <script>
 (function(){var st=document.getElementById('baStage'),r=document.getElementById('baRange');if(!st||!r)return;
 function set(v){v=Math.max(0,Math.min(100,+v));st.style.setProperty('--pos',v+'%');r.value=v;r.setAttribute('aria-valuetext',v+'% 2D plan, '+(100-v)+'% 3D render')}
-r.addEventListener('input',function(){set(r.value)});
-st.addEventListener('pointerdown',function(e){var b=st.getBoundingClientRect();set(Math.round((e.clientX-b.left)/b.width*100))});
-set(50)})();
+var touched=false,raf=null;
+r.addEventListener('input',function(){touched=true;if(raf)cancelAnimationFrame(raf);set(r.value)});
+st.addEventListener('pointerdown',function(e){touched=true;if(raf)cancelAnimationFrame(raf);var b=st.getBoundingClientRect();set(Math.round((e.clientX-b.left)/b.width*100))});
+set(50);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){
+ var io=new IntersectionObserver(function(en){if(!en[0].isIntersecting)return;io.disconnect();if(touched)return;
+  var t0=null;function step(ts){if(touched)return;if(!t0)t0=ts;var t=(ts-t0)/1600;if(t>=1){set(50);return}
+   var v=50+18*Math.sin(t*Math.PI*2)*(1-t);set(Math.round(v));raf=requestAnimationFrame(step)}
+  raf=requestAnimationFrame(step)},{threshold:.45});io.observe(st)}
+})();
 </script>
 
 <script>
