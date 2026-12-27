@@ -628,6 +628,30 @@ section[id]{scroll-margin-top:96px}
  .pbanner img,.collage figure img{transition:none}
  #roleType,.divider-word div{background:none;-webkit-text-fill-color:currentColor}
 }
+
+/* about1: concise about + animated client-help section */
+.about-short{font-size:1.06rem;line-height:1.65}
+.usp-chip{display:inline-block;margin-top:6px;padding:10px 16px;border-radius:999px;font-weight:800;font-size:.92rem;color:#fff;background:linear-gradient(120deg,#2563eb,#7c3aed,#f59e0b);background-size:200% 100%;animation:uspShift 5s ease infinite;box-shadow:0 12px 30px rgba(37,99,235,.35)}
+@keyframes uspShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.help-sec{padding:84px 0 20px}
+.help-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:8px}
+.help-card{position:relative;overflow:hidden;background:#fff;border-radius:24px;padding:28px 24px;box-shadow:0 16px 40px rgba(15,35,75,.09);transition:transform .35s cubic-bezier(.22,.85,.28,1),box-shadow .35s}
+.help-card::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--g1,#2563eb),var(--g2,#7c3aed))}
+.help-card::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);transition:left .7s ease}
+@media(hover:hover){.help-card:hover{transform:translateY(-8px) scale(1.015);box-shadow:0 28px 56px rgba(37,99,235,.22)}.help-card:hover::after{left:130%}}
+.help-ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:1.7rem;color:#fff;background:linear-gradient(135deg,var(--g1,#2563eb),var(--g2,#7c3aed));box-shadow:0 12px 26px rgba(37,99,235,.32);animation:helpFloat 3.6s ease-in-out infinite}
+.help-card:nth-child(2) .help-ic{animation-delay:.4s}.help-card:nth-child(3) .help-ic{animation-delay:.8s}.help-card:nth-child(4) .help-ic{animation-delay:1.2s}.help-card:nth-child(5) .help-ic{animation-delay:1.6s}.help-card:nth-child(6) .help-ic{animation-delay:2s}
+@keyframes helpFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+.help-card h3{font-size:1.14rem;font-weight:800;margin:16px 0 8px}
+.help-card p{color:var(--mut);line-height:1.62;font-size:.94rem}
+.help-get{margin-top:12px;font-weight:700;color:var(--ink,#0f234b);font-size:.92rem}
+.help-get b{color:var(--blue,#2563eb)}
+.help-cta{display:inline-block;margin-top:14px;font-weight:800;color:var(--blue,#2563eb);text-decoration:none}
+.help-cta:hover{text-decoration:underline}
+.help-main-cta{text-align:center;margin-top:34px}
+@media(max-width:1023px){.help-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.help-sec{padding:56px 0 8px}.help-grid{grid-template-columns:1fr;gap:16px}.help-card{padding:24px 20px}}
+@media(prefers-reduced-motion:reduce){.usp-chip,.help-ic{animation:none}.help-card{transition:none}.help-card::after{display:none}}
 </style>
 
 <style>
@@ -679,9 +703,9 @@ section[id]{scroll-margin-top:96px}
       <div class="portrait"><img decoding="async" src="assets/about-cut.svg" alt="MD Zobaer Hasan, founder of Zobaerio Technologies, in a suit" width="800" height="782"><span class="spot"></span></div>
     </div>
     <div class="reveal">
-      <p>I am <b>MD Zobaer Hasan</b>, a civil engineer and all-stack engineer based in <b>Satkhira, Bangladesh</b>, and the Founder of <b>Zobaerio Technologies</b>. My main work is <b>CivilOS AI</b> — an all-in-one platform for house design, estimation, BOQ, CAD, 3D design and project management.</p>
-      <p>Engineering and AI belong together. The same discipline that goes into a structural drawing — accuracy, checking, building step by step — is how I approach software: design it properly, build it carefully, verify it live.</p>
-      <p>Everything in this portfolio is real, shipped work — no inflated numbers, just what I do.</p>
+      <p class="about-short">I build <b>software, websites and house designs</b> that clients can actually use — civil engineering precision, all-stack delivery.</p>
+      <p class="about-short">Founder of <b>Zobaerio Technologies</b> · Builder of <b>CivilOS AI</b> · Satkhira, Bangladesh, working worldwide.</p>
+      <p class="usp-chip">⚡ One person for your design + software — no handover, no confusion.</p>
       <div class="btns" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
         <a class="btn" href="https://wa.me/8801623334842" target="_blank" rel="noopener">Let's Talk ↗</a>
         <a class="btn ghost" href="#portfolio">View Projects</a>
@@ -713,6 +737,16 @@ section[id]{scroll-margin-top:96px}
     </div>
   </div>
   <div class="divider-word" aria-hidden="true"><div id="dividerWord">PORTFOLIO</div></div>
+</section>
+
+
+<section class="light-sec topo-light help-sec" id="help" data-nav="help">
+  <div class="wrap">
+    <div class="sec-head reveal"><p class="kick">What I Do</p><h2>How I Help Clients</h2>
+    <p style="color:var(--mut);margin-top:12px;line-height:1.7">Less about me, more about your result — pick what you need, message me, and I build it.</p></div>
+    <div class="help-grid"><article class="help-card reveal" data-anim="flip" style="--d:0ms;--g1:#2563eb;--g2:#06b6d4"><div class="help-ic" aria-hidden="true">🏗️</div><h3>Civil Software, Ready to Use</h3><p>Your own branded civil engineering platform — estimation, BOQ, CAD and project tools in one place.</p><p class="help-get"><b>You get:</b> a live platform your team opens and starts working in.</p><a class="help-cta" href="https://wa.me/8801623334842?text=Hello%20Zobaer%2C%20I%20need%20help%20with%20CivilOS%20AI%20platform." target="_blank" rel="noopener">Ask on WhatsApp ↗</a></article><article class="help-card reveal" data-anim="zoom" style="--d:110ms;--g1:#f59e0b;--g2:#ef4444"><div class="help-ic" aria-hidden="true">📐</div><h3>House Design Drawing Sets</h3><p>Complete AutoCAD sets for any plot shape — 2D plan, column, footing, beam, slab, elevation and 3D.</p><p class="help-get"><b>You get:</b> a clear drawing set you can build from with confidence.</p><a class="help-cta" href="https://wa.me/8801623334842?text=Hello%20Zobaer%2C%20I%20need%20help%20with%20AutoCAD%20house%20design%20set." target="_blank" rel="noopener">Ask on WhatsApp ↗</a></article><article class="help-card reveal" data-anim="flip" style="--d:220ms;--g1:#10b981;--g2:#2563eb"><div class="help-ic" aria-hidden="true">🧮</div><h3>BOQ & Cost Estimation</h3><p>Quantity takeoff and BOQ from your drawing, item by item, so the budget is known before work starts.</p><p class="help-get"><b>You get:</b> a clear cost picture — no surprise spending later.</p><a class="help-cta" href="https://wa.me/8801623334842?text=Hello%20Zobaer%2C%20I%20need%20help%20with%20BOQ%20and%20estimation." target="_blank" rel="noopener">Ask on WhatsApp ↗</a></article><article class="help-card reveal" data-anim="zoom" style="--d:330ms;--g1:#7c3aed;--g2:#ec4899"><div class="help-ic" aria-hidden="true">🌐</div><h3>Websites & E-Commerce</h3><p>Fast, mobile-first websites and online shops that make your business look trusted and easy to contact.</p><p class="help-get"><b>You get:</b> a live website that brings enquiries, not just visits.</p><a class="help-cta" href="https://wa.me/8801623334842?text=Hello%20Zobaer%2C%20I%20need%20help%20with%20website%20or%20e-commerce." target="_blank" rel="noopener">Ask on WhatsApp ↗</a></article><article class="help-card reveal" data-anim="flip" style="--d:440ms;--g1:#06b6d4;--g2:#7c3aed"><div class="help-ic" aria-hidden="true">🤖</div><h3>AI & Business Automation</h3><p>AI chatbots and automation for WhatsApp, Messenger and your website — answers and reports handled for you.</p><p class="help-get"><b>You get:</b> time saved every week and faster replies to customers.</p><a class="help-cta" href="https://wa.me/8801623334842?text=Hello%20Zobaer%2C%20I%20need%20help%20with%20AI%20automation." target="_blank" rel="noopener">Ask on WhatsApp ↗</a></article><article class="help-card reveal" data-anim="zoom" style="--d:550ms;--g1:#ef4444;--g2:#f59e0b"><div class="help-ic" aria-hidden="true">🏷️</div><h3>White-Label Software</h3><p>A proven platform rebranded as yours — your name, your logo, your domain, delivered live.</p><p class="help-get"><b>You get:</b> your own software product without building from zero. AnyEngine: sold & delivered for $861.</p><a class="help-cta" href="https://wa.me/8801623334842?text=Hello%20Zobaer%2C%20I%20need%20help%20with%20white-label%20software." target="_blank" rel="noopener">Ask on WhatsApp ↗</a></article></div>
+    <div class="help-main-cta reveal" data-anim="zoom"><a class="btn" href="https://wa.me/8801623334842?text=Hello%20Zobaer%2C%20I%20have%20a%20project%20for%20you." target="_blank" rel="noopener">Tell Me Your Project ↗</a></div>
+  </div>
 </section>
 
 <section class="light-sec topo-light" id="portfolio" data-nav="portfolio">
