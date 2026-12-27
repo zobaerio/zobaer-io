@@ -716,6 +716,60 @@ section[id]{scroll-margin-top:96px}
 @media(max-width:340px){.help-card{padding:13px 10px 11px}.help-card h3{font-size:.84rem}.help-card p{font-size:.72rem}}
 @media(prefers-reduced-motion:reduce){.hero-panel,.hero-proof a,.hero-scroll,.hero-value .hv-grad{animation:none}}
 </style>
+
+<style>
+/* pack3 2026-12-27: packages 3/row phone+desktop small + hero panel below photo */
+.pkg-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:none!important;margin:0!important}
+.pkg{min-width:0;overflow-wrap:anywhere}
+@media(max-width:900px){
+ .pkg-grid{gap:10px}
+ .pkg{padding:20px 14px;border-radius:18px}
+ .pkg h3{font-size:.98rem;line-height:1.3}
+ .pkg>p{font-size:.8rem;line-height:1.5;margin-top:6px}
+ .pkg .price{font-size:.92rem;margin:11px 0 2px}
+ .pkg ul{margin:8px 0 16px}
+ .pkg li{font-size:.8rem;line-height:1.45;padding:5px 0 5px 20px}
+ .pkg li::before{left:0}
+ .pkg .pbtn{padding:10px 10px;min-height:40px;font-size:.82rem;border-radius:11px;text-align:center}
+ .pop-tag{font-size:.58rem;padding:5px 10px;top:-11px;letter-spacing:.08em}
+}
+@media(max-width:640px){
+ .pkg-grid{gap:8px}
+ .pkg{padding:16px 10px 13px;border-radius:16px}
+ .pkg h3{font-size:.84rem}
+ .pkg>p:not(.price){display:none}
+ .pkg .price{font-size:.8rem;margin:9px 0 1px}
+ .pkg ul{margin:6px 0 12px}
+ .pkg li{font-size:.69rem;line-height:1.42;padding:4px 0 4px 15px}
+ .pkg .pbtn{padding:8px 4px;min-height:36px;font-size:.72rem;border-radius:10px}
+ .pop-tag{font-size:.5rem;padding:4px 7px;top:-9px}
+}
+@media(max-width:340px){
+ .pkg{padding:14px 8px 11px}
+ .pkg h3{font-size:.78rem}
+ .pkg>p,.pkg li{font-size:.64rem}
+ .pkg .price{font-size:.74rem}
+ .pkg .pbtn{font-size:.66rem}
+}
+/* hero: photo centre, panel starts below photo (no overlap) */
+.hero{display:flex;flex-direction:column}
+.hero-inner{min-height:0;flex:0 0 auto;padding-top:15svh}
+.hero-fig{position:relative;left:auto;bottom:auto;transform:none;margin:-14px auto 0;height:min(52svh,560px)}
+.hero-panel{position:relative;left:auto;bottom:auto;transform:none;margin:16px auto 20px;width:min(760px,calc(100vw - 24px));animation:heroPop .9s cubic-bezier(.22,.85,.28,1) .65s both}
+@media(min-width:1024px){
+ .hero{min-height:100svh}
+ .hero-inner{min-height:0;padding-top:11svh}
+ .hero-fig{height:min(50svh,520px);margin-top:-26px}
+ .hero-panel{width:min(860px,calc(100vw - 48px));margin-top:12px;padding:15px 22px 13px}
+ .hero-proof{gap:9px}
+}
+@media(max-width:640px){
+ .hero-inner{padding-top:14.5svh}
+ .hero-fig{height:44svh;margin-top:-8px}
+ .hero-panel{margin:12px auto 16px}
+}
+@media(prefers-reduced-motion:reduce){.hero-panel{animation:none}}
+</style>
 </head>
 <body>
 <nav class="nav" id="mainNav" aria-label="Main">
@@ -1152,7 +1206,7 @@ function parallax(){
   if(y<window.innerHeight*1.2){
     bg.style.transform="translate3d(0,"+(y*0.22)+"px,0)";
     title.style.transform="translate3d(0,"+(y*0.12)+"px,0)";
-    fig.style.transform="translate3d(-50%,"+(y*-0.05)+"px,0)";
+    fig.style.transform="translate3d(0,"+(y*-0.05)+"px,0)";
   }
   if(div){
     var rTop=divTop-y;
