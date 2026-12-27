@@ -667,6 +667,55 @@ section[id]{scroll-margin-top:96px}
 @media(max-width:640px){.sold-strip{padding:12px 13px;gap:10px}.sold-stamp{font-size:.68rem;padding:5px 7px}.sold-body h3{font-size:.98rem}.sold-body p{font-size:.8rem}.sold-price{font-size:.88rem}.sold-cta{margin-left:6px}}
 @media(prefers-reduced-motion:reduce){.sold-stamp{animation:none}}
 </style>
+
+<style>
+/* impress1: first-impression hero panel + help grid phone 2 / desktop 3 */
+.hero-panel{position:absolute;z-index:6;left:50%;transform:translateX(-50%);bottom:16px;width:min(720px,calc(100vw - 24px));text-align:center;background:rgba(6,14,30,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.24);border-radius:22px;padding:16px 18px 14px;box-shadow:0 24px 60px rgba(3,10,25,.5);animation:heroPopC .9s cubic-bezier(.22,.85,.28,1) .65s both}
+.hero-value{margin:0;color:#fff;font-weight:800;font-size:clamp(.98rem,2.6vw,1.22rem);line-height:1.45;text-wrap:balance}
+.hero-value .hv-grad{background:linear-gradient(100deg,#93c5fd,#fff 45%,#fbbf24 80%,#93c5fd);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:roleShine 3.4s ease-in-out infinite}
+.hero-proof{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:12px}
+.hero-proof a{display:inline-flex;align-items:center;gap:5px;color:#eaf1fb;text-decoration:none;font-weight:700;font-size:.8rem;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);transition:transform .25s,background .25s;animation:chipPop .6s cubic-bezier(.2,1.4,.4,1) both}
+.hero-proof a:nth-child(1){animation-delay:1s}.hero-proof a:nth-child(2){animation-delay:1.12s}.hero-proof a:nth-child(3){animation-delay:1.24s}.hero-proof a:nth-child(4){animation-delay:1.36s}
+.hero-proof a:hover{transform:translateY(-2px);background:rgba(37,99,235,.55)}
+.hero-proof b{color:#fbbf24}
+@keyframes chipPop{from{opacity:0;transform:translateY(12px) scale(.85)}to{opacity:1;transform:none}}
+.hero-ctas{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:13px;flex-wrap:wrap}
+.hero-ctas .btn{padding:12px 26px}
+.hero-ctas .btn.wa{background:linear-gradient(120deg,#16a34a,#22c55e);box-shadow:0 14px 30px rgba(22,163,74,.45)}
+.hero-scroll{color:#cfe0f7;text-decoration:none;font-weight:700;font-size:.82rem;display:inline-flex;align-items:center;gap:3px;animation:bobY 1.8s ease-in-out infinite}
+@keyframes bobY{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.hero-sub{display:none}
+.scroll-hint{display:none}
+@media(max-width:640px){
+ .hero-panel{bottom:10px;padding:13px 12px 11px;border-radius:18px}
+ .hero-value{font-size:.94rem;line-height:1.42}
+ .hero-proof{gap:5px;margin-top:10px}
+ .hero-proof a{font-size:.72rem;padding:5px 9px}
+ .hero-ctas{gap:8px;margin-top:11px}
+ .hero-ctas .btn{padding:11px 15px;font-size:.84rem}
+ .hero-scroll{font-size:.76rem}
+ .hero-fig{height:52svh}
+}
+@media(max-width:360px){.hero-proof a{font-size:.66rem;padding:5px 7px}.hero-ctas .btn{padding:10px 12px;font-size:.8rem}.hero-value{font-size:.88rem}}
+@media(max-width:340px){.hero-scroll{display:none}}
+/* help grid: desktop 3, tablet 2, phone 2 compact */
+.help-card{display:flex;flex-direction:column}
+.help-cta{margin-top:auto;padding-top:14px}
+@media(max-width:1023px){.help-grid{grid-template-columns:repeat(2,1fr);gap:16px}.help-card{padding:22px 20px}.help-ic{width:50px;height:50px;font-size:1.45rem}}
+@media(max-width:640px){
+ .help-sec{padding:52px 0 6px}
+ .help-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .help-card{padding:15px 12px 13px;border-radius:18px}
+ .help-ic{width:38px;height:38px;border-radius:12px;font-size:1.12rem}
+ .help-card h3{font-size:.9rem;line-height:1.3;margin:10px 0 5px}
+ .help-card p{font-size:.76rem;line-height:1.5}
+ .help-get{margin-top:8px;font-size:.74rem}
+ .help-cta{font-size:.76rem;padding-top:10px}
+ .help-main-cta{margin-top:24px}
+}
+@media(max-width:340px){.help-card{padding:13px 10px 11px}.help-card h3{font-size:.84rem}.help-card p{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){.hero-panel,.hero-proof a,.hero-scroll,.hero-value .hv-grad{animation:none}}
+</style>
 </head>
 <body>
 <nav class="nav" id="mainNav" aria-label="Main">
@@ -688,6 +737,20 @@ section[id]{scroll-margin-top:96px}
     <h1 id="heroTitle"><span class="sr-only">MD Zobaer Hasan (Zobaerio) — Civil Engineer &amp; All-Stack Engineer Portfolio, Zobaerio Technologies, Bangladesh. </span>Welcome to my<br>Portfolio</h1>
     <img class="hero-fig" id="heroFig" fetchpriority="high" decoding="async" src="assets/hero-cut.svg" alt="MD Zobaer Hasan (Zobaerio), civil engineer and all-stack engineer from Satkhira, Bangladesh, standing in a black shirt" width="534" height="1094">
     <p class="hero-sub"><span class="sr-only">All-Stack Engineer, Civil Engineer, AutoCAD Expert, AI App Builder</span><span aria-hidden="true">I am <b id="roleType">All-Stack Engineer</b><span class="caret"></span></span></p>
+  </div>
+  <div class="hero-panel">
+    <p class="hero-value"><span class="hv-grad">All-Stack Engineer + Civil Engineer</span> — I build civil software, house designs &amp; websites clients actually use.</p>
+    <div class="hero-proof">
+      <a href="#portfolio">▦ <b>24</b> Projects</a>
+      <a href="#portfolio">◎ <b>19</b> Live Websites</a>
+      <a href="#portfolio">🎉 AnyEngine Sold <b>$861</b></a>
+      <a href="/autocad-design/">📐 <b>66</b> House Designs</a>
+    </div>
+    <div class="hero-ctas">
+      <a class="btn" href="#portfolio">View My Work ↓</a>
+      <a class="btn wa" href="https://wa.me/8801623334842?text=Hello%20Zobaer%2C%20I%20have%20a%20project%20for%20you." target="_blank" rel="noopener">WhatsApp Me ↗</a>
+      <a class="hero-scroll" href="#about" aria-label="Scroll down">Scroll ⌄</a>
+    </div>
   </div>
   <a class="scroll-hint" href="#about" aria-label="Scroll to About">⌄</a>
 </header>
@@ -744,7 +807,7 @@ section[id]{scroll-margin-top:96px}
   <div class="wrap">
     <div class="sec-head reveal"><p class="kick">What I Do</p><h2>How I Help Clients</h2>
     <p style="color:var(--mut);margin-top:12px;line-height:1.7">Less about me, more about your result — pick what you need, message me, and I build it.</p></div>
-    <div class="help-grid"><article class="help-card reveal" data-anim="flip" style="--d:0ms;--g1:#2563eb;--g2:#06b6d4"><div class="help-ic" aria-hidden="true">🏗️</div><h3>Civil Software, Ready to Use</h3><p>Your own branded civil engineering platform — estimation, BOQ, CAD and project tools in one place.</p><p class="help-get"><b>You get:</b> a live platform your team opens and starts working in.</p><a class="help-cta" href="https://wa.me/8801623334842?text=Hello%20Zobaer%2C%20I%20need%20help%20with%20CivilOS%20AI%20platform." target="_blank" rel="noopener">Ask on WhatsApp ↗</a></article><article class="help-card reveal" data-anim="zoom" style="--d:110ms;--g1:#f59e0b;--g2:#ef4444"><div class="help-ic" aria-hidden="true">📐</div><h3>House Design Drawing Sets</h3><p>Complete AutoCAD sets for any plot shape — 2D plan, column, footing, beam, slab, elevation and 3D.</p><p class="help-get"><b>You get:</b> a clear drawing set you can build from with confidence.</p><a class="help-cta" href="https://wa.me/8801623334842?text=Hello%20Zobaer%2C%20I%20need%20help%20with%20AutoCAD%20house%20design%20set." target="_blank" rel="noopener">Ask on WhatsApp ↗</a></article><article class="help-card reveal" data-anim="flip" style="--d:220ms;--g1:#10b981;--g2:#2563eb"><div class="help-ic" aria-hidden="true">🧮</div><h3>BOQ & Cost Estimation</h3><p>Quantity takeoff and BOQ from your drawing, item by item, so the budget is known before work starts.</p><p class="help-get"><b>You get:</b> a clear cost picture — no surprise spending later.</p><a class="help-cta" href="https://wa.me/8801623334842?text=Hello%20Zobaer%2C%20I%20need%20help%20with%20BOQ%20and%20estimation." target="_blank" rel="noopener">Ask on WhatsApp ↗</a></article><article class="help-card reveal" data-anim="zoom" style="--d:330ms;--g1:#7c3aed;--g2:#ec4899"><div class="help-ic" aria-hidden="true">🌐</div><h3>Websites & E-Commerce</h3><p>Fast, mobile-first websites and online shops that make your business look trusted and easy to contact.</p><p class="help-get"><b>You get:</b> a live website that brings enquiries, not just visits.</p><a class="help-cta" href="https://wa.me/8801623334842?text=Hello%20Zobaer%2C%20I%20need%20help%20with%20website%20or%20e-commerce." target="_blank" rel="noopener">Ask on WhatsApp ↗</a></article><article class="help-card reveal" data-anim="flip" style="--d:440ms;--g1:#06b6d4;--g2:#7c3aed"><div class="help-ic" aria-hidden="true">🤖</div><h3>AI & Business Automation</h3><p>AI chatbots and automation for WhatsApp, Messenger and your website — answers and reports handled for you.</p><p class="help-get"><b>You get:</b> time saved every week and faster replies to customers.</p><a class="help-cta" href="https://wa.me/8801623334842?text=Hello%20Zobaer%2C%20I%20need%20help%20with%20AI%20automation." target="_blank" rel="noopener">Ask on WhatsApp ↗</a></article><article class="help-card reveal" data-anim="zoom" style="--d:550ms;--g1:#ef4444;--g2:#f59e0b"><div class="help-ic" aria-hidden="true">🏷️</div><h3>White-Label Software</h3><p>A proven platform rebranded as yours — your name, your logo, your domain, delivered live.</p><p class="help-get"><b>You get:</b> your own software product without building from zero. AnyEngine: sold & delivered for $861.</p><a class="help-cta" href="https://wa.me/8801623334842?text=Hello%20Zobaer%2C%20I%20need%20help%20with%20white-label%20software." target="_blank" rel="noopener">Ask on WhatsApp ↗</a></article></div>
+    <div class="help-grid"><article class="help-card reveal" data-anim="flip" style="--d:0ms;--g1:#2563eb;--g2:#06b6d4"><div class="help-ic" aria-hidden="true">🏗️</div><h3>Civil Software, Ready to Use</h3><p>Your branded civil platform — estimation, BOQ, CAD &amp; project tools together.</p><p class="help-get"><b>You get:</b> a live platform your team starts using.</p><a class="help-cta" href="https://wa.me/8801623334842?text=Hello%20Zobaer%2C%20I%20need%20help%20with%20CivilOS%20AI%20platform." target="_blank" rel="noopener">Ask on WhatsApp ↗</a></article><article class="help-card reveal" data-anim="zoom" style="--d:110ms;--g1:#f59e0b;--g2:#ef4444"><div class="help-ic" aria-hidden="true">📐</div><h3>House Design Drawing Sets</h3><p>Complete AutoCAD sets, any plot shape — plan, structure, elevation &amp; 3D.</p><p class="help-get"><b>You get:</b> clear drawings to build with confidence.</p><a class="help-cta" href="https://wa.me/8801623334842?text=Hello%20Zobaer%2C%20I%20need%20help%20with%20AutoCAD%20house%20design%20set." target="_blank" rel="noopener">Ask on WhatsApp ↗</a></article><article class="help-card reveal" data-anim="flip" style="--d:220ms;--g1:#10b981;--g2:#2563eb"><div class="help-ic" aria-hidden="true">🧮</div><h3>BOQ & Cost Estimation</h3><p>Quantity takeoff &amp; BOQ from your drawing, item by item.</p><p class="help-get"><b>You get:</b> a clear budget before work starts.</p><a class="help-cta" href="https://wa.me/8801623334842?text=Hello%20Zobaer%2C%20I%20need%20help%20with%20BOQ%20and%20estimation." target="_blank" rel="noopener">Ask on WhatsApp ↗</a></article><article class="help-card reveal" data-anim="zoom" style="--d:330ms;--g1:#7c3aed;--g2:#ec4899"><div class="help-ic" aria-hidden="true">🌐</div><h3>Websites & E-Commerce</h3><p>Fast, mobile-first websites &amp; online shops clients trust.</p><p class="help-get"><b>You get:</b> a live site that brings enquiries.</p><a class="help-cta" href="https://wa.me/8801623334842?text=Hello%20Zobaer%2C%20I%20need%20help%20with%20website%20or%20e-commerce." target="_blank" rel="noopener">Ask on WhatsApp ↗</a></article><article class="help-card reveal" data-anim="flip" style="--d:440ms;--g1:#06b6d4;--g2:#7c3aed"><div class="help-ic" aria-hidden="true">🤖</div><h3>AI & Business Automation</h3><p>AI chatbots &amp; automation for WhatsApp, Messenger &amp; web.</p><p class="help-get"><b>You get:</b> faster replies, time saved weekly.</p><a class="help-cta" href="https://wa.me/8801623334842?text=Hello%20Zobaer%2C%20I%20need%20help%20with%20AI%20automation." target="_blank" rel="noopener">Ask on WhatsApp ↗</a></article><article class="help-card reveal" data-anim="zoom" style="--d:550ms;--g1:#ef4444;--g2:#f59e0b"><div class="help-ic" aria-hidden="true">🏷️</div><h3>White-Label Software</h3><p>A proven platform rebranded — your name, logo &amp; domain, live.</p><p class="help-get"><b>You get:</b> your software product, not from zero. AnyEngine sold: $861.</p><a class="help-cta" href="https://wa.me/8801623334842?text=Hello%20Zobaer%2C%20I%20need%20help%20with%20white-label%20software." target="_blank" rel="noopener">Ask on WhatsApp ↗</a></article></div>
     <div class="help-main-cta reveal" data-anim="zoom"><a class="btn" href="https://wa.me/8801623334842?text=Hello%20Zobaer%2C%20I%20have%20a%20project%20for%20you." target="_blank" rel="noopener">Tell Me Your Project ↗</a></div>
   </div>
 </section>
