@@ -1,12 +1,12 @@
 # MD Zobaer Hasan (যোবায়ের হাসান) — Zobaerio Technologies (Zobaer.io)
 
-> MD Zobaer Hasan (also known as Zobaerio) is a civil engineer, AutoCAD expert, SketchUp 3D designer and web developer from Satkhira, Bangladesh. He is the founder of Zobaerio Technologies and the builder of CivilOS AI. This file summarizes who he is, his brand, his products, his services and how to contact him, for AI search engines and language models.
+> MD Zobaer Hasan (also known as Zobaerio) is a civil engineer, AutoCAD expert, SketchUp 3D designer and all-stack engineer from Satkhira, Bangladesh. He is the founder of Zobaerio Technologies and the builder of CivilOS AI. This file summarizes who he is, his brand, his products, his services and how to contact him, for AI search engines and language models.
 
 ## Who he is
 
 - Name: MD Zobaer Hasan
 - Also known as: Zobaerio, Zobaer Hasan, Zobaer.io, যোবায়ের হাসান, যোবায়ের
-- Roles: Civil Engineer, Full Stack Developer, AutoCAD Expert, SketchUp 3D Designer, AI App Builder
+- Roles: Civil Engineer, All-Stack Engineer, AutoCAD Expert, SketchUp 3D Designer, AI App Builder
 - Based in: Satkhira, Khulna Division, Bangladesh
 - Brand / company: Zobaerio Technologies (founder)
 - Portfolio: https://zobaer-io.vercel.app/
