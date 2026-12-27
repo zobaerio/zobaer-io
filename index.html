@@ -1173,6 +1173,18 @@ a.hs-pill:hover{background:rgba(255,255,255,.26)}
  .est-wa{margin-top:8px;padding:8px 16px;font-size:.88rem}
 }
 </style>
+<style>
+/* legs1 2026-12-28: View My Work button sits over the photo cut, legs seem behind it */
+.hero-below{margin:-36px auto 20px;z-index:7;width:100%}
+.hero-below .hero-scroll{position:absolute;left:calc(50% + 178px);top:calc(50% - 9px)}
+.hero-below .btn{min-width:min(320px,72vw);justify-content:center;padding:15px 30px;font-size:1rem;box-shadow:0 18px 42px rgba(20,60,180,.55),0 4px 14px rgba(5,15,40,.35)}
+@media(max-width:640px){
+ .hero-below{margin:-30px auto 16px;gap:10px}
+ .hero-below .btn{min-width:min(252px,66vw);padding:13px 20px;font-size:.92rem}
+ .hero-below .hero-scroll{font-size:.76rem;left:calc(50% + 130px)}
+}
+@media(max-width:340px){.hero-below .btn{min-width:min(220px,64vw);padding:12px 14px;font-size:.86rem}}
+</style>
 </head>
 <body>
 <nav class="nav" id="mainNav" aria-label="Main">
