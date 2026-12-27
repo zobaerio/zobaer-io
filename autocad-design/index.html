@@ -42,6 +42,7 @@ h1{font-size:clamp(2rem,6.4vw,3.6rem);line-height:1.06;margin:12px 0}
 h1 .g{background:linear-gradient(90deg,#7db4ff,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:#c9d9f5;max-width:720px;line-height:1.65}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.curToggle{display:inline-flex;gap:2px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px;margin-left:2px}.curToggle button{border:0;background:transparent;color:#fff;font-weight:800;font-size:.78rem;padding:6px 12px;border-radius:999px;cursor:pointer}.curToggle button.on{background:#fff;color:var(--navy)}nav .curToggle{background:#eef3fb;border-color:var(--line);margin-left:4px}nav .curToggle button{color:var(--mut);padding:5px 9px}nav .curToggle button.on{background:var(--blue);color:#fff}
 .chips span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:7px 12px;border-radius:999px;font-size:.8rem;font-weight:650}
 .tools{position:sticky;top:70px;z-index:40;background:rgba(244,247,252,.94);backdrop-filter:blur(8px);padding:14px 0 10px}
 .tools .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -218,13 +219,13 @@ footer a{color:#dbeafe;font-weight:650}
 </head>
 <body>
 <nav aria-label="Main">
- <a href="../">Home</a><a href="../#about">About</a><a href="../#portfolio">Portfolio</a><a class="on" href="./" aria-current="page">AutoCAD</a><a href="#generator">Generator</a><a href="#checkout">Buy</a>
-</nav>
+ <a href="../">Home</a><a href="../#about">About</a><a href="../#portfolio">Portfolio</a><a class="on" href="./" aria-current="page">AutoCAD</a><a href="#generator">Generator</a><a href="#checkout">Buy</a></nav>
 <header class="hero"><div class="wrap">
  <p class="kick">Zobaerio Technologies · MD Zobaer Hasan</p>
  <h1>AutoCAD Design <span class="g">by Zobaerio</span><br>House Plan Drawings for Bangladesh</h1>
  <p>66 ready house-plan drawing sets for Bangladesh plots — 2D floor plan, column layout, footing layout, typical column &amp; footing details and 3D preview in every set. Every drawing set includes everything from A to Z. Full set delivered as <b>DWG + PDF</b>.</p>
- <div class="chips"><span>66 Drawing Sets</span><span>1–6 Storey</span><span>2D + Column + Footing + Photoreal 3D</span><span>DWG + PDF</span><span>From ৳7,999</span></div>
+ <div class="chips"><span>66 Drawing Sets</span><span>1–6 Storey</span><span>2D + Column + Footing + Photoreal 3D</span><span>DWG + PDF</span><span class="curTxt" data-bdt="From ৳7,999" data-usd="From $69">From ৳7,999</span><span class="curToggle" role="group" aria-label="Currency"><button type="button" data-cur="BDT" onclick="setCur('BDT')">৳ BDT</button><button type="button" data-cur="USD" onclick="setCur('USD')">$ USD</button></span></div>
+ <p class="curTxt" data-bdt="Prices in Bangladeshi Taka (৳). Buying from USA or abroad? Tap $ USD above — pay by PayPal / Wise." data-usd="Prices in US Dollars ($) for international buyers. Pay by PayPal / Wise / bank transfer — details on WhatsApp. Delivery worldwide by email / WhatsApp." style="margin-top:12px;font-size:.88rem">Prices in Bangladeshi Taka (৳). Buying from USA or abroad? Tap $ USD above — pay by PayPal / Wise.</p>
 </div></header>
 
 <main class="wrap">
@@ -236,7 +237,7 @@ footer a{color:#dbeafe;font-weight:650}
    <h2>MD Zobaer Hasan</h2>
    <p>Civil Engineer | AutoCAD Designer | Web &amp; App Developer — Satkhira, Bangladesh. Every design on this page is a separate, unique drawing set by Zobaerio Technologies: dimension-checked plans, column &amp; footing layouts, BOQ estimate and photoreal 3D preview.</p>
    <p class="sig">— MD Zobaer Hasan</p>
-   <p style="margin-top:10px"><a class="btn" href="https://wa.me/8801623334842" target="_blank" rel="noopener">WhatsApp: +880 1623-334842</a> <a class="btn ghost" href="#plans">66 Unique Designs · From ৳7,999</a></p>
+   <p style="margin-top:10px"><a class="btn" href="https://wa.me/8801623334842" target="_blank" rel="noopener">WhatsApp: +880 1623-334842</a> <a class="btn ghost" href="#plans"><span class="curTxt" data-bdt="66 Unique Designs · From ৳7,999" data-usd="66 Unique Designs · From $69">66 Unique Designs · From ৳7,999</span></a></p>
   </div>
  </section>
  <section class="flagship" id="flagship">
@@ -251,7 +252,7 @@ footer a{color:#dbeafe;font-weight:650}
   <p style="color:var(--mut);font-size:.86rem;line-height:1.65;margin-top:10px"><b>Matching presentation board:</b> furnished 2D plan (left) and 3D isometric view (right) of the <b>same layout</b> — same rooms, same positions. Technical sheets below match this same footprint 100%.</p>
   <div class="board" id="flagBoard" style="margin-top:14px"></div>
   <div class="flagbtns">
-   <span class="btn ghost" aria-label="Preview only">🔒 Preview Only — Full Set After Order</span>
+   <span class="btn ghost" aria-label="Preview only">🔒 Preview Only — Full Set After Order</span><span class="btn" id="flagPrice" aria-label="Flagship price">Flagship Set: ৳14,999</span>
    <a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/8801623334842?text=Assalamu%20alaikum%2C%20I%20want%20a%20complete%20house%20plan%20set%20like%20the%20Flagship%20Duplex%20sample">Order a Set Like This →</a>
   </div>
   <p style="color:var(--mut);font-size:.86rem;line-height:1.65;margin-top:12px"><b>Note:</b> Conceptual / preliminary sample. BOQ rates are preliminary BD assumptions for budgeting; final structural design must be verified for your actual site and soil by a licensed engineer before construction.</p>
@@ -326,7 +327,7 @@ footer a{color:#dbeafe;font-weight:650}
   <div class="steps">
    <div><b class="num">1</b><b>Choose Your Design</b><p>Choose your favourite plan from 66 unique designs and preview every set from A to Z.</p></div>
    <div><b class="num">2</b><b>Order on WhatsApp</b><p>Fill in the checkout form — your order goes straight to WhatsApp, with no hassle.</p></div>
-   <div><b class="num">3</b><b>Pay Securely</b><p>bKash / Nagad / Agrani Bank transfer — payment details are shared on WhatsApp at confirmation.</p></div>
+   <div><b class="num">3</b><b>Pay Securely</b><p id="stepPay">bKash / Nagad / Agrani Bank transfer — payment details are shared on WhatsApp at confirmation.</p></div>
    <div><b class="num">4</b><b>Get DWG + PDF</b><p>The full drawing set is delivered by email or WhatsApp, with 2 minor revisions completely free.</p></div>
   </div>
   <div class="cmp"><table>
@@ -345,14 +346,15 @@ footer a{color:#dbeafe;font-weight:650}
  <section class="sec" id="checkout">
   <p class="kick" style="color:var(--blue)">Checkout</p>
   <h2>Order Your Plan</h2>
-  <p class="sub">Fill the form and confirm on WhatsApp. Payment by <b>bKash / Nagad / Agrani Bank transfer</b> — payment number &amp; account details are shared on WhatsApp at order confirmation (for your safety, numbers are not published publicly).</p>
+  <p class="sub" id="coSub">Fill the form and confirm on WhatsApp. Payment by <b>bKash / Nagad / Agrani Bank transfer</b> — payment number &amp; account details are shared on WhatsApp at order confirmation (for your safety, numbers are not published publicly).</p>
   <div class="checkout">
    <form class="panel" id="orderForm">
     <label for="oName">Your name *</label><input id="oName" required placeholder="Full name">
-    <label for="oPhone">Phone / WhatsApp *</label><input id="oPhone" required placeholder="01XXXXXXXXX">
+    <label for="oPhone">Phone / WhatsApp *</label><input id="oPhone" required placeholder="+1 / 01XXXXXXXXX">
+    <label for="oCountry">Country *</label><input id="oCountry" required placeholder="Bangladesh / USA / …">
     <label for="oPlan">Selected plan *</label><select id="oPlan"></select>
-    <label class="addon"><input type="checkbox" id="add3d"><span><b>3D Elevation Design</b> — realistic front elevation render<br>+ ৳3,999</span></label>
-    <label class="addon"><input type="checkbox" id="addStruct"><span><b>Structural Detail Set</b> — detailed column, beam, slab &amp; footing drawings<br>+ ৳7,999</span></label>
+    <label class="addon"><input type="checkbox" id="add3d"><span><b>3D Elevation Design</b> — realistic front elevation render<br>+ <span class="curTxt" data-bdt="৳3,999" data-usd="$29">৳3,999</span></span></label>
+    <label class="addon"><input type="checkbox" id="addStruct"><span><b>Structural Detail Set</b> — detailed column, beam, slab &amp; footing drawings<br>+ <span class="curTxt" data-bdt="৳7,999" data-usd="$69">৳7,999</span></span></label>
     <label for="oNote">Plot details / note</label><textarea id="oNote" rows="3" placeholder="Plot size, road direction, district…"></textarea>
     <p class="total">Total: <span id="oTotal">৳0</span></p>
     <button class="btn" type="submit" style="width:100%">Confirm Order on WhatsApp →</button>
@@ -360,7 +362,7 @@ footer a{color:#dbeafe;font-weight:650}
    </form>
    <div class="panel pay">
     <h3>Payment &amp; Delivery</h3>
-    <ul>
+    <ul id="payList">
      <li><b>bKash</b> — number shared on WhatsApp at confirmation</li>
      <li><b>Nagad</b> — number shared on WhatsApp at confirmation</li>
      <li><b>Agrani Bank transfer</b> — account details shared on WhatsApp at confirmation</li>
@@ -378,8 +380,9 @@ footer a{color:#dbeafe;font-weight:650}
  <section class="sec faq">
   <p class="kick" style="color:var(--blue)">FAQ</p>
   <h2>Frequently Asked Questions</h2>
-  <details><summary>What do I get when I buy a house plan?</summary><p>Full drawing set in DWG + PDF: dimensioned 2D floor plans, column layout, footing layout, typical column &amp; footing details, door-window schedule and 3D preview. Add-ons: 3D elevation (+৳3,999) and structural detail set (+৳7,999).</p></details>
-  <details><summary>How do I pay?</summary><p>Confirm your order on WhatsApp (+880 1623-334842). Payment by bKash, Nagad or Agrani Bank transfer — payment details are shared on WhatsApp at confirmation. Files are delivered after payment confirmation.</p></details>
+  <details><summary>What do I get when I buy a house plan?</summary><p>Full drawing set in DWG + PDF: dimensioned 2D floor plans, column layout, footing layout, typical column &amp; footing details, door-window schedule and 3D preview. Add-ons: 3D elevation (+<span class="curTxt" data-bdt="৳3,999" data-usd="$29">৳3,999</span>) and structural detail set (+<span class="curTxt" data-bdt="৳7,999" data-usd="$69">৳7,999</span>).</p></details>
+  <details><summary>How do I pay?</summary><p>Confirm your order on WhatsApp (+880 1623-334842). In Bangladesh: bKash, Nagad or Agrani Bank transfer. International buyers: PayPal, Wise or bank transfer. Payment details are shared on WhatsApp at confirmation — no account numbers are published publicly. Files are delivered after payment confirmation.</p></details>
+  <details><summary>I am in the USA / outside Bangladesh. Can I buy?</summary><p>Yes — tap the <b>$ USD</b> button at the top to see prices in US dollars. Order on WhatsApp, pay by <b>PayPal, Wise or bank transfer</b> (details shared at confirmation), and the full DWG + PDF drawing set is delivered worldwide by email or WhatsApp, usually within 24 hours for ready sets. Custom designs for your plot are also available — send plot size and requirements on WhatsApp.</p></details>
   <details><summary>Can a plan be customised for my plot?</summary><p>Yes — send your plot size, road direction and requirements on WhatsApp. Two minor revisions are included; larger changes are quoted before work starts.</p></details>
   <details><summary>How fast is delivery?</summary><p>Ready sets are delivered within 24 hours after payment confirmation (estimate). Customised plans usually take 3–5 working days.</p></details>
   <details><summary>Can you create a custom design for my own plot?</summary><p>Yes — send your plot size, road direction, facing and room requirements on WhatsApp. Custom design price is quoted before work starts (contact for quote).</p></details>
@@ -398,6 +401,28 @@ footer a{color:#dbeafe;font-weight:650}
 const PLANS=[{"code": "ZD-001", "name": "Shapla — Modern 2 Bed Single Storey House Plan", "w": 30, "d": 45, "floors": 1, "beds": 2, "baths": 1, "area": 1350, "katha": 1.9, "price": 7999, "facing": "South", "road": 12, "seed": 3, "shape": "L"}, {"code": "ZD-002", "name": "Padma — Contemporary 3 Bed 2 Storey Building Plan", "w": 33, "d": 70, "floors": 2, "beds": 3, "baths": 2, "area": 2310, "katha": 3.2, "price": 11999, "facing": "East", "road": 16, "seed": 10, "shape": "rect"}, {"code": "ZD-003", "name": "Meghna — Traditional 4 Bed Single Storey House Plan", "w": 36, "d": 72, "floors": 1, "beds": 4, "baths": 3, "area": 2592, "katha": 3.6, "price": 10999, "facing": "North", "road": 20, "seed": 17, "shape": "T"}, {"code": "ZD-004", "name": "Jamuna — Minimal 3 Bed Duplex House Plan", "w": 38, "d": 60, "floors": 2, "beds": 3, "baths": 2, "area": 2280, "katha": 3.2, "price": 11999, "facing": "West", "road": 25, "seed": 24, "shape": "trapezoid"}, {"code": "ZD-005", "name": "Surma — Premium 4 Bed 3 Storey Building Plan", "w": 42, "d": 52, "floors": 3, "beds": 4, "baths": 3, "area": 2184, "katha": 3.0, "price": 13999, "facing": "South-East", "road": 30, "seed": 31, "shape": "stepped"}, {"code": "ZD-006", "name": "Karnaphuli — Budget Smart 3 Bed 2 Storey Building Plan", "w": 45, "d": 50, "floors": 2, "beds": 3, "baths": 2, "area": 2250, "katha": 3.1, "price": 11999, "facing": "South-West", "road": 12, "seed": 38, "shape": "triangle"}, {"code": "ZD-007", "name": "Brahmaputra — Urban 6 Bed 4 Storey Building Plan", "w": 50, "d": 75, "floors": 4, "beds": 6, "baths": 5, "area": 3750, "katha": 5.2, "price": 18999, "facing": "South", "road": 16, "seed": 45, "shape": "L"}, {"code": "ZD-008", "name": "Teesta — Village 6 Bed Single Storey House Plan", "w": 55, "d": 80, "floors": 1, "beds": 6, "baths": 5, "area": 4400, "katha": 6.1, "price": 14999, "facing": "East", "road": 20, "seed": 52, "shape": "curved"}, {"code": "ZD-009", "name": "Atrai — Corner Plot 3 Bed 2 Storey Building Plan", "w": 34, "d": 65, "floors": 2, "beds": 3, "baths": 2, "area": 2210, "katha": 3.1, "price": 11999, "facing": "North", "road": 25, "seed": 59, "shape": "chamfer"}, {"code": "ZD-010", "name": "Gorai — Duplex Style 5 Bed 5 Storey Building Plan", "w": 40, "d": 62, "floors": 5, "beds": 5, "baths": 4, "area": 2480, "katha": 3.4, "price": 17999, "facing": "West", "road": 30, "seed": 66, "shape": "irregular"}, {"code": "ZD-011", "name": "Madhumati — Classic 5 Bed 3 Storey Building Plan", "w": 44, "d": 55, "floors": 3, "beds": 5, "baths": 4, "area": 2420, "katha": 3.4, "price": 13999, "facing": "South-East", "road": 12, "seed": 73, "shape": "angled"}, {"code": "ZD-012", "name": "Kumar — Family 6 Bed 6 Storey Building Plan", "w": 48, "d": 82, "floors": 6, "beds": 6, "baths": 5, "area": 3936, "katha": 5.5, "price": 22999, "facing": "South-West", "road": 16, "seed": 80, "shape": "T"}, {"code": "ZD-013", "name": "Arial Khan — Modern 2 Bed Single Storey House Plan", "w": 32, "d": 45, "floors": 1, "beds": 2, "baths": 1, "area": 1440, "katha": 2.0, "price": 7999, "facing": "South", "road": 20, "seed": 87, "shape": "trapezoid"}, {"code": "ZD-014", "name": "Bhairab — Contemporary 4 Bed 2 Storey Building Plan", "w": 35, "d": 70, "floors": 2, "beds": 4, "baths": 3, "area": 2450, "katha": 3.4, "price": 11999, "facing": "East", "road": 25, "seed": 94, "shape": "chamfer"}, {"code": "ZD-015", "name": "Rupsha — Traditional 4 Bed Single Storey House Plan", "w": 38, "d": 72, "floors": 1, "beds": 4, "baths": 3, "area": 2736, "katha": 3.8, "price": 10999, "facing": "North", "road": 30, "seed": 101, "shape": "U"}, {"code": "ZD-016", "name": "Passur — Minimal 4 Bed Duplex House Plan", "w": 40, "d": 63, "floors": 2, "beds": 4, "baths": 3, "area": 2520, "katha": 3.5, "price": 12999, "facing": "West", "road": 12, "seed": 108, "shape": "stepped"}, {"code": "ZD-017", "name": "Sangu — Premium 5 Bed 3 Storey Building Plan", "w": 44, "d": 57, "floors": 3, "beds": 5, "baths": 4, "area": 2508, "katha": 3.5, "price": 13999, "facing": "South-East", "road": 16, "seed": 115, "shape": "rect"}, {"code": "ZD-018", "name": "Halda — Budget Smart 4 Bed 2 Storey Building Plan", "w": 47, "d": 53, "floors": 2, "beds": 4, "baths": 3, "area": 2491, "katha": 3.5, "price": 12999, "facing": "South-West", "road": 20, "seed": 122, "shape": "L"}, {"code": "ZD-019", "name": "Feni — Urban 6 Bed 4 Storey Building Plan", "w": 52, "d": 78, "floors": 4, "beds": 6, "baths": 5, "area": 4056, "katha": 5.6, "price": 19999, "facing": "South", "road": 25, "seed": 129, "shape": "curved"}, {"code": "ZD-020", "name": "Kushiyara — Village 6 Bed Single Storey House Plan", "w": 57, "d": 83, "floors": 1, "beds": 6, "baths": 5, "area": 4731, "katha": 6.6, "price": 15999, "facing": "East", "road": 30, "seed": 136, "shape": "irregular"}, {"code": "ZD-021", "name": "Manu — Corner Plot 4 Bed 2 Storey Building Plan", "w": 36, "d": 68, "floors": 2, "beds": 4, "baths": 3, "area": 2448, "katha": 3.4, "price": 11999, "facing": "North", "road": 12, "seed": 143, "shape": "narrow"}, {"code": "ZD-022", "name": "Khoai — Duplex Style 5 Bed 5 Storey Building Plan", "w": 42, "d": 65, "floors": 5, "beds": 5, "baths": 4, "area": 2730, "katha": 3.8, "price": 18999, "facing": "West", "road": 16, "seed": 150, "shape": "U"}, {"code": "ZD-023", "name": "Dhalai — Classic 5 Bed 3 Storey Building Plan", "w": 46, "d": 58, "floors": 3, "beds": 5, "baths": 4, "area": 2668, "katha": 3.7, "price": 14999, "facing": "South-East", "road": 20, "seed": 157, "shape": "angled"}, {"code": "ZD-024", "name": "Piyain — Family 6 Bed 6 Storey Building Plan", "w": 50, "d": 85, "floors": 6, "beds": 6, "baths": 5, "area": 4250, "katha": 5.9, "price": 23999, "facing": "South-West", "road": 25, "seed": 164, "shape": "T"}, {"code": "ZD-025", "name": "Jadukata — Modern 2 Bed Single Storey House Plan", "w": 34, "d": 48, "floors": 1, "beds": 2, "baths": 1, "area": 1632, "katha": 2.3, "price": 8999, "facing": "South", "road": 30, "seed": 171, "shape": "triangle"}, {"code": "ZD-026", "name": "Someshwari — Contemporary 4 Bed 2 Storey Building Plan", "w": 37, "d": 73, "floors": 2, "beds": 4, "baths": 3, "area": 2701, "katha": 3.8, "price": 12999, "facing": "East", "road": 12, "seed": 178, "shape": "trapezoid"}, {"code": "ZD-027", "name": "Old Brahmaputra — Traditional 4 Bed Single Storey House Plan", "w": 40, "d": 75, "floors": 1, "beds": 4, "baths": 3, "area": 3000, "katha": 4.2, "price": 11999, "facing": "North", "road": 16, "seed": 185, "shape": "U"}, {"code": "ZD-028", "name": "Dhaleshwari — Minimal 4 Bed Duplex House Plan", "w": 42, "d": 63, "floors": 2, "beds": 4, "baths": 3, "area": 2646, "katha": 3.7, "price": 12999, "facing": "West", "road": 20, "seed": 192, "shape": "chamfer"}, {"code": "ZD-029", "name": "Buriganga — Premium 5 Bed 3 Storey Building Plan", "w": 46, "d": 55, "floors": 3, "beds": 5, "baths": 4, "area": 2530, "katha": 3.5, "price": 13999, "facing": "South-East", "road": 25, "seed": 199, "shape": "stepped"}, {"code": "ZD-030", "name": "Turag — Budget Smart 4 Bed 2 Storey Building Plan", "w": 49, "d": 53, "floors": 2, "beds": 4, "baths": 3, "area": 2597, "katha": 3.6, "price": 12999, "facing": "South-West", "road": 30, "seed": 206, "shape": "rect"}, {"code": "ZD-031", "name": "Balu — Urban 6 Bed 4 Storey Building Plan", "w": 54, "d": 81, "floors": 4, "beds": 6, "baths": 5, "area": 4374, "katha": 6.1, "price": 19999, "facing": "South", "road": 12, "seed": 213, "shape": "L"}, {"code": "ZD-032", "name": "Shitalakshya — Village 6 Bed Single Storey House Plan", "w": 59, "d": 86, "floors": 1, "beds": 6, "baths": 5, "area": 5074, "katha": 7.0, "price": 15999, "facing": "East", "road": 16, "seed": 220, "shape": "curved"}, {"code": "ZD-033", "name": "Titas — Corner Plot 4 Bed 2 Storey Building Plan", "w": 38, "d": 71, "floors": 2, "beds": 4, "baths": 3, "area": 2698, "katha": 3.7, "price": 12999, "facing": "North", "road": 20, "seed": 227, "shape": "narrow"}, {"code": "ZD-034", "name": "Gomati — Duplex Style 5 Bed 5 Storey Building Plan", "w": 44, "d": 68, "floors": 5, "beds": 5, "baths": 4, "area": 2992, "katha": 4.2, "price": 18999, "facing": "West", "road": 25, "seed": 234, "shape": "irregular"}, {"code": "ZD-035", "name": "Muhuri — Classic 5 Bed 3 Storey Building Plan", "w": 48, "d": 61, "floors": 3, "beds": 5, "baths": 4, "area": 2928, "katha": 4.1, "price": 14999, "facing": "South-East", "road": 30, "seed": 241, "shape": "angled"}, {"code": "ZD-036", "name": "Naf — Family 6 Bed 6 Storey Building Plan", "w": 52, "d": 88, "floors": 6, "beds": 6, "baths": 5, "area": 4576, "katha": 6.4, "price": 23999, "facing": "South-West", "road": 12, "seed": 248, "shape": "T"}, {"code": "ZD-037", "name": "Matamuhuri — Modern 3 Bed Single Storey House Plan", "w": 36, "d": 51, "floors": 1, "beds": 3, "baths": 2, "area": 1836, "katha": 2.5, "price": 8999, "facing": "South", "road": 16, "seed": 255, "shape": "triangle"}, {"code": "ZD-038", "name": "Bakkhali — Contemporary 4 Bed 2 Storey Building Plan", "w": 39, "d": 76, "floors": 2, "beds": 4, "baths": 3, "area": 2964, "katha": 4.1, "price": 13999, "facing": "East", "road": 20, "seed": 262, "shape": "U"}, {"code": "ZD-039", "name": "Ichamati — Traditional 5 Bed Single Storey House Plan", "w": 42, "d": 78, "floors": 1, "beds": 5, "baths": 4, "area": 3276, "katha": 4.5, "price": 12999, "facing": "North", "road": 25, "seed": 269, "shape": "trapezoid"}, {"code": "ZD-040", "name": "Betna — Minimal 4 Bed Duplex House Plan", "w": 44, "d": 66, "floors": 2, "beds": 4, "baths": 3, "area": 2904, "katha": 4.0, "price": 12999, "facing": "West", "road": 30, "seed": 276, "shape": "chamfer"}, {"code": "ZD-041", "name": "Kapotaksha — Premium 5 Bed 3 Storey Building Plan", "w": 48, "d": 58, "floors": 3, "beds": 5, "baths": 4, "area": 2784, "katha": 3.9, "price": 14999, "facing": "South-East", "road": 12, "seed": 283, "shape": "stepped"}, {"code": "ZD-042", "name": "Chitra — Budget Smart 4 Bed 2 Storey Building Plan", "w": 51, "d": 56, "floors": 2, "beds": 4, "baths": 3, "area": 2856, "katha": 4.0, "price": 12999, "facing": "South-West", "road": 16, "seed": 290, "shape": "rect"}, {"code": "ZD-043", "name": "Nabaganga — Urban 6 Bed 4 Storey Building Plan", "w": 56, "d": 81, "floors": 4, "beds": 6, "baths": 5, "area": 4536, "katha": 6.3, "price": 20999, "facing": "South", "road": 20, "seed": 297, "shape": "L"}, {"code": "ZD-044", "name": "Bhairabi — Village 6 Bed Single Storey House Plan", "w": 61, "d": 86, "floors": 1, "beds": 6, "baths": 5, "area": 5246, "katha": 7.3, "price": 16999, "facing": "East", "road": 25, "seed": 304, "shape": "curved"}, {"code": "ZD-045", "name": "Swarupkathi — Corner Plot 4 Bed 2 Storey Building Plan", "w": 40, "d": 71, "floors": 2, "beds": 4, "baths": 3, "area": 2840, "katha": 3.9, "price": 12999, "facing": "North", "road": 30, "seed": 311, "shape": "irregular"}, {"code": "ZD-046", "name": "Kirtankhola — Duplex Style 6 Bed 5 Storey Building Plan", "w": 46, "d": 71, "floors": 5, "beds": 6, "baths": 5, "area": 3266, "katha": 4.5, "price": 19999, "facing": "West", "road": 12, "seed": 318, "shape": "angled"}, {"code": "ZD-047", "name": "Payra — Classic 6 Bed 3 Storey Building Plan", "w": 50, "d": 64, "floors": 3, "beds": 6, "baths": 5, "area": 3200, "katha": 4.4, "price": 15999, "facing": "South-East", "road": 16, "seed": 325, "shape": "T"}, {"code": "ZD-048", "name": "Bishkhali — Family 6 Bed 6 Storey Building Plan", "w": 54, "d": 91, "floors": 6, "beds": 6, "baths": 5, "area": 4914, "katha": 6.8, "price": 24999, "facing": "South-West", "road": 20, "seed": 332, "shape": "U"}, {"code": "ZD-049", "name": "Tentulia — Modern 3 Bed Single Storey House Plan", "w": 38, "d": 54, "floors": 1, "beds": 3, "baths": 2, "area": 2052, "katha": 2.9, "price": 9999, "facing": "South", "road": 25, "seed": 339, "shape": "trapezoid"}, {"code": "ZD-050", "name": "Shahbazpur — Contemporary 5 Bed 2 Storey Building Plan", "w": 41, "d": 79, "floors": 2, "beds": 5, "baths": 4, "area": 3239, "katha": 4.5, "price": 13999, "facing": "East", "road": 30, "seed": 346, "shape": "chamfer"}, {"code": "ZD-051", "name": "Hatiya — Traditional 5 Bed Single Storey House Plan", "w": 44, "d": 81, "floors": 1, "beds": 5, "baths": 4, "area": 3564, "katha": 5.0, "price": 12999, "facing": "North", "road": 12, "seed": 353, "shape": "stepped"}, {"code": "ZD-052", "name": "Sandwip — Minimal 5 Bed Duplex House Plan", "w": 46, "d": 69, "floors": 2, "beds": 5, "baths": 4, "area": 3174, "katha": 4.4, "price": 13999, "facing": "West", "road": 16, "seed": 360, "shape": "rect"}, {"code": "ZD-053", "name": "Kutubdia — Premium 5 Bed 3 Storey Building Plan", "w": 50, "d": 61, "floors": 3, "beds": 5, "baths": 4, "area": 3050, "katha": 4.2, "price": 15999, "facing": "South-East", "road": 20, "seed": 367, "shape": "L"}, {"code": "ZD-054", "name": "Moheshkhali — Budget Smart 5 Bed 2 Storey Building Plan", "w": 53, "d": 59, "floors": 2, "beds": 5, "baths": 4, "area": 3127, "katha": 4.3, "price": 13999, "facing": "South-West", "road": 25, "seed": 374, "shape": "irregular"}, {"code": "ZD-055", "name": "Saint Martin — Urban 6 Bed 4 Storey Building Plan", "w": 58, "d": 84, "floors": 4, "beds": 6, "baths": 5, "area": 4872, "katha": 6.8, "price": 20999, "facing": "South", "road": 30, "seed": 381, "shape": "trapezoid"}, {"code": "ZD-056", "name": "Sajek — Village 6 Bed Single Storey House Plan", "w": 63, "d": 89, "floors": 1, "beds": 6, "baths": 5, "area": 5607, "katha": 7.8, "price": 17999, "facing": "East", "road": 12, "seed": 388, "shape": "rect"}, {"code": "ZD-057", "name": "Nilgiri — Corner Plot 5 Bed 2 Storey Building Plan", "w": 42, "d": 74, "floors": 2, "beds": 5, "baths": 4, "area": 3108, "katha": 4.3, "price": 13999, "facing": "North", "road": 16, "seed": 395, "shape": "L"}, {"code": "ZD-058", "name": "Keokradong — Duplex Style 6 Bed 5 Storey Building Plan", "w": 48, "d": 71, "floors": 5, "beds": 6, "baths": 5, "area": 3408, "katha": 4.7, "price": 19999, "facing": "West", "road": 20, "seed": 402, "shape": "rect"}, {"code": "ZD-059", "name": "Ratargul — Classic 6 Bed 3 Storey Building Plan", "w": 52, "d": 64, "floors": 3, "beds": 6, "baths": 5, "area": 3328, "katha": 4.6, "price": 15999, "facing": "South-East", "road": 25, "seed": 409, "shape": "L"}, {"code": "ZD-060", "name": "Jaflong — Family 6 Bed 6 Storey Building Plan", "w": 56, "d": 91, "floors": 6, "beds": 6, "baths": 5, "area": 5096, "katha": 7.1, "price": 24999, "facing": "South-West", "road": 30, "seed": 416, "shape": "L"}, {"code": "ZD-061", "name": "Nikli — Triangular Corner Plot 2 Bed 2 Storey House Plan", "w": 44, "d": 58, "floors": 2, "beds": 2, "baths": 2, "area": 1276, "katha": 1.8, "price": 11999, "facing": "South-East", "road": 20, "seed": 423, "shape": "triangle"}, {"code": "ZD-062", "name": "Astagram — Curved Arc Front 3 Bed Duplex House Plan", "w": 40, "d": 55, "floors": 2, "beds": 3, "baths": 2, "area": 2050, "katha": 2.8, "price": 13999, "facing": "South", "road": 25, "seed": 430, "shape": "curved"}, {"code": "ZD-063", "name": "Mithamain — Irregular Polygon 3 Bed 3 Storey Building Plan", "w": 46, "d": 62, "floors": 3, "beds": 3, "baths": 3, "area": 2650, "katha": 3.7, "price": 14999, "facing": "East", "road": 20, "seed": 437, "shape": "irregular"}, {"code": "ZD-064", "name": "Itna — Angled Road-Facing Corner 3 Bed 2 Storey Plan", "w": 42, "d": 60, "floors": 2, "beds": 3, "baths": 2, "area": 2430, "katha": 3.4, "price": 12999, "facing": "South-West", "road": 30, "seed": 444, "shape": "angled"}, {"code": "ZD-065", "name": "Khaliajuri — Narrow Elongated 3 Bed 3 Storey House Plan", "w": 24, "d": 82, "floors": 3, "beds": 3, "baths": 2, "area": 1968, "katha": 2.7, "price": 12999, "facing": "North", "road": 12, "seed": 451, "shape": "narrow"}, {"code": "ZD-066", "name": "Baniachong — Square Compact 3 Bed Single Storey House Plan", "w": 42, "d": 42, "floors": 1, "beds": 3, "baths": 2, "area": 1764, "katha": 2.4, "price": 9999, "facing": "West", "road": 16, "seed": 458, "shape": "square"}];
 const $=s=>document.querySelector(s);
 const fmt=n=>'৳'+n.toLocaleString('en-IN');
+/* currency: BDT default Bangladesh, USD international */
+let CUR='BDT';
+try{const saved=localStorage.getItem('zobaerio-cur');const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');const lang=(navigator.language||'').toLowerCase();
+CUR=saved||((tz==='Asia/Dhaka'||lang.startsWith('bn'))?'BDT':'USD');}catch(e){}
+const usd=n=>Math.max(9,Math.round(n/1200)*10-1);
+const fmtP=n=>CUR==='USD'?'$'+usd(n).toLocaleString('en-US'):fmt(n);
+const fmtAmt=a=>CUR==='USD'?'$'+a.toLocaleString('en-US'):fmt(a);
+const conv=n=>CUR==='USD'?usd(n):n;
+function setCur(c){CUR=c;try{localStorage.setItem('zobaerio-cur',c)}catch(e){}applyCur();}
+function applyCur(){
+ document.querySelectorAll('[data-cur]').forEach(b=>{b.classList.toggle('on',b.dataset.cur===CUR);b.setAttribute('aria-pressed',b.dataset.cur===CUR)});
+ document.querySelectorAll('.curTxt').forEach(e=>{e.textContent=CUR==='USD'?e.dataset.usd:e.dataset.bdt});
+ const fp=$('#flagPrice');if(fp)fp.textContent='Flagship Set: '+fmtP(14999);
+ const sp=$('#stepPay');if(sp)sp.textContent=CUR==='USD'?'PayPal / Wise / bank transfer — payment details are shared on WhatsApp at confirmation.':'bKash / Nagad / Agrani Bank transfer — payment details are shared on WhatsApp at confirmation.';
+ const cs=$('#coSub');if(cs)cs.innerHTML=CUR==='USD'?'Fill the form and confirm on WhatsApp. International payment by <b>PayPal / Wise / bank transfer</b> — payment details are shared on WhatsApp at order confirmation (for your safety, account details are not published publicly). Delivery worldwide by email / WhatsApp.':'Fill the form and confirm on WhatsApp. Payment by <b>bKash / Nagad / Agrani Bank transfer</b> — payment number &amp; account details are shared on WhatsApp at order confirmation (for your safety, numbers are not published publicly).';
+ const pl=$('#payList');if(pl){const tail=pl.innerHTML.split('<li>Delivery:')[1];pl.innerHTML=(CUR==='USD'?'<li><b>PayPal</b> — payment details shared on WhatsApp at confirmation</li><li><b>Wise</b> — payment details shared on WhatsApp at confirmation</li><li><b>Bank transfer</b> — account details shared on WhatsApp at confirmation</li>':'<li><b>bKash</b> — number shared on WhatsApp at confirmation</li><li><b>Nagad</b> — number shared on WhatsApp at confirmation</li><li><b>Agrani Bank transfer</b> — account details shared on WhatsApp at confirmation</li>')+'<li>Delivery:'+tail;}
+ if(typeof render==='function')render();
+ if(typeof buildPlanOptions==='function')buildPlanOptions();
+ if(typeof calcTotal==='function')calcTotal();
+ if(typeof GEN_OPTS!=='undefined'&&GEN_OPTS.length&&typeof genGenerate==='function')genGenerate({preventDefault(){}},true);
+ if(window.__openCode&&$('#modal').classList.contains('open')&&typeof openPlan==='function')openPlan(window.__openCode);
+}
 function rnd(seed){let s=seed;return()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648}}
 
 /* ===== Realistic presentation drawing engine (seeded per plan) ===== */
@@ -1843,10 +1868,10 @@ function presentationStage(p){
 function planStage(p){return planSVG(p,true)+`<div style="margin-top:12px">${furnishedSVG(p)}</div><p class="stagecap"><b>Furnished view of this exact plan.</b> Same ${shapeLabel(p).toLowerCase()} layout, same rooms, walls, doors and windows as the AutoCAD 2D drawing above — shown furnished so you can feel the space. Column, footing, beam, slab and BOQ in the other tabs are all generated from this same footprint.</p>`}
 function isoStage(p){return `<img draggable="false" class="stageimg" src="${extFor(p)}" alt="${extAlt(p)}" loading="lazy"><p class="stagecap"><b>3D concept visualization</b> — final elevation matches your selected design/plot. This ${p.floors}-storey ${shapeLabel(p).toLowerCase()} concept shows the style; order the 3D Elevation add-on for a render of your exact house.</p>`}
 function cardHTML(p){
- return `<article class="card" data-code="${p.code}" tabindex="0" role="button" aria-label="${p.name}, ${fmt(p.price)} — view details">
+ return `<article class="card" data-code="${p.code}" tabindex="0" role="button" aria-label="${p.name}, ${fmtP(p.price)} — view details">
   <div class="thumb photo"><img draggable="false" src="${BOARDS[p.code]||planVizFor(p)}" alt="${BOARDS[p.code]?p.code+' presentation board preview':extAlt(p)}" loading="lazy" style="object-position:${BOARDS[p.code]?'50% 18%':['30% 50%','50% 50%','70% 50%'][p.seed%3]}">${BOARDS[p.code]?'<span class="vizchip">2D + 3D Board</span>':`<img class="miniplan" draggable="false" src="${extFor(p)}" alt="" loading="lazy"><span class="vizchip viztop">2D + 3D</span>`}<span class="shapechip">${shapeLabel(p).replace(/ (Plot|Building)$/,'')}</span></div>
   <div class="cbody"><h3>${p.name}</h3>
-  <div class="prow"><span class="price">${fmt(p.price)}</span><button type="button" class="sharebtn shareicon" aria-label="Share ${p.name}" onclick="event.stopPropagation();shareDesign('${p.code}')" onkeydown="event.stopPropagation()">↗</button></div></div></article>`;
+  <div class="prow"><span class="price">${fmtP(p.price)}</span><button type="button" class="sharebtn shareicon" aria-label="Share ${p.name}" onclick="event.stopPropagation();shareDesign('${p.code}')" onkeydown="event.stopPropagation()">↗</button></div></div></article>`;
 }
 function render(){
  const q=$('#q').value.toLowerCase(),fl=$('#fFloor').value,bd=$('#fBed').value,so=$('#fSort').value,sh=$('#fShape').value;
@@ -1865,7 +1890,7 @@ function render(){
 ['q','fFloor','fBed','fSort','fShape'].forEach(id=>$('#'+id).addEventListener('input',render));
 
 let current=null;
-function openPlan(code){
+function openPlan(code){window.__openCode=code;
  const p=PLANS.find(x=>x.code===code);if(!p)return;current=p;
  history.replaceState(null,'','#'+code.toLowerCase());
  const tabs=[['board','Presentation'],['plan','2D Floor Plan'],['col','Column Layout'],['foot','Footing Layout'],['beam','Beam Layout'],['slab','Slab Reinforcement'],['coldet','Column Detail'],['beamdet','Beam Detail'],['footdet','Footing Detail'],['stair','Staircase'],['front','Front Elevation'],['side','Side Elevation'],['section','Building Section'],['iso','3D View'],['boq','BOQ & Schedule']];
@@ -1887,10 +1912,10 @@ function openPlan(code){
     <li>Door–window schedule</li><li>Photoreal 3D visualization</li>
     <li>Editable DWG + print-ready PDF</li><li>2 minor revisions included</li></ul></div>
    <div><h3>Price</h3>
-    <p class="total" style="margin:8px 0">${fmt(p.price)}</p>
-    <p style="color:var(--mut);line-height:1.65;font-size:.92rem">Full drawing set (DWG + PDF)<br>Add 3D elevation: +৳3,999<br>Add structural detail set: +৳7,999</p>
+    <p class="total" style="margin:8px 0">${fmtP(p.price)}</p>
+    <p style="color:var(--mut);line-height:1.65;font-size:.92rem">Full drawing set (DWG + PDF)<br>Add 3D elevation: +${fmtP(3999)}<br>Add structural detail set: +${fmtP(7999)}</p>
     <button class="btn" style="width:100%;margin-top:14px" onclick="buyPlan('${p.code}')">Buy This Plan →</button>
-    <a class="btn ghost" style="width:100%;margin-top:9px" target="_blank" rel="noopener" href="https://wa.me/8801623334842?text=${encodeURIComponent('Assalamu alaikum, I want details about house plan '+p.code+' ('+p.name+') — '+fmt(p.price))}">Ask on WhatsApp</a>
+    <a class="btn ghost" style="width:100%;margin-top:9px" target="_blank" rel="noopener" href="https://wa.me/8801623334842?text=${encodeURIComponent('Assalamu alaikum, I want details about house plan '+p.code+' ('+p.name+') — '+fmtP(p.price))}">Ask on WhatsApp</a>
    </div>
   </div>
   <p class="note" style="margin-top:16px"><b>🔒 Preview only</b> — watermarked preview; full DWG + PDF set is delivered after order. <b>Note:</b> Sample/concept design with typical (indicative) column &amp; footing layouts. Final structural design must be verified for your actual site and soil by a licensed engineer before construction.</p>`;
@@ -1907,11 +1932,12 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closePlan()});
 function buyPlan(code){closePlan();$('#oPlan').value=code;calcTotal();document.getElementById('checkout').scrollIntoView({behavior:'smooth'})}
 
 // checkout
-$('#oPlan').innerHTML=PLANS.map(p=>`<option value="${p.code}">${p.code} — ${p.name} (${fmt(p.price)})</option>`).join('');
+function buildPlanOptions(){const v=$('#oPlan').value;$('#oPlan').innerHTML=PLANS.map(p=>`<option value="${p.code}">${p.code} — ${p.name} (${fmtP(p.price)})</option>`).join('');if(v)$('#oPlan').value=v;}
+buildPlanOptions();
 function calcTotal(){
  const p=PLANS.find(x=>x.code===$('#oPlan').value)||PLANS[0];
- const total=p.price+($('#add3d').checked?3999:0)+($('#addStruct').checked?7999:0);
- $('#oTotal').textContent=fmt(total);return{p,total};
+ const total=conv(p.price)+($('#add3d').checked?conv(3999):0)+($('#addStruct').checked?conv(7999):0);
+ $('#oTotal').textContent=fmtAmt(total);return{p,total};
 }
 ['oPlan','add3d','addStruct'].forEach(id=>$('#'+id).addEventListener('change',calcTotal));
 $('#orderForm').addEventListener('submit',e=>{
@@ -1919,13 +1945,13 @@ $('#orderForm').addEventListener('submit',e=>{
  const lines=['Assalamu alaikum, I want to order a house plan drawing set.','',
  'Plan: '+p.code+' — '+p.name,
  'Plot: '+p.w+"' x "+p.d+"' ("+p.katha+' katha), '+p.floors+' storey, '+p.beds+' bed '+p.baths+' bath',
- 'Set price: '+fmt(p.price),
- $('#add3d').checked?'Add-on: 3D Elevation Design +৳3,999':null,
- $('#addStruct').checked?'Add-on: Structural Detail Set +৳7,999':null,
- 'Total: '+fmt(total),'',
- 'Name: '+$('#oName').value,'Phone: '+$('#oPhone').value,
+ 'Set price: '+fmtP(p.price)+' ('+CUR+')',
+ $('#add3d').checked?'Add-on: 3D Elevation Design +'+fmtP(3999):null,
+ $('#addStruct').checked?'Add-on: Structural Detail Set +'+fmtP(7999):null,
+ 'Total: '+fmtAmt(total)+' '+CUR,'',
+ 'Name: '+$('#oName').value,'Phone: '+$('#oPhone').value,'Country: '+$('#oCountry').value,'Currency: '+CUR,
  $('#oNote').value?'Note: '+$('#oNote').value:null,'',
- 'Please share bKash / Nagad / Agrani Bank payment details for confirmation.'].filter(Boolean);
+ CUR==='USD'?'Please share PayPal / Wise / bank transfer payment details for confirmation.':'Please share bKash / Nagad / Agrani Bank payment details for confirmation.'].filter(Boolean);
  open('https://wa.me/8801623334842?text='+encodeURIComponent(lines.join('\n')),'_blank');
 });
 $('#flagBoard').innerHTML=flagshipBoardSVG();
@@ -1964,7 +1990,7 @@ function genPrice(shape,floors,beds){
  const complex={triangle:2500,curved:3000,irregular:2500,angled:2000,L:1500,T:1500,U:2000,trapezoid:1500}[shape]||0;
  return Math.round((7999+(floors-1)*2000+(beds-2)*1000+complex)/1000)*1000-1;
 }
-function genGenerate(ev){
+function genGenerate(ev,keepScroll){
  ev.preventDefault();
  const W=+$('#gW').value,D=+$('#gD').value,front=+$('#gFront').value,rear=+$('#gRear').value;
  const beds=+$('#gBeds').value,baths=+$('#gBaths').value,floors=+$('#gFloors').value;
@@ -1989,20 +2015,20 @@ function genGenerate(ev){
   const L=dgLayout(p);
   const rooms=L.rooms.filter(r=>['bed','living','drawing','dining','kitchen','bath','stair'].includes(r.type))
    .map(r=>r.name).join(' · ');
-  const msg=encodeURIComponent(`Assalamu alaikum, I generated a design on your AutoCAD page and want this customised.\n${p.name}\nPlot: ${shapeDims(p)} (${SHAPE_LABEL[p.shape]}), road on ${road} side, ${floors} storey, ${beds} bed ${baths} bath\nEstimated design price: ${fmt(p.price)} (estimate)\nPlease confirm final price and process.`);
+  const msg=encodeURIComponent(`Assalamu alaikum, I generated a design on your AutoCAD page and want this customised.\n${p.name}\nPlot: ${shapeDims(p)} (${SHAPE_LABEL[p.shape]}), road on ${road} side, ${floors} storey, ${beds} bed ${baths} bath\nEstimated design price: ${fmtP(p.price)} (estimate)\nPlease confirm final price and process.`);
   return `<article class="genOpt${i===1?' sel':''}" data-i="${i}">
    <h3>${p.name}</h3>
    <div class="stage">${planSVG(p,true)}</div>
    <p class="meta"><b style="color:var(--blue)">${SHAPE_LABEL[p.shape]}</b> · ${shapeDims(p)} plot<br>
    Building footprint ≈ ${Math.round(L.area).toLocaleString()} sqft/floor · ${floors} storey · entrance from ${road} road side<br>${rooms}</p>
-   <p class="price">${fmt(p.price)}<small>Estimated design price — final quote on WhatsApp</small></p>
+   <p class="price">${fmtP(p.price)}<small>Estimated design price — final quote on WhatsApp</small></p>
    <div class="genBtns">
     <button type="button" class="btn ghost" onclick="genSelect(${i})">3D Furnished View</button>
     <button type="button" class="btn ghost" onclick="genShare(${i})">↗ Share</button>
     <a class="btn" target="_blank" rel="noopener" href="https://wa.me/8801623334842?text=${msg}">Order on WhatsApp →</a>
    </div></article>`;}).join('');
  genSelect(1);
- $('#genOpts').scrollIntoView({behavior:'smooth',block:'start'});
+ if(!keepScroll)$('#genOpts').scrollIntoView({behavior:'smooth',block:'start'});
 }
 window.genSelect=function(i){
  const p=GEN_OPTS[i];if(!p)return;
@@ -2043,7 +2069,7 @@ if(location.hash){const c=location.hash.slice(1).toUpperCase();if(PLANS.some(p=>
 <script>
 (function(){
 const BASE='https://zobaer-io.vercel.app/autocad-design/';
-function shareData(p){return{title:p.code+' — '+p.name,text:'🏠 '+p.name+' ('+p.code+')\n'+shapeDims(p)+' plot · '+shapeLabel(p)+' · '+p.floors+' storey · '+p.beds+' bed '+p.baths+' bath\nFull AutoCAD drawing set (DWG + PDF): '+fmt(p.price)+'\n2D plan, column, footing, beam, slab, BOQ — A-to-Z preview:',url:BASE+'#'+p.code.toLowerCase()};}
+function shareData(p){return{title:p.code+' — '+p.name,text:'🏠 '+p.name+' ('+p.code+')\n'+shapeDims(p)+' plot · '+shapeLabel(p)+' · '+p.floors+' storey · '+p.beds+' bed '+p.baths+' bath\nFull AutoCAD drawing set (DWG + PDF): '+fmtP(p.price)+'\n2D plan, column, footing, beam, slab, BOQ — A-to-Z preview:',url:BASE+'#'+p.code.toLowerCase()};}
 function toast(m){const t=document.createElement('div');t.className='sharetoast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2400);}
 function menu(d){
  const u=encodeURIComponent(d.url),t=encodeURIComponent(d.text+' '+d.url);
@@ -2063,7 +2089,7 @@ window.shareDesign=async function(code){
  menu(d);
 };
 window.shareFlagship=async function(){
- const d={title:'Modern Tropical Duplex — AutoCAD Design by Zobaerio',text:'🏠 Modern Tropical Duplex (Flagship)\n36\'×48\' plot · 2 storey duplex · 4 bed 3 bath\nFull AutoCAD drawing set (DWG + PDF): '+fmt(FLAGSHIP.price)+'\n2D + 3D matching presentation board, column, footing, beam, slab, BOQ:',url:BASE};
+ const d={title:'Modern Tropical Duplex — AutoCAD Design by Zobaerio',text:'🏠 Modern Tropical Duplex (Flagship)\n36\'×48\' plot · 2 storey duplex · 4 bed 3 bath\nFull AutoCAD drawing set (DWG + PDF): '+fmtP(FLAGSHIP.price)+'\n2D + 3D matching presentation board, column, footing, beam, slab, BOQ:',url:BASE};
  if(navigator.share){try{await navigator.share(d);return;}catch(e){if(e&&e.name==='AbortError')return;}}
  menu(d);
 };
@@ -2091,6 +2117,7 @@ function addButtons(){
 new MutationObserver(()=>addButtons()).observe(document.body,{childList:true,subtree:true});
 addButtons();
 })();
+applyCur();
 </script>
 
 </body>
