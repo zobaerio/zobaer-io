@@ -770,6 +770,78 @@ section[id]{scroll-margin-top:96px}
 }
 @media(prefers-reduced-motion:reduce){.hero-panel{animation:none}}
 </style>
+
+<style>
+/* sides1 2026-12-27: hero text both sides of photo + short package cards */
+.hero-stage{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;width:min(1180px,100vw);margin:0 auto;padding:0 18px;position:relative;z-index:5}
+.hero-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.hero-side.left{align-items:flex-end;text-align:right}
+.hero-side.right{align-items:flex-start;text-align:left}
+.hs-card{background:rgba(6,14,30,.58);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.24);border-radius:16px;padding:12px 14px;color:#eaf1fb;box-shadow:0 16px 40px rgba(3,10,25,.42);max-width:320px}
+.hero-side.left .hs-card{animation:slideL .85s cubic-bezier(.22,.85,.28,1) both,floatY 5s ease-in-out 1.2s infinite}
+.hero-side.right .hs-card{animation:slideR .85s cubic-bezier(.22,.85,.28,1) both,floatY 5.6s ease-in-out 1.4s infinite}
+.hero-side .hs-card:nth-child(2){animation-delay:.18s,1.7s}
+.hero-side .hs-card:nth-child(3){animation-delay:.36s,2.1s}
+@keyframes slideL{from{opacity:0;transform:translateX(-46px)}to{opacity:1;transform:none}}
+@keyframes slideR{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
+@keyframes floatY{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.hs-role{font-weight:900;font-size:1.02rem;line-height:1.35;color:#fff}
+.hs-role .hv-grad{background:linear-gradient(100deg,#93c5fd,#fff 45%,#fbbf24 80%,#93c5fd);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:roleShine 3.4s ease-in-out infinite}
+.hs-build{font-size:.9rem;line-height:1.5;font-weight:650}
+.hs-proof{display:flex;align-items:center;gap:7px;text-decoration:none;font-weight:800;font-size:.92rem;color:#eaf1fb}
+.hs-proof b{color:#fbbf24;font-size:1.12rem}
+a.hs-card{transition:background .25s}
+a.hs-card:hover{background:rgba(37,99,235,.55)}
+.hero-stage .hero-fig{margin:0 auto;height:min(52svh,540px)}
+.hero-below{display:flex;justify-content:center;align-items:center;gap:14px;margin:14px auto 20px;position:relative;z-index:6;animation:heroPop .9s cubic-bezier(.22,.85,.28,1) .8s both}
+.hero-panel{display:none!important}
+@media(max-width:900px){
+ .hero-stage{gap:8px;padding:0 10px}
+ .hs-card{padding:9px 10px;border-radius:13px}
+ .hs-role{font-size:.86rem}.hs-build{font-size:.78rem}.hs-proof{font-size:.8rem}.hs-proof b{font-size:.98rem}
+ .hero-stage .hero-fig{height:44svh}
+}
+@media(max-width:640px){
+ .hero-inner{padding-top:13.5svh}
+ .hero-stage{gap:6px;padding:0 7px}
+ .hero-side{gap:7px}
+ .hs-card{padding:7px 8px;border-radius:11px}
+ .hs-role{font-size:.7rem;line-height:1.32}
+ .hs-build{font-size:.66rem;line-height:1.42}
+ .hs-proof{font-size:.66rem;gap:4px;line-height:1.3}
+ .hs-proof b{font-size:.82rem}
+ .hero-stage .hero-fig{height:36svh}
+ .hero-below{margin:10px auto 16px}
+ .hero-below .btn{padding:11px 20px;font-size:.86rem}
+}
+@media(max-width:340px){
+ .hero-stage{gap:4px;padding:0 5px}
+ .hs-card{padding:6px 6px}
+ .hs-role{font-size:.62rem}.hs-build{font-size:.6rem}.hs-proof{font-size:.6rem}.hs-proof b{font-size:.74rem}
+ .hero-stage .hero-fig{height:32svh}
+}
+/* packages: short cards, small inner text, 3/row everywhere */
+.pkg{padding:20px 18px 16px;border-radius:18px}
+.pkg h3{font-size:1.02rem;line-height:1.3}
+.pkg>p:not(.price){font-size:.8rem;line-height:1.45;margin-top:5px}
+.pkg .price{font-size:.95rem;margin:9px 0 2px}
+.pkg ul{margin:7px 0 13px}
+.pkg li{font-size:.8rem;line-height:1.4;padding:3.5px 0 3.5px 20px}
+.pkg .pbtn{padding:9px 10px;min-height:38px;font-size:.8rem;border-radius:11px;text-align:center;margin-top:auto}
+@media(max-width:640px){
+ .pkg-grid{gap:7px}
+ .pkg{padding:13px 8px 10px;border-radius:14px}
+ .pkg h3{font-size:.76rem;line-height:1.28}
+ .pkg>p:not(.price){display:none}
+ .pkg .price{font-size:.7rem;margin:6px 0 1px}
+ .pkg ul{margin:5px 0 9px}
+ .pkg li{font-size:.63rem;line-height:1.35;padding:2.5px 0 2.5px 13px}
+ .pkg .pbtn{padding:7px 3px;min-height:31px;font-size:.64rem;border-radius:9px}
+ .pop-tag{font-size:.46rem;padding:3.5px 6px;top:-8px}
+}
+@media(max-width:340px){.pkg h3{font-size:.7rem}.pkg li{font-size:.59rem}.pkg .price{font-size:.65rem}.pkg .pbtn{font-size:.6rem}}
+@media(prefers-reduced-motion:reduce){.hero-side .hs-card,.hero-below,.hs-role .hv-grad{animation:none}}
+</style>
 </head>
 <body>
 <nav class="nav" id="mainNav" aria-label="Main">
@@ -789,22 +861,25 @@ section[id]{scroll-margin-top:96px}
   <div class="hero-inner">
     <p class="hero-kick letters" id="heroName" aria-label="MD Zobaer Hasan · Zobaerio Technologies"><span class="sr-only">MD Zobaer Hasan · Zobaerio Technologies</span><span aria-hidden="true"><span class="ltr" style="--i:0" aria-hidden="true">M</span><span class="ltr" style="--i:1" aria-hidden="true">D</span><span class="ltr sp" aria-hidden="true">&nbsp;</span><span class="ltr" style="--i:2" aria-hidden="true">Z</span><span class="ltr" style="--i:3" aria-hidden="true">o</span><span class="ltr" style="--i:4" aria-hidden="true">b</span><span class="ltr" style="--i:5" aria-hidden="true">a</span><span class="ltr" style="--i:6" aria-hidden="true">e</span><span class="ltr" style="--i:7" aria-hidden="true">r</span><span class="ltr sp" aria-hidden="true">&nbsp;</span><span class="ltr" style="--i:8" aria-hidden="true">H</span><span class="ltr" style="--i:9" aria-hidden="true">a</span><span class="ltr" style="--i:10" aria-hidden="true">s</span><span class="ltr" style="--i:11" aria-hidden="true">a</span><span class="ltr" style="--i:12" aria-hidden="true">n</span><span class="kick-rest"> · Zobaerio Technologies</span></span></p>
     <h1 id="heroTitle"><span class="sr-only">MD Zobaer Hasan (Zobaerio) — Civil Engineer &amp; All-Stack Engineer Portfolio, Zobaerio Technologies, Bangladesh. </span>Welcome to my<br>Portfolio</h1>
-    <img class="hero-fig" id="heroFig" fetchpriority="high" decoding="async" src="assets/hero-cut.svg" alt="MD Zobaer Hasan (Zobaerio), civil engineer and all-stack engineer from Satkhira, Bangladesh, standing in a black shirt" width="534" height="1094">
+    <div class="hero-stage">
+      <div class="hero-side left">
+        <div class="hs-card hs-role"><span class="hv-grad">All-Stack Engineer</span><br>+ Civil Engineer</div>
+        <div class="hs-card hs-build">I build civil software, house designs &amp; websites clients actually use.</div>
+        <a class="hs-card hs-proof" href="#portfolio">▦ <b>24</b> Projects</a>
+        <a class="hs-card hs-proof" href="#portfolio">◎ <b>19</b> Live Websites</a>
+      </div>
+      <img class="hero-fig" id="heroFig" fetchpriority="high" decoding="async" src="assets/hero-cut.svg" alt="MD Zobaer Hasan (Zobaerio), civil engineer and all-stack engineer from Satkhira, Bangladesh, standing in a black shirt" width="534" height="1094">
+      <div class="hero-side right">
+        <a class="hs-card hs-proof" href="#portfolio">🎉 AnyEngine Sold <b>$861</b></a>
+        <a class="hs-card hs-proof" href="/autocad-design/">📐 <b>66</b> House Designs</a>
+        <div class="hs-card hs-build">CivilOS AI · AutoCAD sets · E-commerce — designed, built &amp; delivered live.</div>
+      </div>
+    </div>
     <p class="hero-sub"><span class="sr-only">All-Stack Engineer, Civil Engineer, AutoCAD Expert, AI App Builder</span><span aria-hidden="true">I am <b id="roleType">All-Stack Engineer</b><span class="caret"></span></span></p>
   </div>
-  <div class="hero-panel">
-    <p class="hero-value"><span class="hv-grad">All-Stack Engineer + Civil Engineer</span> — I build civil software, house designs &amp; websites clients actually use.</p>
-    <div class="hero-proof">
-      <a href="#portfolio">▦ <b>24</b> Projects</a>
-      <a href="#portfolio">◎ <b>19</b> Live Websites</a>
-      <a href="#portfolio">🎉 AnyEngine Sold <b>$861</b></a>
-      <a href="/autocad-design/">📐 <b>66</b> House Designs</a>
-    </div>
-    <div class="hero-ctas">
-      <a class="btn" href="#portfolio">View My Work ↓</a>
-      <a class="btn wa" href="https://wa.me/8801623334842?text=Hello%20Zobaer%2C%20I%20have%20a%20project%20for%20you." target="_blank" rel="noopener">WhatsApp Me ↗</a>
-      <a class="hero-scroll" href="#about" aria-label="Scroll down">Scroll ⌄</a>
-    </div>
+  <div class="hero-below">
+    <a class="btn" href="#portfolio">View My Work ↓</a>
+    <a class="hero-scroll" href="#about" aria-label="Scroll down">Scroll ⌄</a>
   </div>
   <a class="scroll-hint" href="#about" aria-label="Scroll to About">⌄</a>
 </header>
@@ -1075,11 +1150,11 @@ section[id]{scroll-margin-top:96px}
     <div class="sec-head reveal"><p class="kick">Packages &amp; Pricing</p><h2>Choose how we start</h2>
     <p style="color:var(--mut);margin-top:12px;line-height:1.7">Every project is scoped individually — pick a package and message me for an exact quote.</p></div>
     <div class="pkg-grid"><article class="pkg reveal">
-    <h3>Starter Website</h3><p>For a business, shop or personal brand that needs a strong online presence.</p><p class="price">Contact for quote</p><ul><li>Responsive website (mobile-first)</li><li>Modern design in your brand colours</li><li>Contact form & WhatsApp button</li><li>Basic SEO setup</li><li>Deployed live & verified</li></ul>
+    <h3>Starter Website</h3><p>For a business, shop or personal brand.</p><p class="price">Contact for quote</p><ul><li>Responsive website</li><li>Brand design + WhatsApp</li><li>SEO, deployed live</li></ul>
     <a class="pbtn" href="https://wa.me/8801623334842?text=Hello Zobaer, I am interested in the Starter Website package." target="_blank" rel="noopener">Ask for a Quote ↗</a></article><article class="pkg reveal pop"><span class="pop-tag">MOST POPULAR</span>
-    <h3>Business Website</h3><p>For businesses that need more pages, products or bookings — like the demo sites I build for US clients.</p><p class="price">Contact for quote</p><ul><li>Everything in Starter</li><li>Multi-page site with services & gallery</li><li>Product / service listings</li><li>SEO + social sharing setup</li><li>Speed & mobile optimisation</li></ul>
+    <h3>Business Website</h3><p>More pages, products or bookings.</p><p class="price">Contact for quote</p><ul><li>Everything in Starter</li><li>Pages + listings</li><li>SEO + speed setup</li></ul>
     <a class="pbtn" href="https://wa.me/8801623334842?text=Hello Zobaer, I am interested in the Business Website package." target="_blank" rel="noopener">Ask for a Quote ↗</a></article><article class="pkg reveal">
-    <h3>Premium Web App & AI</h3><p>Full platforms and AI features — the level of CivilOS AI and MegaMultiShop.</p><p class="price">Contact for quote</p><ul><li>Everything in Business</li><li>Custom web app with database & login</li><li>Admin dashboard</li><li>AI chatbot / AI feature integration</li><li>Launch support & improvements</li></ul>
+    <h3>Premium Web App & AI</h3><p>Full platforms &amp; AI features.</p><p class="price">Contact for quote</p><ul><li>Web app + login</li><li>Admin dashboard</li><li>AI features + support</li></ul>
     <a class="pbtn" href="https://wa.me/8801623334842?text=Hello Zobaer, I am interested in the Premium Web App &amp; AI package." target="_blank" rel="noopener">Ask for a Quote ↗</a></article></div>
 
     <div class="sec-head reveal" style="margin-top:84px"><p class="kick">Why Work With Me</p><h2>How every project runs</h2></div>
