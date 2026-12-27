@@ -1178,6 +1178,25 @@ a.hs-pill:hover{background:rgba(255,255,255,.26)}
  #case-studies{margin-top:52px!important}
 }
 </style>
+
+<style>
+/* train1: why-me cards train marquee */
+.why{display:block;overflow:hidden;margin-top:20px;padding:6px 0 14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.why-track{display:flex;gap:14px;width:max-content;animation:whyTrain 24s linear infinite;will-change:transform}
+.why:hover .why-track,.why:focus-within .why-track,.why.paused .why-track{animation-play-state:paused}
+@keyframes whyTrain{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.why article{flex:0 0 min(78vw,310px);padding:20px;border-radius:18px}
+.why article.reveal{opacity:1;transform:none}
+.why h3{font-size:.98rem;margin-bottom:7px}
+.why p{font-size:.85rem;line-height:1.55}
+@media(min-width:1024px){.why article{flex-basis:340px;padding:22px}.why-track{animation-duration:28s}}
+@media(prefers-reduced-motion:reduce){
+ .why{overflow:visible;-webkit-mask-image:none;mask-image:none}
+ .why-track{flex-wrap:wrap;width:auto;animation:none}
+ .why article{flex:1 1 260px}
+ .why article[aria-hidden="true"]{display:none}
+}
+</style>
 </head>
 <body>
 <nav class="nav" id="mainNav" aria-label="Main">
@@ -1590,10 +1609,8 @@ a.hs-pill:hover{background:rgba(255,255,255,.26)}
       <a class="proc-art-btn" href="https://wa.me/8801623334842?text=Hello%20Zobaer%2C%20I%20want%20to%20start%20a%20project." target="_blank" rel="noopener" aria-label="Start Your Project on WhatsApp"></a>
     </figure>
     </div>
-    <div class="why">
-      <article class="reveal"><h3>Real, live work</h3><p>Everything in this portfolio is shipped and verifiable — open any project link and check it yourself. No inflated numbers, just what I do.</p></article>
-      <article class="reveal"><h3>Engineer + all-stack engineer in one</h3><p>Civil engineering precision applied to software: designed properly, built carefully, verified live, and improved after launch.</p></article>
-      <article class="reveal"><h3>Direct communication</h3><p>You talk to the person who builds your project — on WhatsApp or email — with a clear plan before work starts.</p></article>
+    <div class="why" id="whyTrain" aria-label="Why work with me">
+      <div class="why-track"><article><h3>Real, live work</h3><p>Everything in this portfolio is shipped and verifiable — open any project link and check it yourself. No inflated numbers, just what I do.</p></article><article><h3>Engineer + all-stack engineer in one</h3><p>Civil engineering precision applied to software: designed properly, built carefully, verified live, and improved after launch.</p></article><article><h3>Direct communication</h3><p>You talk to the person who builds your project — on WhatsApp or email — with a clear plan before work starts.</p></article><article><h3>Real, live work</h3><p>Everything in this portfolio is shipped and verifiable — open any project link and check it yourself. No inflated numbers, just what I do.</p></article><article><h3>Engineer + all-stack engineer in one</h3><p>Civil engineering precision applied to software: designed properly, built carefully, verified live, and improved after launch.</p></article><article><h3>Direct communication</h3><p>You talk to the person who builds your project — on WhatsApp or email — with a clear plan before work starts.</p></article><article aria-hidden="true"><h3>Real, live work</h3><p>Everything in this portfolio is shipped and verifiable — open any project link and check it yourself. No inflated numbers, just what I do.</p></article><article aria-hidden="true"><h3>Engineer + all-stack engineer in one</h3><p>Civil engineering precision applied to software: designed properly, built carefully, verified live, and improved after launch.</p></article><article aria-hidden="true"><h3>Direct communication</h3><p>You talk to the person who builds your project — on WhatsApp or email — with a clear plan before work starts.</p></article><article aria-hidden="true"><h3>Real, live work</h3><p>Everything in this portfolio is shipped and verifiable — open any project link and check it yourself. No inflated numbers, just what I do.</p></article><article aria-hidden="true"><h3>Engineer + all-stack engineer in one</h3><p>Civil engineering precision applied to software: designed properly, built carefully, verified live, and improved after launch.</p></article><article aria-hidden="true"><h3>Direct communication</h3><p>You talk to the person who builds your project — on WhatsApp or email — with a clear plan before work starts.</p></article></div>
     </div>
   </div>
 </section>
@@ -2301,6 +2318,15 @@ var x0=null;st.addEventListener('pointerdown',function(e){x0=e.clientX});st.addE
 st.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){go(cur-1);restart()}if(e.key==='ArrowRight'){go(cur+1);restart()}});
 st.addEventListener('pointerenter',function(){clearInterval(timer)});st.addEventListener('pointerleave',restart);
 render();restart();})();
+</script>
+
+<script>
+/* train1: pause marquee on touch */
+(function(){var w=document.getElementById("whyTrain");if(!w)return;
+ w.addEventListener("touchstart",function(){w.classList.add("paused")},{passive:true});
+ w.addEventListener("touchend",function(){setTimeout(function(){w.classList.remove("paused")},1200)},{passive:true});
+ w.addEventListener("touchcancel",function(){w.classList.remove("paused")},{passive:true});
+})();
 </script>
 </body>
 </html>
