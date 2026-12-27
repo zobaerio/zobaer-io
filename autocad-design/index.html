@@ -193,7 +193,7 @@ footer a{color:#dbeafe;font-weight:650}
 @media(max-width:900px){.genOpts{grid-template-columns:1fr}}
 @media(max-width:640px){.genGrid{grid-template-columns:1fr 1fr}.genShapes{grid-template-columns:repeat(4,1fr)}}
 
-@media(max-width:640px){nav a{padding:6px 7px!important;font-size:.72rem!important}}
+@media(max-width:640px){nav{max-width:98vw;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{padding:6px 7px!important;font-size:.7rem!important}}
 @media(max-width:640px){.steps{grid-template-columns:1fr 1fr}.designer{flex-direction:column;text-align:center}.designer img{width:92px;height:92px}}
 
 /* desk1: desktop scale-down (2026-12-25) — desktop only, phone untouched */
@@ -202,6 +202,18 @@ footer a{color:#dbeafe;font-weight:650}
  .hero{padding:96px 0 42px}
  .hero h1{font-size:2.75rem}
 }
+
+/* quality upgrade: presentation for every design + richer thumbs */
+.thumb.photo img.miniplan{width:38%;height:auto;position:absolute;left:6px;bottom:6px;width:38%;aspect-ratio:4/3;object-fit:cover;object-position:top;border:2px solid #fff;border-radius:8px;box-shadow:0 6px 16px rgba(11,30,63,.35);z-index:2}
+.thumb .vizchip.viztop{bottom:auto;top:6px}
+.thumb .shapechip{position:absolute;right:6px;top:6px;background:rgba(8,22,51,.78);color:#fff;font-size:.48rem;white-space:nowrap;max-width:72%;overflow:hidden;text-overflow:ellipsis;font-weight:800;letter-spacing:.04em;padding:3px 7px;border-radius:999px;z-index:2}
+.presgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.presgrid figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;position:relative}
+.presgrid img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:1/1}
+.presgrid figcaption{position:absolute;left:8px;top:8px;background:rgba(8,22,51,.84);color:#fff;font-size:.68rem;font-weight:800;padding:4px 10px;border-radius:999px}
+.preshead{background:linear-gradient(135deg,#0b1e3f,#123a85);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.preshead b{font-size:1.02rem}.preshead p{color:#c9d9f5;font-size:.84rem;line-height:1.6;margin-top:3px}
+@media(max-width:640px){.presgrid{grid-template-columns:1fr}.thumb.photo img.miniplan{width:42%}.thumb .shapechip{display:none}}
 </style>
 </head>
 <body>
@@ -244,6 +256,8 @@ footer a{color:#dbeafe;font-weight:650}
   </div>
   <p style="color:var(--mut);font-size:.86rem;line-height:1.65;margin-top:12px"><b>Note:</b> Conceptual / preliminary sample. BOQ rates are preliminary BD assumptions for budgeting; final structural design must be verified for your actual site and soil by a licensed engineer before construction.</p>
  </section>
+
+
 
  <section class="sec" id="generator">
   <p class="kick" style="color:var(--blue)">AI Floor Plan Generator</p>
@@ -722,7 +736,11 @@ function furnishedSVG(p){
   g+=dgC(vx+vw*.3,vy+vh*.4,Math.min(11,vw*.16),'#43a047')+dgC(vx+vw*.68,vy+vh*.62,Math.min(9,vw*.13),'#66bb6a');
   g+=dgT(vx+vw/2,vy+vh/2+3,v.label,Math.min(9,vw/6.2),'#2e5d33',800);});
  g+='<g clip-path="url(#'+clipId+')">';
- R.forEach(r=>g+=dgR(r.X,r.Y,r.W,r.H,floorC[r.type]||'#f1e7d3'));
+ R.forEach(r=>{g+=dgR(r.X,r.Y,r.W,r.H,floorC[r.type]||'#f1e7d3');
+   if(['bed','living','drawing','dining','passage'].includes(r.type)){for(let lx=r.X+7;lx<r.X+r.W-3;lx+=9)g+=dgL(lx,r.Y+2,lx,r.Y+r.H-2,'rgba(120,72,20,.16)',1);}
+   if(['kitchen','bath','wash'].includes(r.type)){for(let lx=r.X+8;lx<r.X+r.W-3;lx+=10)g+=dgL(lx,r.Y+2,lx,r.Y+r.H-2,'rgba(255,255,255,.45)',1);for(let ly=r.Y+8;ly<r.Y+r.H-3;ly+=10)g+=dgL(r.X+2,ly,r.X+r.W-2,ly,'rgba(255,255,255,.45)',1);}
+   if(['living','drawing','bed'].includes(r.type)&&r.W>54&&r.H>44)g+=`<ellipse cx="${dg1(r.X+r.W/2)}" cy="${dg1(r.Y+r.H/2)}" rx="${dg1(r.W*.3)}" ry="${dg1(r.H*.26)}" fill="rgba(146,64,14,.20)" stroke="rgba(146,64,14,.35)"/>`;
+  });
  /* furniture per room (same rooms as 2D plan) */
  R.forEach(r=>{const{x,y,w,h}={x:r.X,y:r.Y,w:r.W,h:r.H};let f='';
   if(r.type==='bed'){const bw2=Math.min(w*.56,34),bh2=Math.min(h*.68,52);
@@ -789,7 +807,8 @@ function furnishedSVG(p){
   const ly=r.type==='bed'?r.Y+r.H-9:r.type==='stair'?r.Y+r.H-8:r.Y+r.H/2+3;
   const tl=r.name.length*fs*0.78>r.W-6?` textLength="${dg1(r.W-6)}" lengthAdjust="spacingAndGlyphs"`:'';
   g+=dgT(r.X+r.W/2,ly,r.name,fs,'#17263f',800,'middle',
-    ' style="paint-order:stroke" stroke="rgba(255,255,255,.85)" stroke-width="3"'+tl);});
+    ' style="paint-order:stroke" stroke="rgba(255,255,255,.85)" stroke-width="3"'+tl);
+   if(r.W>58&&r.H>46&&!['passage','stair'].includes(r.type))g+=dgT(r.X+r.W/2,ly+10,dgFt(r.w)+' × '+dgFt(r.h),7,'#475569',700,'middle',' style="paint-order:stroke" stroke="rgba(255,255,255,.85)" stroke-width="3"');});
  g+=dgR(0,H-36,W,36,'#0b1e3f');
  g+=dgT(12,H-21,`${p.code} · FURNISHED VIEW (SAME PLAN)`,10.5,'#ffffff',800,'start');
  g+=dgT(W-12,H-21,SHAPE_LABEL[shape].toUpperCase(),9,'#bfdbfe',700,'end');
@@ -1808,16 +1827,24 @@ function flagshipBoardSVG(){
 
 const EXT_POOL={1:['img/ext-1storey.svg'],2:['img/ext-duplex.svg','img/ext-wood.svg','img/ext-brick.svg'],3:['img/ext-3storey.svg','img/ext-white.svg']};
 const extFor=p=>{const pool=EXT_POOL[p.floors]||['img/ext-apartment.svg','img/ext-glass.svg'];return pool[Math.floor(p.seed/7)%pool.length]};
-const BOARDS={'ZD-002':'img/board-zd-002.svg','ZD-003':'img/board-zd-003.svg','ZD-004':'img/board-zd-004.svg','ZD-005':'img/board-zd-005.svg','ZD-007':'img/board-zd-007.svg','ZD-009':'img/board-zd-009.svg','ZD-022':'img/board-zd-022.svg'};
+const BOARDS={'ZD-001':'img/board-zd-001.svg','ZD-002':'img/board-zd-002.svg','ZD-003':'img/board-zd-003.svg','ZD-004':'img/board-zd-004.svg','ZD-005':'img/board-zd-005.svg','ZD-007':'img/board-zd-007.svg','ZD-009':'img/board-zd-009.svg','ZD-021':'img/board-zd-021.svg','ZD-022':'img/board-zd-022.svg','ZD-061':'img/board-zd-061.svg','ZD-062':'img/board-zd-062.svg','ZD-063':'img/board-zd-063.svg','ZD-064':'img/board-zd-064.svg','ZD-065':'img/board-zd-065.svg','ZD-066':'img/board-zd-066.svg'};
 function boardStage(p){return `<img draggable="false" class="stageimg" src="${BOARDS[p.code]}" alt="${p.code} presentation board — black-and-white CAD 2D plan with room labels and matching 3D isometric view of the same layout" loading="lazy"><p class="stagecap"><b>Presentation board — 2D + 3D matching.</b> Black-and-white CAD 2D plan (room names and sizes written inside every room) and 3D isometric view of this exact ${shapeLabel(p).toLowerCase()} layout: same rooms, same positions, same sizes. Column, footing, beam, slab, stair and BOQ in the other tabs all match this same footprint 100%. 🔒 Watermarked preview — full DWG + PDF set after order.</p>`}
 const planVizFor=p=>(Math.floor(p.seed/7)%2===0)?'img/plan-furnished-a.svg':'img/plan-furnished-b.svg';
 const tagFor=p=>p.floors===1?'Single Storey':p.floors===2?'Duplex':p.floors>=4?'Apartment':p.beds>=5?'Large Family':'Family Home';
 const extAlt=p=>`${p.floors}-storey house exterior — 3D visualization (concept) for plan ${p.code}`;
+
+function presentationStage(p){
+ if(BOARDS[p.code])return boardStage(p);
+ return `<div class="preshead"><b>${p.code} · ${p.name}</b><p>${shapeDims(p)} ${shapeLabel(p).toLowerCase()} plot · ${p.floors} storey · ${p.beds} bed · ${p.baths} bath · ${p.facing} facing — furnished plan and 3D concept of the same design. Full A-to-Z sheets in the tabs below.</p></div>
+ <div class="presgrid"><figure>${furnishedSVG(p)}<figcaption>Furnished Plan — Same Layout</figcaption></figure>
+ <figure><img draggable="false" src="${extFor(p)}" alt="${extAlt(p)}" loading="lazy"><figcaption>3D Exterior — Concept</figcaption></figure></div>
+ <p class="stagecap"><b>Presentation view.</b> Furnished plan generated from this exact ${shapeLabel(p).toLowerCase()} layout — same rooms, walls, doors and windows as the AutoCAD 2D sheet. 3D exterior is a concept visualization; final elevation matches your selected design after order. 🔒 Watermarked preview — full DWG + PDF set after order.</p>`;
+}
 function planStage(p){return planSVG(p,true)+`<div style="margin-top:12px">${furnishedSVG(p)}</div><p class="stagecap"><b>Furnished view of this exact plan.</b> Same ${shapeLabel(p).toLowerCase()} layout, same rooms, walls, doors and windows as the AutoCAD 2D drawing above — shown furnished so you can feel the space. Column, footing, beam, slab and BOQ in the other tabs are all generated from this same footprint.</p>`}
 function isoStage(p){return `<img draggable="false" class="stageimg" src="${extFor(p)}" alt="${extAlt(p)}" loading="lazy"><p class="stagecap"><b>3D concept visualization</b> — final elevation matches your selected design/plot. This ${p.floors}-storey ${shapeLabel(p).toLowerCase()} concept shows the style; order the 3D Elevation add-on for a render of your exact house.</p>`}
 function cardHTML(p){
  return `<article class="card" data-code="${p.code}" tabindex="0" role="button" aria-label="${p.name}, ${fmt(p.price)} — view details">
-  <div class="thumb photo"><img draggable="false" src="${BOARDS[p.code]||extFor(p)}" alt="${BOARDS[p.code]?p.code+' presentation board preview':extAlt(p)}" loading="lazy" style="object-position:${BOARDS[p.code]?'50% 18%':['30% 50%','50% 50%','70% 50%'][p.seed%3]}">${BOARDS[p.code]?'<span class="vizchip">2D + 3D Board</span>':''}</div>
+  <div class="thumb photo"><img draggable="false" src="${BOARDS[p.code]||planVizFor(p)}" alt="${BOARDS[p.code]?p.code+' presentation board preview':extAlt(p)}" loading="lazy" style="object-position:${BOARDS[p.code]?'50% 18%':['30% 50%','50% 50%','70% 50%'][p.seed%3]}">${BOARDS[p.code]?'<span class="vizchip">2D + 3D Board</span>':`<img class="miniplan" draggable="false" src="${extFor(p)}" alt="" loading="lazy"><span class="vizchip viztop">2D + 3D</span>`}<span class="shapechip">${shapeLabel(p).replace(/ (Plot|Building)$/,'')}</span></div>
   <div class="cbody"><h3>${p.name}</h3>
   <div class="prow"><span class="price">${fmt(p.price)}</span><button type="button" class="sharebtn shareicon" aria-label="Share ${p.name}" onclick="event.stopPropagation();shareDesign('${p.code}')" onkeydown="event.stopPropagation()">↗</button></div></div></article>`;
 }
@@ -1841,7 +1868,7 @@ let current=null;
 function openPlan(code){
  const p=PLANS.find(x=>x.code===code);if(!p)return;current=p;
  history.replaceState(null,'','#'+code.toLowerCase());
- const tabs=[...(BOARDS[p.code]?[['board','Presentation']]:[]),['plan','2D Floor Plan'],['col','Column Layout'],['foot','Footing Layout'],['beam','Beam Layout'],['slab','Slab Reinforcement'],['coldet','Column Detail'],['beamdet','Beam Detail'],['footdet','Footing Detail'],['stair','Staircase'],['front','Front Elevation'],['side','Side Elevation'],['section','Building Section'],['iso','3D View'],['boq','BOQ & Schedule']];
+ const tabs=[['board','Presentation'],['plan','2D Floor Plan'],['col','Column Layout'],['foot','Footing Layout'],['beam','Beam Layout'],['slab','Slab Reinforcement'],['coldet','Column Detail'],['beamdet','Beam Detail'],['footdet','Footing Detail'],['stair','Staircase'],['front','Front Elevation'],['side','Side Elevation'],['section','Building Section'],['iso','3D View'],['boq','BOQ & Schedule']];
  $('#sheet').innerHTML=`<button class="x" onclick="closePlan()" aria-label="Close">✕</button>
   <span class="code">${p.code} · AUTOCAD DESIGN BY ZOBAERIO</span>
   <h2 style="font-size:clamp(1.35rem,4vw,2rem);margin:6px 0">${p.name}</h2>
@@ -1852,7 +1879,7 @@ function openPlan(code){
    <div><b>${p.beds} bed · ${p.baths} bath</b>Rooms</div><div><b>${shapeLabel(p)}</b>Design shape</div>
   </div>
   <div class="tabs">${tabs.map((t,i)=>`<button data-t="${t[0]}" class="${i===0?'on':''}">${t[1]}</button>`).join('')}</div>
-  <div class="stage" id="stage">${BOARDS[p.code]?boardStage(p):planStage(p)}</div>
+  <div class="stage" id="stage">${presentationStage(p)}</div>
   <div class="dgrid">
    <div><h3>What the Set Includes</h3><ul>
     <li>Dimensioned 2D floor plan — every floor</li><li>Column layout with grid &amp; schedule</li>
@@ -1871,7 +1898,7 @@ function openPlan(code){
  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
   const t=b.dataset.t;
-  $('#stage').innerHTML=t==='board'?boardStage(p):t==='plan'?planStage(p):t==='col'?gridSVG(p,'col'):t==='foot'?gridSVG(p,'footing'):t==='beam'?beamLayoutSVG(p):t==='slab'?slabSVG(p):t==='coldet'?columnDetailSVG(p):t==='beamdet'?beamDetailSVG(p):t==='footdet'?footingDetailSVG(p):t==='stair'?stairSVG(p):t==='front'?elevationCAD(p,false):t==='side'?elevationCAD(p,true):t==='section'?sectionSVG(p):t==='boq'?boqHTML(p):isoStage(p);
+  $('#stage').innerHTML=t==='board'?presentationStage(p):t==='plan'?planStage(p):t==='col'?gridSVG(p,'col'):t==='foot'?gridSVG(p,'footing'):t==='beam'?beamLayoutSVG(p):t==='slab'?slabSVG(p):t==='coldet'?columnDetailSVG(p):t==='beamdet'?beamDetailSVG(p):t==='footdet'?footingDetailSVG(p):t==='stair'?stairSVG(p):t==='front'?elevationCAD(p,false):t==='side'?elevationCAD(p,true):t==='section'?sectionSVG(p):t==='boq'?boqHTML(p):isoStage(p);
  });
 }
 function closePlan(){$('#modal').classList.remove('open');document.body.style.overflow='';history.replaceState(null,'','#plans')}
@@ -2065,5 +2092,6 @@ new MutationObserver(()=>addButtons()).observe(document.body,{childList:true,sub
 addButtons();
 })();
 </script>
+
 </body>
 </html>
