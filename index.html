@@ -48,7 +48,7 @@
 :root{--blue:#2563eb;--blue2:#1d4ed8;--navy:#050a14;--navy2:#0a1220;--ink:#0b1220;--mut:#5b6b82;--paper:#f7f8fa;--rad:22px}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{font-family:"Poppins","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--navy);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{font-family:"Poppins","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--navy);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{text-decoration:none;color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
@@ -652,6 +652,19 @@ section[id]{scroll-margin-top:96px}
 @media(max-width:1023px){.help-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.help-sec{padding:56px 0 8px}.help-grid{grid-template-columns:1fr;gap:16px}.help-card{padding:24px 20px}}
 @media(prefers-reduced-motion:reduce){.usp-chip,.help-ic{animation:none}.help-card{transition:none}.help-card::after{display:none}}
+
+.zb-build{height:500vh;background:#061022;color:#f4ecdc;position:relative}
+.zb-stage{position:sticky;top:0;padding-top:64px;box-sizing:border-box;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:20px;overflow:hidden;font-family:Georgia,serif}
+.zb-stage h2,.zb-info{position:relative;z-index:1}
+.zb-stage h2{margin:0;text-align:center;font-weight:400;font-size:clamp(24px,6vw,42px)}
+.zb-stage canvas{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain}
+.zb-info{padding:0 24px;max-width:900px;width:100%;margin:0 auto;box-sizing:border-box}
+.zb-row{display:flex;justify-content:space-between;margin-bottom:10px;font-size:18px}
+.zb-bar{height:3px;background:#ffffff22}
+.zb-bar i{display:block;height:100%;background:#e3b866;width:0}
+.zb-skip{position:absolute;top:76px;right:16px;z-index:5;background:#e3b866;color:#061022;font-family:Georgia,serif;font-weight:700;font-size:15px;padding:10px 20px;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px #0008}
+.zb-skip:hover{background:#f0cd8a}
+.zb-stage img[hidden]{display:none!important}
 </style>
 
 <style>
@@ -1067,6 +1080,14 @@ a.hs-pill:hover{background:rgba(255,255,255,.26)}
   </div>
   <a class="scroll-hint" href="#about" aria-label="Scroll to About">⌄</a>
 </header>
+
+<section class="zb-build" id="zbBuild" aria-label="Building construction animation"><div class="zb-stage">
+<h2>Built from the ground up</h2>
+<a class="zb-skip" href="#about">Skip ↓</a>
+<canvas width="1672" height="941" role="img" aria-label="Five storey residential building taking shape"></canvas>
+<img id="zbImg" data-src="assets/building-render.svg" alt="" loading="lazy" decoding="async" width="1672" height="941" hidden>
+<div class="zb-info"><div class="zb-row"><span id="zbLabel">Loading</span><span id="zbPct">0%</span></div><div class="zb-bar"><i id="zbBar"></i></div></div>
+</div></section>
 
 <section class="about topo-dark" id="about" data-nav="about">
   <div class="wrap about-grid">
@@ -1830,5 +1851,195 @@ function initRoadCar(section, { carSrc = "assets/car.svg" } = {}) {
 }
 initRoadCar(document.getElementById("road"));
 </script>
+<script>
+(() => {
+  const section = document.getElementById("zbBuild"), stage = section.firstElementChild;
+  const canvas = stage.querySelector("canvas"), ctx = canvas.getContext("2d");
+  const $ = (id) => document.getElementById(id);
+  const W = canvas.width, H = canvas.height;
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const layer = () => { const c = document.createElement("canvas"); c.width = W; c.height = H; return c; };
+  const blue = layer(), grey = layer();
+
+  // building silhouette and floor lines traced on the render: [left y, corner y, right y]
+  const OUTLINE = [[455,105],[760,98],[760,22],[978,22],[978,105],[1208,115],[1205,615],[1085,675],[760,712],[718,668],[462,595]];
+  const LEVELS = [[575,660,610],[462,540,500],[362,420,390],[262,292,275],[170,170,170],[0,0,0]];
+
+  const brickImg = layer(), plasterImg = layer();
+  const img = document.getElementById("zbImg");
+  img.onload = () => {
+    // brick and plaster stages are made from the render, so every opening lines up
+    const read = layer().getContext("2d"); read.drawImage(img, 0, 0, W, H);
+    const src = read.getImageData(0, 0, W, H).data;
+    const br = new ImageData(W, H), pl = new ImageData(W, H);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = (y * W + x) * 4, r = src[i], g = src[i+1], b = src[i+2];
+      const leaf = g > r * 1.05 && g > b, glass = b > r + 30;
+      const l = leaf ? 160 : Math.min(205, 0.3 * r + 0.59 * g + 0.11 * b);
+      const side = x < 760, row = y - (x - 760) * (side ? 0.26 : -0.11);
+      const col = side ? x : x + 7;
+      const mortar = ((row % 7) + 7) % 7 < 1.4 || (col + (Math.floor(row / 7) % 2) * 9) % 18 < 1.4;
+      const k = 0.45 + l / 260;
+      br.data.set(glass ? [30, 34, 42, 255] : mortar ? [196 * k, 180 * k, 165 * k, 255] : [176 * k, 84 * k, 56 * k, 255], i);
+      const c = 62 + l * 0.66 + ((x * 13 + y * 7) % 11) - 5;
+      pl.data.set(glass ? [36, 41, 50, 255] : [c, c * 0.98, c * 0.94, 255], i);
+      if (y < 165 && b > 175 && b > r + 20) br.data[i+3] = pl.data[i+3] = 0;   // keep the sky clear
+    }
+    brickImg.getContext("2d").putImageData(br, 0, 0);
+    plasterImg.getContext("2d").putImageData(pl, 0, 0);
+    addEventListener("scroll", request, { passive: true });
+    addEventListener("resize", request);
+    request();
+  };
+
+  const poly = (pts, fill) => {
+    ctx.beginPath(); pts.forEach(([x, y]) => ctx.lineTo(x, y)); ctx.closePath();
+    ctx.fillStyle = fill; ctx.fill();
+    ctx.strokeStyle = "#0004"; ctx.lineWidth = 1.5; ctx.stroke();
+  };
+  // corners of floor i: left, front, right, back
+  const ring = (i) => { const [l, c, r] = LEVELS[i]; return [[470,l],[760,c],[1190,r],[900,l + r - c]]; };
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  const column = (lo, hi, k, w = 15) => {
+    const top = mix(lo, hi, k);
+    poly([[lo[0]-w/2,lo[1]],[lo[0]+w/2,lo[1]],[top[0]+w/2,top[1]],[top[0]-w/2,top[1]]], "#a9adb3");
+    if (k < 1 || hi[1] > 180) { ctx.strokeStyle = "#b5651d"; ctx.lineWidth = 2;
+      [-4, 4].forEach((d) => { ctx.beginPath(); ctx.moveTo(top[0]+d, top[1]); ctx.lineTo(top[0]+d, top[1]-18); ctx.stroke(); }); }
+  };
+  // column positions: along left face, right face, then the two rear ones
+  const grid = (r) => [r[3], mix(r[0],r[3],0.5), mix(r[3],r[2],0.5), r[0], mix(r[0],r[1],0.33), mix(r[0],r[1],0.66), r[1], mix(r[1],r[2],0.33), mix(r[1],r[2],0.66), r[2]];
+
+  function scenery() {
+    const sky = ctx.createLinearGradient(0, 0, 0, 470);
+    sky.addColorStop(0, "#5d9fe0"); sky.addColorStop(1, "#d3e8fa");
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#6f7f4a"; ctx.fillRect(0, 430, W, H - 430);
+    poly([[10,610],[520,430],[1650,640],[780,890]], "#a98a63");
+    poly([[0,640],[0,700],[730,941],[860,941]], "#30333b");
+    poly([[860,941],[1672,770],[1672,860],[1350,941]], "#30333b");
+  }
+
+  function foundation(p) {
+    if (p > 0.6) return;          // backfilled before finishing
+    const base = grid(ring(0));
+    const dig = clamp((p - 0.05) / 0.04);
+    base.forEach(([x, y], j) => {
+      if (dig > 0) poly([[x-40*dig,y+30],[x,y+30-18*dig],[x+40*dig,y+30],[x,y+30+18*dig]], "#5a432c");
+      const k = clamp((p - 0.09 - j * 0.003) / 0.02);
+      if (k > 0) { poly([[x-28,y+30],[x,y+18],[x+28,y+30],[x,y+42]], "#8f949b"); column([x,y+30], [x,y], k, 18); }
+    });
+    const beam = clamp((p - 0.13) / 0.03);
+    if (beam > 0) { ctx.globalAlpha = beam; poly(ring(0), "#b9bcc0"); ctx.globalAlpha = 1; }
+  }
+
+  function frame(p) {
+    for (let f = 0; f < 4; f++) {
+      const t = clamp((p - 0.18 - f * 0.08) / 0.08);
+      if (t <= 0) break;
+      const lo = grid(ring(f)), hi = grid(ring(f + 1));
+      lo.forEach((pt, j) => column(pt, hi[j], clamp(t / 0.6 * 1.4 - j * 0.04)));
+      const s = clamp((t - 0.6) / 0.4);      // slab poured from left to right
+      if (t > 0.45 && s < 1) {      // timber shuttering and steel mesh before the pour
+        const [l, c, r, k] = ring(f + 1);
+        poly([l, c, r, k], "#9a7446cc");
+        ctx.strokeStyle = "#7a3f1d"; ctx.lineWidth = 1;
+        for (let u = 0.08; u < 1; u += 0.08) {
+          ctx.beginPath(); ctx.moveTo(...mix(l, c, u)); ctx.lineTo(...mix(k, r, u));
+          ctx.moveTo(...mix(l, k, u)); ctx.lineTo(...mix(c, r, u)); ctx.stroke();
+        }
+      }
+      if (s > 0) {
+        const [l, c, r, k] = ring(f + 1);
+        const e = mix(l, c, s), g = mix(k, r, s);
+        poly([l, e, g, k], "#c3c6ca");
+        poly([l, e, [e[0], e[1] + 11], [l[0], l[1] + 11]], "#8b8f95");
+      }
+    }
+  }
+
+  const line = (a, b, color, w = 2) => { ctx.strokeStyle = color; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke(); };
+  function crane(p) {
+    if (p < 0.14 || p > 0.86) return;
+    for (let y = 700; y > 60; y -= 36) { line([330,y],[330,y-36],"#e0a020",4); line([362,y],[362,y-36],"#e0a020",4); line([330,y],[362,y-36],"#e0a020"); line([330,y],[362,y],"#e0a020"); }
+    const reach = 420 + 380 * (0.5 + 0.5 * Math.sin(p * 30));
+    line([220,64],[900,64],"#e0a020",8); line([346,20],[900,64],"#555"); line([346,20],[220,64],"#555"); line([346,20],[346,64],"#e0a020",6);
+    ctx.fillStyle = "#666"; ctx.fillRect(215,66,50,24);
+    line([reach,68],[reach,140],"#333"); ctx.fillStyle = "#8a5a2b"; ctx.fillRect(reach - 22,140,44,18);
+  }
+  function materials(p) {
+    if (p < 0.06 || p > 0.86) return;
+    [[1330,640,"#d8bd84"],[1430,665,"#7d7f83"]].forEach(([x,y,c]) => poly([[x-60,y],[x,y-45],[x+65,y],[x,y+14]], c));
+    for (let i = 0; i < 15; i++) poly([[1220+(i%5)*24,720-Math.floor(i/5)*12],[1242+(i%5)*24,716-Math.floor(i/5)*12],[1242+(i%5)*24,727-Math.floor(i/5)*12],[1220+(i%5)*24,731-Math.floor(i/5)*12]], "#a5462f");
+  }
+  function scaffold(p) {
+    if (p < 0.54 || p > 0.86) return;
+    const [l, c, r] = ring(0), [tl, tc, tr] = ring(4);
+    [[l,c,tl,tc],[c,r,tc,tr]].forEach(([a,b,d,e]) => {
+      for (let u = 0; u <= 1.001; u += 0.2) line(mix(a,b,u), [mix(d,e,u)[0], mix(d,e,u)[1]], "#c09a5b", 3);
+      for (let v = 0.14; v < 1; v += 0.16) line(mix(a,d,v), mix(b,e,v), "#c09a5b", 3);
+    });
+  }
+
+  // draw a layer only inside the building, up to a given (fractional) floor
+  function floors(source, n) {
+    if (n <= 0) return;
+    const i = Math.min(Math.floor(n), LEVELS.length - 2), k = Math.min(1, n - i);
+    const [l, c, r] = LEVELS[i].map((v, j) => v + (LEVELS[i+1][j] - v) * k);
+    ctx.save();
+    ctx.beginPath();
+    OUTLINE.forEach(([x, y]) => ctx.lineTo(x, y));
+    ctx.clip();
+    ctx.beginPath();
+    [[455,l],[760,c],[1210,r],[1210,H],[455,H]].forEach(([x, y]) => ctx.lineTo(x, y));
+    ctx.clip();
+    ctx.drawImage(source, 0, 0, W, H);
+    ctx.restore();
+    if (n < 6) {   // glowing line where work is happening
+      ctx.strokeStyle = "#ffd98a"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(465, l); ctx.lineTo(760, c); ctx.lineTo(1200, r); ctx.stroke();
+    }
+  }
+
+  const STAGES = [[0,"Empty plot"],[0.05,"Excavation"],[0.09,"Foundation"],[0.18,"Columns and slabs"],[0.5,"Brickwork"],[0.64,"Plaster"],[0.75,"Windows and paint"],[0.89,"Boundary, garden and road"],[0.99,"Ready to move in"]];
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function draw() {
+    const rect = section.getBoundingClientRect();
+    const p = still ? 1 : clamp(-rect.top / (rect.height - stage.clientHeight));
+    scenery();
+    materials(p);
+    crane(p);
+    foundation(p);
+    frame(p);
+    // each finish rises floor by floor over the one before; 5 covers the roof
+    floors(brickImg, 5 * clamp((p - 0.5) / 0.14));
+    floors(plasterImg, 5 * clamp((p - 0.64) / 0.11));
+    scaffold(p);
+    floors(img, 5 * clamp((p - 0.75) / 0.13));
+    const site = clamp((p - 0.89) / 0.1);
+    if (site > 0) {                   // at 100% this is the untouched render
+      ctx.globalAlpha = site;
+      ctx.drawImage(img, 0, 0, W, H);
+      ctx.globalAlpha = 1;
+    }
+    // phones: stay close on the building, then pull back to show the whole site
+    const big = stage.clientWidth < stage.clientHeight ? 1.8 : 1;
+    const zoom = big - (big - 1) * clamp((p - 0.86) / 0.13);
+    canvas.style.margin = `${(big - 1) * canvas.clientHeight / 2}px 0`;
+    canvas.style.transform = `scale(${zoom})`;
+    $("zbLabel").textContent = STAGES.filter((s) => p >= s[0]).pop()[1];
+    $("zbPct").textContent = Math.round(p * 100) + "%";
+    $("zbBar").style.width = p * 100 + "%";
+  }
+  let queued = false;
+  function request() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; draw(); });
+  }
+  if (img.complete && img.naturalWidth) img.onload();
+})();
+</script>
+<script>(function(){var img=document.getElementById("zbImg");var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){img.loading="eager";img.src=img.dataset.src;io.disconnect()}},{rootMargin:"800px"});io.observe(document.getElementById("zbBuild"))})();document.querySelector(".zb-skip").addEventListener("click",function(e){e.preventDefault();document.getElementById("about").scrollIntoView({behavior:"auto"});history.replaceState(null,"","#about")})</script>
 </body>
 </html>
