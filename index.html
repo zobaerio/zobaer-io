@@ -1017,6 +1017,20 @@ a.hs-pill:hover{background:rgba(255,255,255,.26)}
 }
 @media(max-width:340px){.proc-card{width:76%}.proc-card .pic{width:52px;height:52px}#procCar{width:140px}}
 </style>
+<style>
+/* car4 2026-12-28: EXACT accepted preview artwork as diagram section + moving car overlay; glass hero untouched */
+.proc-art{width:100vw;margin-left:calc(50% - 50vw);margin-top:70px;background:#00051a;padding:0;overflow:hidden}
+.proc-art-fig{position:relative;max-width:620px;margin:0 auto;line-height:0}
+.proc-art-fig>img{width:100%;height:auto;display:block}
+.proc-art-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.proc-glow{position:absolute;width:17%;aspect-ratio:2.2;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(255,214,130,.85),rgba(245,197,105,.35) 45%,transparent 72%);opacity:0;transition:opacity .45s;pointer-events:none;mix-blend-mode:screen}
+.proc-glow.lit{opacity:1}
+#procCar{position:absolute;left:0;top:0;width:27%;z-index:4;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 14px 16px rgba(0,0,0,.65)) drop-shadow(0 0 18px rgba(245,197,105,.55))}
+.proc-art-btn{position:absolute;left:26.4%;top:92.15%;width:47.2%;height:3.55%;border-radius:999px;z-index:5;display:block}
+.proc-art-btn:focus-visible{outline:3px solid #f5d9a0;outline-offset:3px}
+@media(min-width:641px){.proc-art-fig{box-shadow:0 0 90px rgba(37,99,235,.25)}}
+@media(prefers-reduced-motion:reduce){.proc-glow{transition:none}}
+</style>
 </head>
 <body>
 <nav class="nav" id="mainNav" aria-label="Main">
@@ -1329,18 +1343,15 @@ a.hs-pill:hover{background:rgba(255,255,255,.26)}
     <h3>Premium Web App & AI</h3><p>Full platforms &amp; AI features.</p><p class="price">Contact for quote</p><ul><li>Web app + login</li><li>Admin dashboard</li><li>AI features + support</li></ul>
     <a class="pbtn" href="https://wa.me/8801623334842?text=Hello Zobaer, I am interested in the Premium Web App &amp; AI package." target="_blank" rel="noopener">Ask for a Quote ↗</a></article></div>
 
-    <div class="proc-dark">
-    <div class="proc-head reveal"><p class="kick">◆ Our Process ◆</p><h2>How a Project <span class="runs">Runs</span></h2><p>A clear journey from idea to impact<br>— refined at every step.</p></div>
-    <div class="proc reveal" id="procDiagram">
-      <svg class="road-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="roadGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset=".5" stop-color="#f5d9a0"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><path class="road-edge" d="M52,1 C78,5 88,11 80,17 C68,26 34,28 24,38 C14,48 30,57 52,60 C74,63 86,68 80,76 C72,86 38,88 30,95 C26,99 34,101 48,102"/><path class="road-base" d="M52,1 C78,5 88,11 80,17 C68,26 34,28 24,38 C14,48 30,57 52,60 C74,63 86,68 80,76 C72,86 38,88 30,95 C26,99 34,101 48,102"/><path class="road-glow" d="M52,1 C78,5 88,11 80,17 C68,26 34,28 24,38 C14,48 30,57 52,60 C74,63 86,68 80,76 C72,86 38,88 30,95 C26,99 34,101 48,102"/><path class="road-dash" d="M52,1 C78,5 88,11 80,17 C68,26 34,28 24,38 C14,48 30,57 52,60 C74,63 86,68 80,76 C72,86 38,88 30,95 C26,99 34,101 48,102"/><path class="road-gold" d="M52,1 C78,5 88,11 80,17 C68,26 34,28 24,38 C14,48 30,57 52,60 C74,63 86,68 80,76 C72,86 38,88 30,95 C26,99 34,101 48,102"/><path id="roadPath" d="M52,1 C78,5 88,11 80,17 C68,26 34,28 24,38 C14,48 30,57 52,60 C74,63 86,68 80,76 C72,86 38,88 30,95 C26,99 34,101 48,102" fill="none" stroke="none"/><ellipse class="road-ring" cx="80" cy="16" rx="2.4" ry=".8"/><ellipse class="road-node" cx="80" cy="16" rx="1" ry=".34"/><ellipse class="road-ring" cx="25" cy="42" rx="2.4" ry=".8"/><ellipse class="road-node" cx="25" cy="42" rx="1" ry=".34"/><ellipse class="road-ring" cx="79" cy="71" rx="2.4" ry=".8"/><ellipse class="road-node" cx="79" cy="71" rx="1" ry=".34"/><ellipse class="road-ring" cx="31" cy="92" rx="2.4" ry=".8"/><ellipse class="road-node" cx="31" cy="92" rx="1" ry=".34"/></svg>
-      <div class="proc-row"><div class="proc-card" data-step="01"><span class="pic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15"/><path d="M24 6v5M24 37v5M6 24h5M37 24h5"/><path d="M31 17l-4 10-10 4 4-10z"/><circle cx="24" cy="24" r="2"/></svg></span><span class="num">01</span><div><h3>Discover &amp; Plan</h3><p>We define goals, strategy and scope for a flawless launch.</p></div></div></div>
-      <div class="proc-row rev"><div class="proc-card" data-step="02"><span class="pic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 38l4-14L32 8l8 8-16 18z"/><path d="M28 12l8 8"/><circle cx="38" cy="38" r="4"/><path d="M18 34l14 4"/></svg></span><span class="num">02</span><div><h3>Design</h3><p>Elegant, intuitive design crafted around your brand.</p></div></div></div>
-      <div class="proc-row"><div class="proc-card" data-step="03"><span class="pic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M17 15L7 24l10 9M31 15l10 9-10 9M28 11l-8 26"/></svg></span><span class="num">03</span><div><h3>Build &amp; Test</h3><p>Clean code, rigorous testing and pixel-perfect performance.</p></div></div></div>
-      <div class="proc-row rev"><div class="proc-card" data-step="04"><span class="pic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5c7 5 10 13 9 22l-9 8-9-8c-1-9 2-17 9-22z"/><circle cx="24" cy="19" r="4"/><path d="M15 27l-6 8 8-2M33 27l6 8-8-2M21 38c0 4 6 4 6 0"/></svg></span><span class="num">04</span><div><h3>Launch &amp; Support</h3><p>We deploy, monitor and continuously elevate your product.</p></div></div></div>
+<div class="proc-art" id="procDiagram">
+    <div class="sr-only"><h2>Our Process — How a Project Runs</h2><p>A clear journey from idea to impact — refined at every step.</p><ol><li>01 Discover &amp; Plan — We define goals, strategy and scope for a flawless launch.</li><li>02 Design — Elegant, intuitive design crafted around your brand.</li><li>03 Build &amp; Test — Clean code, rigorous testing and pixel-perfect performance.</li><li>04 Launch &amp; Support — We deploy, monitor and continuously elevate your product.</li></ol><p>Clear process, premium results.</p></div>
+    <figure class="proc-art-fig">
+      <img src="assets/process-diagram.svg" width="1008" height="2128" loading="lazy" decoding="async" alt="Our Process — How a Project Runs: 01 Discover and Plan, 02 Design, 03 Build and Test, 04 Launch and Support, with a sports car travelling a glowing road between the steps">
+      <svg class="proc-art-svg" viewBox="0 0 1008 2128" preserveAspectRatio="none" aria-hidden="true"><path id="roadPath" fill="none" stroke="none" d="M585,625 C640,665 700,700 665,765 C625,840 500,880 425,930 C340,985 285,1045 330,1105 C380,1172 520,1195 590,1245 C650,1288 640,1335 600,1385 C545,1455 420,1490 375,1560 C335,1625 360,1685 410,1735 C455,1780 450,1845 415,1890 C395,1915 430,1935 500,1945"/></svg>
+      <span class="proc-glow" style="left:60.5%;top:32.3%"></span><span class="proc-glow" style="left:41%;top:44.3%"></span><span class="proc-glow" style="left:60%;top:63.4%"></span><span class="proc-glow" style="left:39.5%;top:79%"></span>
       <div id="procCar" aria-hidden="true"><svg viewBox="0 0 300 130" width="100%" height="auto"><defs><linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b7db3"/><stop offset=".35" stop-color="#16294e"/><stop offset=".72" stop-color="#060f24"/><stop offset="1" stop-color="#02061a"/></linearGradient><linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe4ff"/><stop offset="1" stop-color="#274a86"/></linearGradient></defs><polygon points="248,76 300,92 300,118 252,90" fill="url(#beam)"/><path d="M18 88 C24 68 48 58 82 52 C104 30 132 19 164 20 C198 21 222 36 244 54 C264 60 276 70 278 82 C279 92 268 97 250 97 L232 97 A23 23 0 0 0 186 97 L112 97 A23 23 0 0 0 66 97 L36 97 C24 97 16 95 18 88 Z" fill="url(#carBody)" stroke="rgba(245,217,160,.85)" stroke-width="1.8"/><path d="M96 52 C114 34 136 27 160 27 C186 28 206 38 222 53 Z" fill="url(#glass)" opacity=".85"/><path d="M158 27 L158 53" stroke="#0a1a3e" stroke-width="4"/><path d="M28 76 C96 62 196 62 268 78" fill="none" stroke="#f5d9a0" stroke-width="2" opacity=".85"/><path d="M40 64 C110 50 200 52 252 66" fill="none" stroke="#9fc2ff" stroke-width="1.4" opacity=".55"/><ellipse cx="262" cy="80" rx="10" ry="4.4" fill="#ffe9b0"/><ellipse cx="30" cy="76" rx="7" ry="3.6" fill="#ff5a5a"/><circle cx="89" cy="97" r="19" fill="#02061a" stroke="#d7e3f8" stroke-width="3"/><circle cx="89" cy="97" r="7" fill="#a9bedd"/><circle cx="209" cy="97" r="19" fill="#02061a" stroke="#d7e3f8" stroke-width="3"/><circle cx="209" cy="97" r="7" fill="#a9bedd"/><path d="M120 66h44" stroke="rgba(245,217,160,.7)" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-      <div class="proc-cta"><a href="#contact">Start Your Project <span class="arr">→</span></a></div>
-      <p class="proc-foot">CLEAR PROCESS <b>◆</b> PREMIUM RESULTS</p>
-    </div>
+      <a class="proc-art-btn" href="https://wa.me/8801623334842?text=Hello%20Zobaer%2C%20I%20want%20to%20start%20a%20project." target="_blank" rel="noopener" aria-label="Start Your Project on WhatsApp"></a>
+    </figure>
     </div>
     <div class="why">
       <article class="reveal"><h3>Real, live work</h3><p>Everything in this portfolio is shipped and verifiable — open any project link and check it yourself. No inflated numbers, just what I do.</p></article>
@@ -1756,30 +1767,31 @@ init();setTimeout(init,350);
 </script>
 
 <script>
-/* car1: sports car drives the process road 01→02→03→04 in a live loop */
+/* car4: car drives over the exact preview artwork road 01→02→03→04 in a live loop */
 (function(){
   var box=document.getElementById('procDiagram'),car=document.getElementById('procCar'),path=document.getElementById('roadPath');
   if(!box||!car||!path||!path.getTotalLength)return;
-  var cards=[].slice.call(box.querySelectorAll('.proc-card'));
+  var fig=box.querySelector('.proc-art-fig');
+  var glows=[].slice.call(box.querySelectorAll('.proc-glow'));
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var L=path.getTotalLength();
-  var stops=[0.10,0.36,0.62,0.87]; /* path fractions at cards 01..04 */
+  var stops=[0.04,0.34,0.62,0.88];
   function place(p,opacity){
     var pt=path.getPointAtLength(p*L),pt2=path.getPointAtLength(Math.min(L,(p+0.004)*L));
-    var W=box.clientWidth,H=box.clientHeight;
-    var x=pt.x/100*W,y=pt.y/100*H;
-    var ang=Math.atan2((pt2.y-pt.y)/100*H,(pt2.x-pt.x)/100*W)*180/Math.PI;
+    var W=fig.clientWidth,H=fig.clientHeight;
+    var x=pt.x/1008*W,y=pt.y/2128*H;
+    var ang=Math.atan2((pt2.y-pt.y)/2128*H,(pt2.x-pt.x)/1008*W)*180/Math.PI;
     if(ang>90)ang-=180; if(ang<-90)ang+=180;
-    ang=Math.max(-19,Math.min(19,ang));
+    ang=Math.max(-24,Math.min(24,ang));
     car.style.transform='translate('+(x-car.offsetWidth/2)+'px,'+(y-car.offsetHeight/2)+'px) rotate('+ang+'deg)';
     car.style.opacity=opacity;
     var best=-1,bd=1e9;
     stops.forEach(function(sp,i){var d=Math.abs(sp-p);if(d<bd){bd=d;best=i}});
-    cards.forEach(function(c,i){c.classList.toggle('lit',i===best&&bd<0.085)});
-    window.__carP=p;
+    glows.forEach(function(g,i){g.classList.toggle('lit',i===best&&bd<0.07)});
+    window.__carP=p;window.__carLit=(bd<0.07?best:-1);
   }
   if(reduced){place(stops[0],1);return;}
-  var TRAVEL=2400,DWELL=1300,FADE=650;
+  var TRAVEL=2600,DWELL=1300,FADE=650;
   var cycle=(TRAVEL+DWELL)*3+DWELL+FADE*2;
   function posAt(t){
     t=((t%cycle)+cycle)%cycle;
@@ -1809,7 +1821,7 @@ init();setTimeout(init,350);
   }
   place(stops[0],1);
   if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){es.forEach(function(e){setRun(e.isIntersecting&&!document.hidden)})},{threshold:0.12}).observe(box);
+    new IntersectionObserver(function(es){es.forEach(function(e){setRun(e.isIntersecting&&!document.hidden)})},{threshold:0.05}).observe(box);
     document.addEventListener('visibilitychange',function(){if(document.hidden)setRun(false);});
   }else setRun(true);
   window.addEventListener('resize',function(){if(!running)place(window.__carP||stops[0],1);});
