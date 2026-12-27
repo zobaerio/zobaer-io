@@ -967,6 +967,56 @@ a.hs-pill:hover{background:rgba(255,255,255,.26)}
 @media(max-width:340px){.proc-card{width:74%}.proc-card .pic{width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){.proc-card{transition:none}}
 </style>
+
+<style>
+/* car3 2026-12-28: diagram same-to-same as accepted preview, car moving; glass hero untouched */
+.proc-dark{width:100vw;margin-left:calc(50% - 50vw);margin-top:70px;border-radius:0;border-left:0;border-right:0;padding:64px 0 46px;background:radial-gradient(80% 34% at 50% 0%,rgba(37,99,235,.32),rgba(37,99,235,0) 62%),radial-gradient(75% 26% at 50% 104%,rgba(245,197,105,.28),rgba(245,197,105,0) 64%),linear-gradient(180deg,#040b22,#02061a 55%,#030a20)}
+.proc-dark::before{opacity:.65;background:repeating-radial-gradient(circle at 112% 18%,rgba(96,165,250,.16) 0 1px,transparent 1px 22px),repeating-radial-gradient(circle at -12% 62%,rgba(96,165,250,.13) 0 1px,transparent 1px 22px),radial-gradient(2px 2px at 18% 30%,rgba(245,217,160,.8),transparent 60%),radial-gradient(2px 2px at 84% 52%,rgba(245,217,160,.7),transparent 60%),radial-gradient(2px 2px at 30% 78%,rgba(245,217,160,.7),transparent 60%)}
+.proc-head{padding:0 18px}
+.proc-head .kick{display:flex;align-items:center;justify-content:center;gap:14px;color:#f5d9a0;white-space:nowrap;font-size:.66rem;letter-spacing:.42em}
+.proc-head .kick::before,.proc-head .kick::after{content:"";height:1px;width:min(110px,22vw);background:linear-gradient(90deg,transparent,rgba(245,217,160,.8))}
+.proc-head .kick::after{background:linear-gradient(90deg,rgba(245,217,160,.8),transparent)}
+.proc-head h2{font-size:clamp(3rem,13.5vw,6.2rem);line-height:1.04;color:#fdfaf2;margin-top:20px}
+.proc-head h2 .runs{display:block;background:none;-webkit-text-fill-color:#fdfaf2;color:#fdfaf2;font-style:normal}
+.proc-head p{font-size:1.02rem;color:#b9c9e8}
+.proc{max-width:860px;margin:56px auto 0;padding:26px 16px 10px}
+.road-base{stroke:#07142f;stroke-width:64}
+.road-edge{fill:none;stroke:rgba(96,165,250,.6);stroke-width:70;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.42}
+.road-gold{fill:none;stroke:rgba(245,197,105,.85);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(245,197,105,.9))}
+.road-glow{stroke-width:3}
+.road-dash{stroke-width:2.4;stroke-dasharray:9 11}
+.road-ring{fill:none;stroke:#f5c569;stroke-width:1.6;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 8px #f5c569)}
+.proc-row{margin:0 0 118px}
+.proc-row:last-of-type{margin-bottom:64px}
+.proc-card{width:min(63%,470px);gap:20px;padding:24px 26px;border-radius:22px;background:linear-gradient(140deg,rgba(20,40,86,.72),rgba(6,14,38,.78));border-color:rgba(245,217,160,.38);box-shadow:0 26px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16)}
+.proc-card .pic{width:86px;height:86px;font-size:0;background:radial-gradient(circle at 34% 26%,#3d63b8,#0a1a3e 74%);border:1.5px solid rgba(245,217,160,.8)}
+.proc-card .pic svg{width:46px;height:46px;stroke:#f5d9a0;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.proc-card .num{top:10px;right:20px;font-size:1.55rem}
+.proc-card .num::before{content:"";position:absolute;right:-20px;top:-10px;width:64px;height:52px;border-left:1px solid rgba(245,217,160,.55);border-bottom:1px solid rgba(245,217,160,.55);border-bottom-left-radius:52px;pointer-events:none}
+.proc-card h3{font-size:1.55rem;padding-right:44px}
+.proc-card p{font-size:.96rem;color:#b9c9e8}
+#procCar{width:196px;filter:drop-shadow(0 20px 24px rgba(0,0,0,.7)) drop-shadow(0 0 22px rgba(245,197,105,.5))}
+.proc-cta{margin-top:44px;text-align:center}
+.proc-cta a{font-size:1.22rem;padding:18px 22px 18px 44px;gap:26px}
+.proc-cta .arr{width:40px;height:40px}
+.proc-foot{margin-top:26px}
+@media(max-width:640px){
+ .proc-dark{padding:52px 0 38px}
+ .proc-head h2{font-size:13.8vw}
+ .proc{margin-top:44px;padding:20px 12px 6px}
+ .proc-row{margin-bottom:104px}
+ .proc-card{width:78%;gap:12px;padding:18px 15px;border-radius:19px}
+ .proc-card .pic{width:54px;height:54px}
+ .proc-card .pic svg{width:33px;height:33px}
+ .proc-card h3{font-size:1.12rem;white-space:nowrap}
+ .proc-card p{font-size:.82rem;line-height:1.58}
+ .proc-card .num{font-size:1.18rem;right:15px}
+ #procCar{width:140px}
+ .proc-cta a{font-size:1.05rem;padding:15px 16px 15px 34px;gap:20px}
+ .proc-cta .arr{width:34px;height:34px}
+}
+@media(max-width:340px){.proc-card{width:76%}.proc-card .pic{width:52px;height:52px}#procCar{width:140px}}
+</style>
 </head>
 <body>
 <nav class="nav" id="mainNav" aria-label="Main">
@@ -1280,14 +1330,14 @@ a.hs-pill:hover{background:rgba(255,255,255,.26)}
     <a class="pbtn" href="https://wa.me/8801623334842?text=Hello Zobaer, I am interested in the Premium Web App &amp; AI package." target="_blank" rel="noopener">Ask for a Quote ↗</a></article></div>
 
     <div class="proc-dark">
-    <div class="proc-head reveal"><p class="kick">◆ Our Process ◆</p><h2>How a Project <span class="runs">Runs</span></h2><p>A clear journey from idea to impact — refined at every step.</p></div>
+    <div class="proc-head reveal"><p class="kick">◆ Our Process ◆</p><h2>How a Project <span class="runs">Runs</span></h2><p>A clear journey from idea to impact<br>— refined at every step.</p></div>
     <div class="proc reveal" id="procDiagram">
-      <svg class="road-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="roadGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset=".5" stop-color="#f5d9a0"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><path class="road-base" d="M74,3 C92,10 90,20 74,27 C46,39 14,38 15,52 C16,66 52,66 76,74 C92,79 90,90 72,97"/><path class="road-glow" d="M74,3 C92,10 90,20 74,27 C46,39 14,38 15,52 C16,66 52,66 76,74 C92,79 90,90 72,97"/><path class="road-dash" d="M74,3 C92,10 90,20 74,27 C46,39 14,38 15,52 C16,66 52,66 76,74 C92,79 90,90 72,97"/><path id="roadPath" d="M74,3 C92,10 90,20 74,27 C46,39 14,38 15,52 C16,66 52,66 76,74 C92,79 90,90 72,97" fill="none" stroke="none"/><ellipse class="road-node" cx="79" cy="13" rx="1" ry=".38"/><ellipse class="road-node" cx="21" cy="45" rx="1" ry=".38"/><ellipse class="road-node" cx="79" cy="70" rx="1" ry=".38"/><ellipse class="road-node" cx="24" cy="92" rx="1" ry=".38"/></svg>
-      <div class="proc-row"><div class="proc-card" data-step="01"><span class="pic" aria-hidden="true">◎</span><span class="num">01</span><div><h3>Discover &amp; Plan</h3><p>We define goals, strategy and scope for a flawless launch.</p></div></div></div>
-      <div class="proc-row rev"><div class="proc-card" data-step="02"><span class="pic" aria-hidden="true">✒</span><span class="num">02</span><div><h3>Design</h3><p>Elegant, intuitive design crafted around your brand.</p></div></div></div>
-      <div class="proc-row"><div class="proc-card" data-step="03"><span class="pic" aria-hidden="true">&lt;/&gt;</span><span class="num">03</span><div><h3>Build &amp; Test</h3><p>Clean code, rigorous testing and pixel-perfect performance.</p></div></div></div>
-      <div class="proc-row rev"><div class="proc-card" data-step="04"><span class="pic" aria-hidden="true">➤</span><span class="num">04</span><div><h3>Launch &amp; Support</h3><p>We deploy, monitor and continuously elevate your product.</p></div></div></div>
-      <div id="procCar" aria-hidden="true"><svg viewBox="0 0 240 96" width="100%" height="auto"><defs><linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d5a8f"/><stop offset=".45" stop-color="#101f3d"/><stop offset="1" stop-color="#050b1c"/></linearGradient><linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></linearGradient></defs><polygon points="196,58 240,70 240,88 198,68" fill="url(#beam)" opacity=".85"/><path d="M14 66 C18 52 34 46 58 42 C76 26 98 18 122 19 C150 20 168 32 186 44 C202 48 212 54 214 62 C215 69 208 72 196 72 L182 72 A17 17 0 0 0 148 72 L84 72 A17 17 0 0 0 50 72 L26 72 C17 72 12 71 14 66 Z" fill="url(#carBody)" stroke="rgba(245,217,160,.75)" stroke-width="1.6"/><path d="M72 42 C86 29 102 24 120 24 C140 25 154 33 166 43 Z" fill="#9fc2ff" opacity=".5"/><path d="M118 24 L118 43" stroke="#0a1a3e" stroke-width="3"/><path d="M20 58 C70 50 150 50 208 60" fill="none" stroke="#f5d9a0" stroke-width="1.6" opacity=".8"/><ellipse cx="206" cy="60" rx="7" ry="3.4" fill="#ffe9b0"/><ellipse cx="22" cy="58" rx="5" ry="2.8" fill="#ff5a5a"/><circle cx="67" cy="72" r="14" fill="#050b1c" stroke="#c9d6f2" stroke-width="2.4"/><circle cx="67" cy="72" r="5.5" fill="#8fa8cf"/><circle cx="165" cy="72" r="14" fill="#050b1c" stroke="#c9d6f2" stroke-width="2.4"/><circle cx="165" cy="72" r="5.5" fill="#8fa8cf"/></svg></div>
+      <svg class="road-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="roadGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset=".5" stop-color="#f5d9a0"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><path class="road-edge" d="M52,1 C78,5 88,11 80,17 C68,26 34,28 24,38 C14,48 30,57 52,60 C74,63 86,68 80,76 C72,86 38,88 30,95 C26,99 34,101 48,102"/><path class="road-base" d="M52,1 C78,5 88,11 80,17 C68,26 34,28 24,38 C14,48 30,57 52,60 C74,63 86,68 80,76 C72,86 38,88 30,95 C26,99 34,101 48,102"/><path class="road-glow" d="M52,1 C78,5 88,11 80,17 C68,26 34,28 24,38 C14,48 30,57 52,60 C74,63 86,68 80,76 C72,86 38,88 30,95 C26,99 34,101 48,102"/><path class="road-dash" d="M52,1 C78,5 88,11 80,17 C68,26 34,28 24,38 C14,48 30,57 52,60 C74,63 86,68 80,76 C72,86 38,88 30,95 C26,99 34,101 48,102"/><path class="road-gold" d="M52,1 C78,5 88,11 80,17 C68,26 34,28 24,38 C14,48 30,57 52,60 C74,63 86,68 80,76 C72,86 38,88 30,95 C26,99 34,101 48,102"/><path id="roadPath" d="M52,1 C78,5 88,11 80,17 C68,26 34,28 24,38 C14,48 30,57 52,60 C74,63 86,68 80,76 C72,86 38,88 30,95 C26,99 34,101 48,102" fill="none" stroke="none"/><ellipse class="road-ring" cx="80" cy="16" rx="2.4" ry=".8"/><ellipse class="road-node" cx="80" cy="16" rx="1" ry=".34"/><ellipse class="road-ring" cx="25" cy="42" rx="2.4" ry=".8"/><ellipse class="road-node" cx="25" cy="42" rx="1" ry=".34"/><ellipse class="road-ring" cx="79" cy="71" rx="2.4" ry=".8"/><ellipse class="road-node" cx="79" cy="71" rx="1" ry=".34"/><ellipse class="road-ring" cx="31" cy="92" rx="2.4" ry=".8"/><ellipse class="road-node" cx="31" cy="92" rx="1" ry=".34"/></svg>
+      <div class="proc-row"><div class="proc-card" data-step="01"><span class="pic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15"/><path d="M24 6v5M24 37v5M6 24h5M37 24h5"/><path d="M31 17l-4 10-10 4 4-10z"/><circle cx="24" cy="24" r="2"/></svg></span><span class="num">01</span><div><h3>Discover &amp; Plan</h3><p>We define goals, strategy and scope for a flawless launch.</p></div></div></div>
+      <div class="proc-row rev"><div class="proc-card" data-step="02"><span class="pic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 38l4-14L32 8l8 8-16 18z"/><path d="M28 12l8 8"/><circle cx="38" cy="38" r="4"/><path d="M18 34l14 4"/></svg></span><span class="num">02</span><div><h3>Design</h3><p>Elegant, intuitive design crafted around your brand.</p></div></div></div>
+      <div class="proc-row"><div class="proc-card" data-step="03"><span class="pic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M17 15L7 24l10 9M31 15l10 9-10 9M28 11l-8 26"/></svg></span><span class="num">03</span><div><h3>Build &amp; Test</h3><p>Clean code, rigorous testing and pixel-perfect performance.</p></div></div></div>
+      <div class="proc-row rev"><div class="proc-card" data-step="04"><span class="pic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5c7 5 10 13 9 22l-9 8-9-8c-1-9 2-17 9-22z"/><circle cx="24" cy="19" r="4"/><path d="M15 27l-6 8 8-2M33 27l6 8-8-2M21 38c0 4 6 4 6 0"/></svg></span><span class="num">04</span><div><h3>Launch &amp; Support</h3><p>We deploy, monitor and continuously elevate your product.</p></div></div></div>
+      <div id="procCar" aria-hidden="true"><svg viewBox="0 0 300 130" width="100%" height="auto"><defs><linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b7db3"/><stop offset=".35" stop-color="#16294e"/><stop offset=".72" stop-color="#060f24"/><stop offset="1" stop-color="#02061a"/></linearGradient><linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe4ff"/><stop offset="1" stop-color="#274a86"/></linearGradient></defs><polygon points="248,76 300,92 300,118 252,90" fill="url(#beam)"/><path d="M18 88 C24 68 48 58 82 52 C104 30 132 19 164 20 C198 21 222 36 244 54 C264 60 276 70 278 82 C279 92 268 97 250 97 L232 97 A23 23 0 0 0 186 97 L112 97 A23 23 0 0 0 66 97 L36 97 C24 97 16 95 18 88 Z" fill="url(#carBody)" stroke="rgba(245,217,160,.85)" stroke-width="1.8"/><path d="M96 52 C114 34 136 27 160 27 C186 28 206 38 222 53 Z" fill="url(#glass)" opacity=".85"/><path d="M158 27 L158 53" stroke="#0a1a3e" stroke-width="4"/><path d="M28 76 C96 62 196 62 268 78" fill="none" stroke="#f5d9a0" stroke-width="2" opacity=".85"/><path d="M40 64 C110 50 200 52 252 66" fill="none" stroke="#9fc2ff" stroke-width="1.4" opacity=".55"/><ellipse cx="262" cy="80" rx="10" ry="4.4" fill="#ffe9b0"/><ellipse cx="30" cy="76" rx="7" ry="3.6" fill="#ff5a5a"/><circle cx="89" cy="97" r="19" fill="#02061a" stroke="#d7e3f8" stroke-width="3"/><circle cx="89" cy="97" r="7" fill="#a9bedd"/><circle cx="209" cy="97" r="19" fill="#02061a" stroke="#d7e3f8" stroke-width="3"/><circle cx="209" cy="97" r="7" fill="#a9bedd"/><path d="M120 66h44" stroke="rgba(245,217,160,.7)" stroke-width="2.4" stroke-linecap="round"/></svg></div>
       <div class="proc-cta"><a href="#contact">Start Your Project <span class="arr">→</span></a></div>
       <p class="proc-foot">CLEAR PROCESS <b>◆</b> PREMIUM RESULTS</p>
     </div>
@@ -1713,14 +1763,14 @@ init();setTimeout(init,350);
   var cards=[].slice.call(box.querySelectorAll('.proc-card'));
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var L=path.getTotalLength();
-  var stops=[0.055,0.335,0.60,0.865]; /* path fractions at cards 01..04 */
+  var stops=[0.10,0.36,0.62,0.87]; /* path fractions at cards 01..04 */
   function place(p,opacity){
     var pt=path.getPointAtLength(p*L),pt2=path.getPointAtLength(Math.min(L,(p+0.004)*L));
     var W=box.clientWidth,H=box.clientHeight;
     var x=pt.x/100*W,y=pt.y/100*H;
     var ang=Math.atan2((pt2.y-pt.y)/100*H,(pt2.x-pt.x)/100*W)*180/Math.PI;
     if(ang>90)ang-=180; if(ang<-90)ang+=180;
-    ang=Math.max(-26,Math.min(26,ang));
+    ang=Math.max(-19,Math.min(19,ang));
     car.style.transform='translate('+(x-car.offsetWidth/2)+'px,'+(y-car.offsetHeight/2)+'px) rotate('+ang+'deg)';
     car.style.opacity=opacity;
     var best=-1,bd=1e9;
