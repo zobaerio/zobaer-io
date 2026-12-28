@@ -1,0 +1,28 @@
+{
+  "rewrites": [
+    {
+      "source": "/favicon.ico",
+      "destination": "/api/photo?kind=favicon"
+    },
+    {
+      "source": "/favicon.png",
+      "destination": "/api/photo?kind=favicon"
+    },
+    {
+      "source": "/apple-touch-icon.png",
+      "destination": "/api/photo?kind=apple"
+    },
+    {
+      "source": "/icon-192.png",
+      "destination": "/api/photo?kind=favicon"
+    },
+    {
+      "source": "/icon-512.png",
+      "destination": "/api/photo?kind=icon512"
+    },
+    {
+      "source": "/assets/profile-photo.jpg",
+      "destination": "/api/photo?kind=profile"
+    }
+  ]
+}
