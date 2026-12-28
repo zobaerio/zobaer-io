@@ -1351,6 +1351,32 @@ footer{margin-top:20px;padding:22px 0 16px}
  .tl-item{padding-bottom:16px}
  footer{margin-top:30px}
 }
+</style><style>
+/* snake1 2026-12-28: travelling snake/light border around package cards */
+@property --snake-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+.pkg{isolation:isolate}
+.pkg::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2.5px;pointer-events:none;z-index:2;
+ background:conic-gradient(from var(--snake-angle),
+  transparent 0deg,transparent 235deg,
+  rgba(37,99,235,.10) 262deg,rgba(37,99,235,.55) 300deg,
+  #38bdf8 330deg,#fbbf24 352deg,#fff7d6 358deg,transparent 360deg);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+ filter:drop-shadow(0 0 5px rgba(56,189,248,.55));
+ animation:snakeRun 3.6s linear infinite}
+.pkg-grid .pkg:nth-child(2)::before{animation-delay:-1.2s}
+.pkg-grid .pkg:nth-child(3)::before{animation-delay:-2.4s}
+.pkg.pop::before{padding:3.5px;animation-duration:2.7s;
+ background:conic-gradient(from var(--snake-angle),
+  transparent 0deg,transparent 205deg,
+  rgba(37,99,235,.18) 240deg,#2563eb 285deg,
+  #38bdf8 322deg,#f59e0b 348deg,#fff3c4 357deg,transparent 360deg);
+ filter:drop-shadow(0 0 8px rgba(245,158,11,.75)) drop-shadow(0 0 4px rgba(37,99,235,.6))}
+.pop-tag{z-index:3}
+@keyframes snakeRun{to{--snake-angle:360deg}}
+@media(prefers-reduced-motion:reduce){
+ .pkg::before{animation:none;--snake-angle:315deg}
+}
 </style>
 </head>
 <body>
