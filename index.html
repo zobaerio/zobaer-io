@@ -1409,6 +1409,31 @@ footer{margin-top:20px;padding:22px 0 16px}
  .pkg .pbtn{font-size:.58rem;min-height:27px}
 }
 </style>
+<style> /* casecompact1 2026-12-28: case fan cards smaller, content/readability intact */
+.case-fan{height:392px}
+.case-fan .case-card{width:min(330px,80%);border-radius:20px}
+.case-fan .case-card img{height:72px}
+.case-fan .case-body{padding:10px 13px 11px;gap:5px}
+.case-fan .case-kick{font-size:.58rem;padding:4px 8px}
+.case-fan .case-body h3{font-size:.98rem;line-height:1.22}
+.case-fan .case-row{font-size:.76rem;line-height:1.36}
+.case-fan .case-row b{font-size:.6rem;margin-bottom:0}
+.case-fan .case-links{padding-top:2px}
+.case-fan .case-links a{font-size:.76rem;padding:7px 8px}
+@media(max-width:640px){
+ .case-fan{height:384px}
+ .case-fan .case-card{width:min(272px,82%)}
+ .case-fan .case-card img{height:62px}
+ .case-fan .case-body{padding:9px 12px 10px;gap:4px}
+ .case-fan .case-body h3{font-size:.94rem}
+ .case-fan .case-row{font-size:.74rem;line-height:1.34}
+ .case-fan .case-links a{font-size:.74rem;padding:7px 6px}
+}
+@media(min-width:1024px){
+ .case-fan{height:400px}
+ .case-fan .case-card img{height:76px}
+}
+</style>
 </head>
 <body>
 <nav class="nav" id="mainNav" aria-label="Main">
