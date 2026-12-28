@@ -2396,5 +2396,65 @@ render();restart();})();
  w.addEventListener("touchcancel",function(){w.classList.remove("paused")},{passive:true});
 })();
 </script>
+
+<style>
+/* compact3: smaller spacing/cards (2026-12-28) — readable, design kept */
+.light-sec{padding:16px 0 18px}
+.help-sec,.about,.contact{padding-top:16px}
+.gallery{padding-top:10px;padding-bottom:16px}
+.sec-head{margin-bottom:8px}
+.sec-head h2{font-size:clamp(1.38rem,5.6vw,2.3rem);margin-top:3px}
+.sec-head p{margin-top:4px;font-size:.86rem;line-height:1.48}
+.help-grid{gap:7px}
+.help-card{padding:10px 10px 9px;border-radius:16px}
+.help-ic{width:30px;height:30px;border-radius:10px;font-size:.92rem}
+.help-card h3{margin:6px 0 3px;font-size:.92rem}
+.help-card p{font-size:.78rem;line-height:1.42}
+.help-get{margin-top:6px;font-size:.78rem}
+.help-cta{padding-top:7px}
+.help-main-cta{margin-top:8px}
+.pcard{flex-basis:min(330px,76vw)}
+.pbanner{aspect-ratio:16/8.4}
+.pbody{padding:8px 11px 9px}
+.pdesc{font-size:.82rem;line-height:1.45}
+.pbtn{min-height:36px}
+.tabbar{margin-bottom:8px}
+.tabbar button{min-height:38px;padding:7px 4px}
+.filters{margin-bottom:7px}
+.filters button{min-height:32px;padding:5px 10px;font-size:.82rem}
+.acad-feat{padding:13px;margin-bottom:9px;gap:10px}
+.est-card{padding:11px;margin-bottom:9px}
+.est-out{padding:9px;margin-top:8px}
+.sold-strip{padding:8px 10px;margin-bottom:9px}
+.case-fan{height:362px}
+.case-fan .case-card img{height:54px}
+.case-fan .case-body{padding:9px 12px;gap:4px}
+.pkg{padding:9px 7px 8px}
+.why article{padding:12px 14px}
+.why p{font-size:.78rem;line-height:1.44}
+.skill-card{padding:16px 16px 13px}
+.collage{height:238px}
+.g-suit,.g-rail{height:220px}
+.timeline{padding-top:10px}
+.tl-item{padding-bottom:9px}
+.tl-item p{font-size:.84rem;line-height:1.42}
+.stats{padding-top:9px}
+.stat{padding:9px 5px}
+.stat b{font-size:1.28rem}
+.divider-word{padding-top:4px}
+.divider-word div{font-size:clamp(2.7rem,11vw,8rem)}
+details.faq{margin-bottom:5px}
+details.faq summary{padding-top:8px;padding-bottom:8px}
+.crow{padding:8px 0;gap:9px}
+.proc-art{margin-top:14px}
+.proc-art-fig{width:min(74vw,460px)}
+footer{padding-top:18px!important;padding-bottom:14px!important}
+@media(min-width:1024px){
+ .light-sec{padding:24px 0 26px}
+ .case-fan{height:378px}
+ .collage{height:340px}
+ .g-suit,.g-rail{height:320px}
+}
+</style>
 </body>
 </html>
