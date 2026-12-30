@@ -164,7 +164,7 @@
       var message = messageEl ? messageEl.value.trim() : "";
       var body = message + (name ? "\n\n— " + name : "");
       var mailto =
-        "mailto:zobaerhasan431@gmail.com" +
+        "mailto:zobaer.cv@gmail.com" +
         "?subject=" + encodeURIComponent(subject || "Portfolio contact") +
         "&body=" + encodeURIComponent(body);
       window.location.href = mailto;
