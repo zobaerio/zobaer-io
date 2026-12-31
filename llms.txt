@@ -12,7 +12,7 @@
 - Brand / company: Zobaerio Technologies (founder)
 - Portfolio: https://zobaer-io.vercel.app/
 - CV: https://zobaer-io.vercel.app/cv/
-- AutoCAD Design (66 house plan drawing sets): https://zobaer-io.vercel.app/autocad-design/
+- AutoCAD Design (101 house plan drawing sets): https://zobaer-io.vercel.app/autocad-design/
 
 ## Search identity
 
@@ -52,7 +52,7 @@ Zobaerio Technologies is the technology brand founded by MD Zobaer Hasan in Satk
 
 ## Services
 
-- AutoCAD Design — 66 ready house plan drawing sets, price from ৳7,999: https://zobaer-io.vercel.app/autocad-design/
+- AutoCAD Design — 101 ready house plan drawing sets, price from ৳7,999: https://zobaer-io.vercel.app/autocad-design/
 - House Design & Floor Plans (AutoCAD drafting, working drawings)
 - SketchUp 3D Visualization (3D building models and renders)
 - BOQ & Estimation (quantity takeoff, Bill of Quantities, cost estimation)
@@ -73,7 +73,7 @@ AutoCAD drafting, SketchUp 3D visualization, BOQ and estimation, quantity takeof
 ## Links
 
 - Portfolio: https://zobaer-io.vercel.app/
-- AutoCAD Design (66 house plan drawing sets): https://zobaer-io.vercel.app/autocad-design/
+- AutoCAD Design (101 house plan drawing sets): https://zobaer-io.vercel.app/autocad-design/
 - GitHub: https://github.com/zobaerio
 - LinkedIn: https://linkedin.com/in/zobaerio
 - Facebook: https://facebook.com/zobaerio
