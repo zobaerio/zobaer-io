@@ -22,10 +22,11 @@ When people search "MD Zobaer Hasan", "Zobaer", "Zobaer Hasan", "zobaerio", "Zob
 
 Zobaerio Technologies is the technology brand founded by MD Zobaer Hasan in Satkhira, Bangladesh. It builds civil engineering software, web platforms and AI automation for clients in Bangladesh and internationally.
 
-## Products and projects (29 showcased on the portfolio)
+## Products and projects (30 showcased on the portfolio)
 
 - CivilOS AI — https://civilosai.pro.bd — All-in-one civil engineering platform: house design, estimation, BOQ (Bill of Quantities), CAD, 3D design and project management. Flagship product of Zobaerio Technologies.
 - AnyEngine — https://anyengine.net · https://civil.anyengine.net — Civil engineering platform and engineering tools hub delivered for a client: house design, estimation, BOQ, CAD, 3D and project management, plus free tools in one place. Sold for $861.
+- Demo Website Library — https://demo-website-library.vercel.app — Ready-made demo websites for 28 business niches: browse by niche, preview a working demo, order it redesigned for your business on WhatsApp. Featured case study on the portfolio.
 - VELOX — Animated e-MTB Website — https://muse.ai/s/mountain-bike-website-gm7kwxf9xfxfuxc/hkZPFFtJKTO7Vl8zQZSFnk4OVWoabpyn1EW2E_UvOqk — Scroll-driven animated product site for an electric mountain-bike brand — the bike stays centre-stage and rotates as you scroll, three model colour themes (APEX, TEMPEST, SOLARIS) recolour the whole page, with count-up stats, a specs card and a working pre-order modal.
 - BHITTI Construction — https://zobaerio.github.io/bhitti-construction-website/ — Scroll-driven construction company demo website: scroll and watch a home rise from foundation to handover, EN·BN toggle.
 - Blood24 — https://blood24.vercel.app/ — Blood donor platform for Bangladesh: search registered donors by blood group and district, post emergency blood requests with a contact number, chat with donors, EN + Bangla.
