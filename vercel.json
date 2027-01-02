@@ -1,17 +1,46 @@
 {
   "rewrites": [
-    { "source": "/favicon.ico", "destination": "/api/photo?kind=favicon" },
-    { "source": "/favicon.png", "destination": "/api/photo?kind=favicon" },
-    { "source": "/apple-touch-icon.png", "destination": "/api/photo?kind=apple" },
-    { "source": "/icon-192.png", "destination": "/api/photo?kind=favicon" },
-    { "source": "/icon-512.png", "destination": "/api/photo?kind=icon512" },
-    { "source": "/assets/profile-photo.jpg", "destination": "/api/photo?kind=profile" }
+    {
+      "source": "/favicon.ico",
+      "destination": "/api/photo?kind=ico"
+    },
+    {
+      "source": "/favicon.png",
+      "destination": "/api/photo?kind=favicon"
+    },
+    {
+      "source": "/apple-touch-icon.png",
+      "destination": "/api/photo?kind=apple"
+    },
+    {
+      "source": "/icon-192.png",
+      "destination": "/api/photo?kind=favicon"
+    },
+    {
+      "source": "/icon-512.png",
+      "destination": "/api/photo?kind=icon512"
+    },
+    {
+      "source": "/assets/profile-photo.jpg",
+      "destination": "/api/photo?kind=profile"
+    },
+    {
+      "source": "/favicon-48.png",
+      "destination": "/api/photo?kind=favicon48"
+    },
+    {
+      "source": "/autocad-design/og.jpg",
+      "destination": "/api/photo?kind=autocadog"
+    }
   ],
   "headers": [
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
       ]
     }
   ]
